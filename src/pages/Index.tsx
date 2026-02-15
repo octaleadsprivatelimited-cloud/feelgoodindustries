@@ -6,12 +6,25 @@ import heroImg from "@/assets/hero-main.jpg";
 import lifestyleDining from "@/assets/lifestyle-dining.jpg";
 import lifestyleBedroom from "@/assets/lifestyle-bedroom.jpg";
 import craftsmanshipImg from "@/assets/craftsmanship-detail.jpg";
-import { ArrowRight, Star, Quote } from "lucide-react";
+import collectionLiving from "@/assets/collection-living.jpg";
+import collectionOffice from "@/assets/collection-office.jpg";
+import collectionBedroom from "@/assets/collection-bedroom.jpg";
+import collectionDining from "@/assets/collection-dining.jpg";
+import { ArrowRight, Star, Quote, Instagram, Play, Send, Sparkles } from "lucide-react";
 
 const testimonials = [
   { name: "Priya Sharma", city: "Mumbai", text: "The quality is absolutely world-class. Our Nordisk sofa has been the centerpiece of our living room for 3 years and still looks brand new.", rating: 5 },
   { name: "Rajesh Kumar", city: "Delhi", text: "Fantastic craftsmanship! The Alma dining table is stunning. Every guest compliments it. Worth every rupee.", rating: 5 },
   { name: "Ananya Patel", city: "Bengaluru", text: "Feel Good Industries transformed our home. The design consultation was exceptional and delivery was on time.", rating: 5 },
+];
+
+const instagramPosts = [
+  { image: collectionLiving, likes: "2.4k" },
+  { image: lifestyleDining, likes: "1.8k" },
+  { image: collectionBedroom, likes: "3.1k" },
+  { image: craftsmanshipImg, likes: "1.5k" },
+  { image: collectionOffice, likes: "2.0k" },
+  { image: collectionDining, likes: "2.7k" },
 ];
 
 const Index = () => {
@@ -40,6 +53,25 @@ const Index = () => {
               <Link to="/contact" className="btn-white">Get Free Quote</Link>
             </div>
           </div>
+        </div>
+      </section>
+
+      {/* ===== TRENDING / NEW ARRIVALS STRIP ===== */}
+      <section className="bg-accent/5 border-y border-accent/10 py-4 overflow-hidden">
+        <div className="flex items-center gap-6 animate-marquee whitespace-nowrap">
+          {Array.from({ length: 3 }).map((_, rep) => (
+            <div key={rep} className="flex items-center gap-6">
+              <span className="flex items-center gap-2 text-sm font-bold text-accent uppercase tracking-widest"><Sparkles size={14} /> Trending Now</span>
+              <span className="text-sm text-muted-foreground">Nordisk Sofa Collection</span>
+              <span className="w-1.5 h-1.5 rounded-full bg-accent/40" />
+              <span className="text-sm text-muted-foreground">New Dining Sets Available</span>
+              <span className="w-1.5 h-1.5 rounded-full bg-accent/40" />
+              <span className="text-sm text-muted-foreground">Free Design Consultation</span>
+              <span className="w-1.5 h-1.5 rounded-full bg-accent/40" />
+              <span className="text-sm text-muted-foreground">Sale: Up to 30% Off Office Range</span>
+              <span className="w-1.5 h-1.5 rounded-full bg-accent/40 mr-6" />
+            </div>
+          ))}
         </div>
       </section>
 
@@ -186,8 +218,33 @@ const Index = () => {
         </section>
       </ScrollReveal>
 
-      {/* ===== TESTIMONIALS ===== */}
+      {/* ===== VIDEO / BRAND STORY ===== */}
       <section className="section-padding bg-secondary">
+        <div className="container-wide">
+          <ScrollReveal>
+            <h2 className="section-title">Our Story in Motion</h2>
+            <p className="section-subtitle">Watch how our artisans bring raw materials to life, creating pieces that last generations.</p>
+            <div className="section-divider" />
+          </ScrollReveal>
+          <ScrollReveal>
+            <div className="relative aspect-video max-w-4xl mx-auto rounded-xl overflow-hidden border border-border group cursor-pointer">
+              <img src={craftsmanshipImg} alt="Brand story video" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+              <div className="absolute inset-0 bg-foreground/40 group-hover:bg-foreground/30 transition-colors flex items-center justify-center">
+                <div className="w-16 h-16 md:w-20 md:h-20 rounded-full bg-accent flex items-center justify-center shadow-2xl shadow-accent/40 group-hover:scale-110 transition-transform">
+                  <Play size={28} className="text-accent-foreground ml-1" />
+                </div>
+              </div>
+              <div className="absolute bottom-4 left-4 md:bottom-6 md:left-6">
+                <p className="text-primary-foreground text-xs font-bold uppercase tracking-widest">Behind the Scenes</p>
+                <p className="text-primary-foreground/60 text-xs mt-1">3:24 min</p>
+              </div>
+            </div>
+          </ScrollReveal>
+        </div>
+      </section>
+
+      {/* ===== TESTIMONIALS ===== */}
+      <section className="section-padding">
         <div className="container-wide">
           <ScrollReveal>
             <h2 className="section-title">What Our Customers Say</h2>
@@ -209,6 +266,44 @@ const Index = () => {
                     <p className="text-xs text-muted-foreground">{t.city}</p>
                   </div>
                 </div>
+              </ScrollReveal>
+            ))}
+          </div>
+          <ScrollReveal>
+            <div className="text-center mt-8">
+              <Link to="/testimonials" className="btn-outline text-xs">Read More Reviews <ArrowRight size={14} /></Link>
+            </div>
+          </ScrollReveal>
+        </div>
+      </section>
+
+      {/* ===== INSTAGRAM FEED ===== */}
+      <section className="section-padding bg-secondary">
+        <div className="container-wide">
+          <ScrollReveal>
+            <div className="flex items-center justify-center gap-3 mb-2">
+              <Instagram size={24} className="text-accent" />
+              <h2 className="section-title">Follow Us on Instagram</h2>
+            </div>
+            <p className="section-subtitle">@feelgoodindustries — Daily inspiration for your home</p>
+            <div className="section-divider" />
+          </ScrollReveal>
+          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3">
+            {instagramPosts.map((post, i) => (
+              <ScrollReveal key={i} delay={i * 60}>
+                <a
+                  href="https://instagram.com"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="relative aspect-square rounded-lg overflow-hidden group cursor-pointer"
+                >
+                  <img src={post.image} alt="Instagram post" className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" loading="lazy" />
+                  <div className="absolute inset-0 bg-foreground/0 group-hover:bg-foreground/50 transition-colors flex items-center justify-center">
+                    <span className="text-primary-foreground font-bold text-sm opacity-0 group-hover:opacity-100 transition-opacity">
+                      ♥ {post.likes}
+                    </span>
+                  </div>
+                </a>
               </ScrollReveal>
             ))}
           </div>
@@ -236,8 +331,36 @@ const Index = () => {
         </div>
       </section>
 
-      {/* ===== FINAL CTA ===== */}
+      {/* ===== NEWSLETTER ===== */}
       <section className="section-padding">
+        <div className="container-wide">
+          <ScrollReveal>
+            <div className="bg-secondary rounded-2xl px-6 py-12 md:px-12 md:py-16 text-center border border-border">
+              <Send size={32} className="text-accent mx-auto mb-4" />
+              <h2 className="text-2xl md:text-3xl font-heading font-bold text-foreground uppercase mb-3">
+                Get Exclusive Offers
+              </h2>
+              <p className="text-muted-foreground text-sm mb-8 max-w-lg mx-auto">
+                Join 15,000+ design enthusiasts. Get early access to new collections, special discounts, and interior design tips.
+              </p>
+              <div className="flex flex-col sm:flex-row gap-3 max-w-md mx-auto">
+                <input
+                  type="email"
+                  placeholder="Enter your email address"
+                  className="flex-1 px-4 py-3 rounded-md text-sm bg-background text-foreground border border-border focus:outline-none focus:border-accent transition-colors"
+                />
+                <button className="btn-primary text-xs whitespace-nowrap">
+                  Subscribe <ArrowRight size={14} />
+                </button>
+              </div>
+              <p className="text-[10px] text-muted-foreground mt-3">No spam, unsubscribe anytime.</p>
+            </div>
+          </ScrollReveal>
+        </div>
+      </section>
+
+      {/* ===== FINAL CTA ===== */}
+      <section className="section-padding bg-secondary">
         <div className="container-wide">
           <ScrollReveal>
             <div className="bg-primary rounded-2xl px-6 py-12 md:px-12 md:py-16 lg:px-20 lg:py-20 text-center">
