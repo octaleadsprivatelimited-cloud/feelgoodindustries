@@ -1,81 +1,49 @@
+import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import Layout from "@/components/Layout";
 import { ScrollReveal } from "@/hooks/useScrollAnimation";
 import { ArrowRight, Calendar, Clock, User } from "lucide-react";
+import { supabase } from "@/integrations/supabase/client";
 import heroImg from "@/assets/hero-living-room.jpg";
-import lifestyleDining from "@/assets/lifestyle-dining.jpg";
-import lifestyleBedroom from "@/assets/lifestyle-bedroom.jpg";
-import craftsmanshipImg from "@/assets/craftsmanship-detail.jpg";
-import collectionLiving from "@/assets/collection-living.jpg";
-import collectionOffice from "@/assets/collection-office.jpg";
 
-const blogPosts = [
-  {
-    id: "scandinavian-design-guide",
-    title: "The Ultimate Guide to Scandinavian Interior Design",
-    excerpt: "Discover the principles of Scandinavian design — minimalism, functionality, and natural beauty. Learn how to transform your Indian home with these timeless concepts.",
-    image: heroImg,
-    author: "Design Team",
-    date: "Feb 10, 2026",
-    readTime: "8 min read",
-    category: "Design Tips",
-    featured: true,
-  },
-  {
-    id: "choosing-right-sofa",
-    title: "How to Choose the Perfect Sofa for Your Living Room",
-    excerpt: "From fabric selection to size considerations, here's everything you need to know before investing in a sofa that lasts a lifetime.",
-    image: collectionLiving,
-    author: "Furniture Expert",
-    date: "Feb 5, 2026",
-    readTime: "6 min read",
-    category: "Buying Guide",
-  },
-  {
-    id: "sustainable-furniture",
-    title: "Why Sustainable Furniture Matters: Our Commitment to the Planet",
-    excerpt: "Learn about FSC-certified wood, eco-friendly finishes, and how Feel Good Industries is leading the charge in sustainable furniture manufacturing in India.",
-    image: craftsmanshipImg,
-    author: "Sustainability Lead",
-    date: "Jan 28, 2026",
-    readTime: "5 min read",
-    category: "Sustainability",
-  },
-  {
-    id: "dining-room-makeover",
-    title: "5 Steps to a Complete Dining Room Makeover",
-    excerpt: "Transform your dining space from ordinary to extraordinary with these expert tips on table selection, lighting, and ambiance.",
-    image: lifestyleDining,
-    author: "Interior Stylist",
-    date: "Jan 20, 2026",
-    readTime: "7 min read",
-    category: "Interior Design",
-  },
-  {
-    id: "bedroom-sanctuary",
-    title: "Creating a Bedroom Sanctuary: Tips from Our Design Experts",
-    excerpt: "Your bedroom should be your personal retreat. Discover how the right furniture choices can improve both aesthetics and sleep quality.",
-    image: lifestyleBedroom,
-    author: "Wellness Expert",
-    date: "Jan 12, 2026",
-    readTime: "6 min read",
-    category: "Wellness",
-  },
-  {
-    id: "home-office-setup",
-    title: "The Perfect Home Office Setup for Productivity",
-    excerpt: "From ergonomic desks to smart storage solutions, here's how to create a home office that keeps you focused and comfortable all day.",
-    image: collectionOffice,
-    author: "Productivity Coach",
-    date: "Jan 5, 2026",
-    readTime: "5 min read",
-    category: "Home Office",
-  },
-];
+interface BlogPost {
+  id: string;
+  title: string;
+  slug: string;
+  excerpt: string;
+  image_url: string | null;
+  author: string;
+  category: string;
+  read_time: string | null;
+  is_featured: boolean | null;
+  published_at: string | null;
+  created_at: string;
+}
 
 const Blog = () => {
-  const featured = blogPosts.find((p) => p.featured);
-  const regular = blogPosts.filter((p) => !p.featured);
+  const [posts, setPosts] = useState<BlogPost[]>([]);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    const fetchPosts = async () => {
+      const { data } = await supabase
+        .from("blog_posts")
+        .select("id, title, slug, excerpt, image_url, author, category, read_time, is_featured, published_at, created_at")
+        .eq("is_published", true)
+        .order("published_at", { ascending: false });
+      setPosts((data as BlogPost[]) ?? []);
+      setLoading(false);
+    };
+    fetchPosts();
+  }, []);
+
+  const featured = posts.find((p) => p.is_featured);
+  const regular = posts.filter((p) => p !== featured);
+
+  const formatDate = (dateStr: string | null) => {
+    if (!dateStr) return "";
+    return new Date(dateStr).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
+  };
 
   return (
     <Layout>
@@ -94,69 +62,85 @@ const Blog = () => {
         </div>
       </section>
 
-      {/* Featured Post */}
-      {featured && (
+      {loading ? (
         <section className="section-padding">
-          <div className="container-wide">
-            <ScrollReveal>
-              <div className="grid grid-cols-1 lg:grid-cols-2 gap-0 rounded-xl overflow-hidden border border-border bg-background">
-                <div className="image-reveal aspect-[16/10] lg:aspect-auto">
-                  <img src={featured.image} alt={featured.title} className="w-full h-full object-cover min-h-[300px]" />
-                </div>
-                <div className="p-6 md:p-10 lg:p-12 flex flex-col justify-center">
-                  <span className="inline-block bg-accent/10 text-accent text-[10px] font-bold uppercase tracking-widest px-3 py-1 rounded-full w-fit mb-4">
-                    {featured.category}
-                  </span>
-                  <h2 className="text-xl md:text-2xl font-heading font-bold text-foreground mb-3">
-                    {featured.title}
-                  </h2>
-                  <p className="text-sm text-muted-foreground leading-relaxed mb-6">
-                    {featured.excerpt}
-                  </p>
-                  <div className="flex items-center gap-4 text-xs text-muted-foreground mb-6">
-                    <span className="flex items-center gap-1"><User size={12} /> {featured.author}</span>
-                    <span className="flex items-center gap-1"><Calendar size={12} /> {featured.date}</span>
-                    <span className="flex items-center gap-1"><Clock size={12} /> {featured.readTime}</span>
-                  </div>
-                  <Link to={`/blog/${featured.id}`} className="btn-primary w-fit text-xs">
-                    Read Article <ArrowRight size={14} />
-                  </Link>
-                </div>
-              </div>
-            </ScrollReveal>
+          <div className="container-wide text-center py-16 text-muted-foreground">Loading posts...</div>
+        </section>
+      ) : posts.length === 0 ? (
+        <section className="section-padding">
+          <div className="container-wide text-center py-16">
+            <p className="text-muted-foreground text-lg">No blog posts yet. Check back soon!</p>
           </div>
         </section>
-      )}
-
-      {/* All Posts */}
-      <section className="section-padding bg-secondary">
-        <div className="container-wide">
-          <ScrollReveal>
-            <h2 className="section-title">Latest Articles</h2>
-            <div className="section-divider" />
-          </ScrollReveal>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {regular.map((post, i) => (
-              <ScrollReveal key={post.id} delay={i * 80}>
-                <Link to={`/blog/${post.id}`} className="bg-background rounded-lg border border-border overflow-hidden hover:shadow-xl transition-all duration-300 hover:-translate-y-1 flex flex-col h-full">
-                  <div className="image-reveal aspect-video">
-                    <img src={post.image} alt={post.title} className="w-full h-full object-cover" loading="lazy" />
-                  </div>
-                  <div className="p-5 flex flex-col flex-1">
-                    <span className="text-[10px] font-bold uppercase tracking-widest text-accent mb-2">{post.category}</span>
-                    <h3 className="font-heading font-bold text-foreground text-base mb-2 line-clamp-2">{post.title}</h3>
-                    <p className="text-xs text-muted-foreground leading-relaxed mb-4 flex-1 line-clamp-3">{post.excerpt}</p>
-                    <div className="flex items-center justify-between text-xs text-muted-foreground pt-3 border-t border-border">
-                      <span className="flex items-center gap-1"><Calendar size={10} /> {post.date}</span>
-                      <span className="flex items-center gap-1"><Clock size={10} /> {post.readTime}</span>
+      ) : (
+        <>
+          {/* Featured Post */}
+          {featured && (
+            <section className="section-padding">
+              <div className="container-wide">
+                <ScrollReveal>
+                  <div className="grid grid-cols-1 lg:grid-cols-2 gap-0 rounded-xl overflow-hidden border border-border bg-background">
+                    <div className="image-reveal aspect-[16/10] lg:aspect-auto">
+                      <img src={featured.image_url || heroImg} alt={featured.title} className="w-full h-full object-cover min-h-[300px]" />
+                    </div>
+                    <div className="p-6 md:p-10 lg:p-12 flex flex-col justify-center">
+                      <span className="inline-block bg-accent/10 text-accent text-[10px] font-bold uppercase tracking-widest px-3 py-1 rounded-full w-fit mb-4">
+                        {featured.category}
+                      </span>
+                      <h2 className="text-xl md:text-2xl font-heading font-bold text-foreground mb-3">
+                        {featured.title}
+                      </h2>
+                      <p className="text-sm text-muted-foreground leading-relaxed mb-6">
+                        {featured.excerpt}
+                      </p>
+                      <div className="flex items-center gap-4 text-xs text-muted-foreground mb-6">
+                        <span className="flex items-center gap-1"><User size={12} /> {featured.author}</span>
+                        <span className="flex items-center gap-1"><Calendar size={12} /> {formatDate(featured.published_at)}</span>
+                        <span className="flex items-center gap-1"><Clock size={12} /> {featured.read_time}</span>
+                      </div>
+                      <Link to={`/blog/${featured.slug}`} className="btn-primary w-fit text-xs">
+                        Read Article <ArrowRight size={14} />
+                      </Link>
                     </div>
                   </div>
-                </Link>
-              </ScrollReveal>
-            ))}
-          </div>
-        </div>
-      </section>
+                </ScrollReveal>
+              </div>
+            </section>
+          )}
+
+          {/* All Posts */}
+          {regular.length > 0 && (
+            <section className="section-padding bg-secondary">
+              <div className="container-wide">
+                <ScrollReveal>
+                  <h2 className="section-title">Latest Articles</h2>
+                  <div className="section-divider" />
+                </ScrollReveal>
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                  {regular.map((post, i) => (
+                    <ScrollReveal key={post.id} delay={i * 80}>
+                      <Link to={`/blog/${post.slug}`} className="bg-background rounded-lg border border-border overflow-hidden hover:shadow-xl transition-all duration-300 hover:-translate-y-1 flex flex-col h-full">
+                        <div className="image-reveal aspect-video">
+                          <img src={post.image_url || heroImg} alt={post.title} className="w-full h-full object-cover" loading="lazy" />
+                        </div>
+                        <div className="p-5 flex flex-col flex-1">
+                          <span className="text-[10px] font-bold uppercase tracking-widest text-accent mb-2">{post.category}</span>
+                          <h3 className="font-heading font-bold text-foreground text-base mb-2 line-clamp-2">{post.title}</h3>
+                          <p className="text-xs text-muted-foreground leading-relaxed mb-4 flex-1 line-clamp-3">{post.excerpt}</p>
+                          <div className="flex items-center justify-between text-xs text-muted-foreground pt-3 border-t border-border">
+                            <span className="flex items-center gap-1"><Calendar size={10} /> {formatDate(post.published_at)}</span>
+                            <span className="flex items-center gap-1"><Clock size={10} /> {post.read_time}</span>
+                          </div>
+                        </div>
+                      </Link>
+                    </ScrollReveal>
+                  ))}
+                </div>
+              </div>
+            </section>
+          )}
+        </>
+      )}
 
       {/* Newsletter CTA */}
       <section className="section-padding">
