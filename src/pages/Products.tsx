@@ -1,18 +1,8 @@
-import { useState, useMemo } from "react";
+import { useMemo } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import Layout from "@/components/Layout";
 import { products, categories } from "@/data/products";
-import diningImg from "@/assets/collection-dining.jpg";
-import bedroomImg from "@/assets/collection-bedroom.jpg";
-import officeImg from "@/assets/collection-office.jpg";
-import livingImg from "@/assets/collection-living.jpg";
-
-const categoryImages: Record<string, string> = {
-  "Living Room": livingImg,
-  "Bedroom": bedroomImg,
-  "Dining": diningImg,
-  "Office": officeImg,
-};
+import { ArrowRight } from "lucide-react";
 
 const Products = () => {
   const [searchParams, setSearchParams] = useSearchParams();
@@ -27,67 +17,62 @@ const Products = () => {
 
   return (
     <Layout>
-      <section className="section-padding pt-24">
-        <div className="container-narrow">
-          <div className="mb-12">
-            <h1 className="text-4xl md:text-5xl font-display font-semibold text-foreground mb-4">
-              Our Products
-            </h1>
-            <p className="text-muted-foreground max-w-lg">
-              Each piece is designed with intention — where form meets function in perfect harmony.
-            </p>
-          </div>
+      {/* Header */}
+      <section className="bg-primary py-12 md:py-16">
+        <div className="container-wide px-4 md:px-8 lg:px-16 text-center">
+          <h1 className="text-3xl md:text-5xl font-heading font-black text-primary-foreground uppercase">
+            Our Products
+          </h1>
+          <p className="text-primary-foreground/60 mt-3 max-w-lg mx-auto text-sm">
+            Each piece is designed with intention — where form meets function in perfect harmony.
+          </p>
+        </div>
+      </section>
 
-          {/* Category filter */}
-          <div className="flex flex-wrap gap-3 mb-12">
-            {allCategories.map((cat) => (
-              <button
-                key={cat}
-                onClick={() => {
-                  if (cat === "All") {
-                    setSearchParams({});
-                  } else {
-                    setSearchParams({ category: cat });
-                  }
-                }}
-                className={`px-5 py-2 text-sm font-medium rounded-sm transition-colors ${
-                  activeCategory === cat
-                    ? "bg-primary text-primary-foreground"
-                    : "bg-secondary text-secondary-foreground hover:bg-accent/10"
-                }`}
-              >
-                {cat}
-              </button>
-            ))}
-          </div>
+      {/* Category Filter */}
+      <section className="border-b bg-background sticky top-16 z-40">
+        <div className="container-wide px-4 md:px-8 lg:px-16 flex gap-2 overflow-x-auto py-3 scrollbar-hide">
+          {allCategories.map((cat) => (
+            <button
+              key={cat}
+              onClick={() => cat === "All" ? setSearchParams({}) : setSearchParams({ category: cat })}
+              className={`flex-shrink-0 px-5 py-2 text-xs font-bold uppercase tracking-wider rounded-full transition-all ${
+                activeCategory === cat
+                  ? "bg-accent text-accent-foreground shadow-md"
+                  : "bg-secondary text-secondary-foreground hover:bg-accent/10"
+              }`}
+            >
+              {cat}
+            </button>
+          ))}
+        </div>
+      </section>
 
-          {/* Product grid */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+      {/* Product Grid */}
+      <section className="section-padding">
+        <div className="container-wide">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
             {filtered.map((product) => (
-              <Link
-                key={product.id}
-                to={`/products/${product.id}`}
-                className="group hover-lift"
-              >
-                <div className="image-reveal aspect-[4/5] rounded-sm overflow-hidden mb-4 bg-secondary">
-                  <img
-                    src={categoryImages[product.category] || livingImg}
-                    alt={product.name}
-                    className="w-full h-full object-cover"
-                    loading="lazy"
-                  />
+              <Link key={product.id} to={`/products/${product.id}`} className="product-card">
+                <div className="relative aspect-square bg-muted image-reveal">
+                  <img src={product.image} alt={product.name} className="w-full h-full object-cover" loading="lazy" />
+                  {product.tag && (
+                    <span className="absolute top-3 left-3 bg-accent text-accent-foreground text-[10px] font-bold uppercase tracking-wider px-3 py-1 rounded-full">
+                      {product.tag}
+                    </span>
+                  )}
                 </div>
-                <span className="text-xs font-medium uppercase tracking-wider text-accent">
-                  {product.category}
-                </span>
-                <h3 className="text-lg font-display font-semibold text-foreground mt-1 group-hover:text-accent transition-colors">
-                  {product.name}
-                </h3>
-                <p className="text-sm text-muted-foreground mt-1 line-clamp-2">{product.description}</p>
+                <div className="p-4">
+                  <p className="text-[10px] font-bold uppercase tracking-widest text-accent mb-1">{product.category}</p>
+                  <h3 className="font-heading font-bold text-foreground text-sm mb-1">{product.name}</h3>
+                  <p className="text-xs text-muted-foreground line-clamp-2 mb-3">{product.description}</p>
+                  <span className="inline-flex items-center gap-1 text-xs font-bold text-accent uppercase tracking-wider">
+                    View Details <ArrowRight size={12} />
+                  </span>
+                </div>
               </Link>
             ))}
           </div>
-
           {filtered.length === 0 && (
             <p className="text-center text-muted-foreground py-20">No products found in this category.</p>
           )}
