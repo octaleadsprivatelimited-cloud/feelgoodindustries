@@ -1,6 +1,7 @@
 import { Link, useLocation } from "react-router-dom";
 import { useState } from "react";
 import { Menu, X, Phone, MapPin, Truck, ShieldCheck, RotateCcw, Award } from "lucide-react";
+import WhatsAppButton from "./WhatsAppButton";
 
 const navLinks = [
   { to: "/", label: "Home" },
@@ -110,6 +111,7 @@ const Layout = ({ children }: { children: React.ReactNode }) => {
 
       {/* Main content */}
       <main className="flex-1">{children}</main>
+      <WhatsAppButton />
 
       {/* Trust Strip */}
       <section className="bg-secondary border-t">
