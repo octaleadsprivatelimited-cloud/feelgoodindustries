@@ -1,4 +1,5 @@
 import Layout from "@/components/Layout";
+import { ScrollReveal } from "@/hooks/useScrollAnimation";
 import heroImg from "@/assets/hero-main.jpg";
 import diningImg from "@/assets/collection-dining.jpg";
 import bedroomImg from "@/assets/collection-bedroom.jpg";
@@ -29,9 +30,7 @@ const Gallery = () => {
       {/* Header */}
       <section className="bg-primary py-12 md:py-16">
         <div className="container-wide px-4 md:px-8 lg:px-16 text-center">
-          <h1 className="text-3xl md:text-5xl font-heading font-black text-primary-foreground uppercase">
-            Gallery
-          </h1>
+          <h1 className="text-3xl md:text-5xl font-heading font-black text-primary-foreground uppercase">Gallery</h1>
           <p className="text-primary-foreground/60 mt-3 max-w-lg mx-auto text-sm">
             A glimpse into our showroom, projects, and the spaces we've helped transform.
           </p>
@@ -43,9 +42,11 @@ const Gallery = () => {
         <div className="container-wide">
           <div className="columns-1 sm:columns-2 lg:columns-3 gap-4 space-y-4">
             {galleryImages.map((img, i) => (
-              <div key={i} className="image-reveal break-inside-avoid rounded-lg overflow-hidden border border-border">
-                <img src={img.src} alt={img.alt} className="w-full object-cover" loading="lazy" />
-              </div>
+              <ScrollReveal key={i} delay={i * 60}>
+                <div className="image-reveal break-inside-avoid rounded-lg overflow-hidden border border-border">
+                  <img src={img.src} alt={img.alt} className="w-full object-cover" loading="lazy" />
+                </div>
+              </ScrollReveal>
             ))}
           </div>
         </div>

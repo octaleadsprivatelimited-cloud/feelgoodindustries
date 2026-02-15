@@ -1,6 +1,7 @@
 import { useMemo } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import Layout from "@/components/Layout";
+import { ScrollReveal } from "@/hooks/useScrollAnimation";
 import { products, categories } from "@/data/products";
 import { ArrowRight } from "lucide-react";
 
@@ -52,25 +53,27 @@ const Products = () => {
       <section className="section-padding">
         <div className="container-wide">
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
-            {filtered.map((product) => (
-              <Link key={product.id} to={`/products/${product.id}`} className="product-card">
-                <div className="relative aspect-square bg-muted image-reveal">
-                  <img src={product.image} alt={product.name} className="w-full h-full object-cover" loading="lazy" />
-                  {product.tag && (
-                    <span className="absolute top-3 left-3 bg-accent text-accent-foreground text-[10px] font-bold uppercase tracking-wider px-3 py-1 rounded-full">
-                      {product.tag}
+            {filtered.map((product, i) => (
+              <ScrollReveal key={product.id} delay={i * 60}>
+                <Link to={`/products/${product.id}`} className="product-card block">
+                  <div className="relative aspect-square bg-muted image-reveal">
+                    <img src={product.image} alt={product.name} className="w-full h-full object-cover" loading="lazy" />
+                    {product.tag && (
+                      <span className="absolute top-3 left-3 bg-accent text-accent-foreground text-[10px] font-bold uppercase tracking-wider px-3 py-1 rounded-full">
+                        {product.tag}
+                      </span>
+                    )}
+                  </div>
+                  <div className="p-4">
+                    <p className="text-[10px] font-bold uppercase tracking-widest text-accent mb-1">{product.category}</p>
+                    <h3 className="font-heading font-bold text-foreground text-sm mb-1">{product.name}</h3>
+                    <p className="text-xs text-muted-foreground line-clamp-2 mb-3">{product.description}</p>
+                    <span className="inline-flex items-center gap-1 text-xs font-bold text-accent uppercase tracking-wider">
+                      View Details <ArrowRight size={12} />
                     </span>
-                  )}
-                </div>
-                <div className="p-4">
-                  <p className="text-[10px] font-bold uppercase tracking-widest text-accent mb-1">{product.category}</p>
-                  <h3 className="font-heading font-bold text-foreground text-sm mb-1">{product.name}</h3>
-                  <p className="text-xs text-muted-foreground line-clamp-2 mb-3">{product.description}</p>
-                  <span className="inline-flex items-center gap-1 text-xs font-bold text-accent uppercase tracking-wider">
-                    View Details <ArrowRight size={12} />
-                  </span>
-                </div>
-              </Link>
+                  </div>
+                </Link>
+              </ScrollReveal>
             ))}
           </div>
           {filtered.length === 0 && (
