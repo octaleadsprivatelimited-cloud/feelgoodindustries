@@ -1,325 +1,249 @@
 import { Link } from "react-router-dom";
 import Layout from "@/components/Layout";
-import heroImage from "@/assets/hero-main.jpg";
-import diningImg from "@/assets/collection-dining.jpg";
-import bedroomImg from "@/assets/collection-bedroom.jpg";
-import officeImg from "@/assets/collection-office.jpg";
-import livingImg from "@/assets/collection-living.jpg";
+import { products, categories } from "@/data/products";
+import heroImg from "@/assets/hero-main.jpg";
 import lifestyleDining from "@/assets/lifestyle-dining.jpg";
 import lifestyleBedroom from "@/assets/lifestyle-bedroom.jpg";
 import craftsmanshipImg from "@/assets/craftsmanship-detail.jpg";
-import { ArrowRight, Leaf, Shield, Gem, Star, Truck, Recycle } from "lucide-react";
+import { ArrowRight, Star, Quote } from "lucide-react";
 
-const collections = [
-  { name: "Living Room", image: livingImg, slug: "Living Room", count: "24 pieces" },
-  { name: "Bedroom", image: bedroomImg, slug: "Bedroom", count: "18 pieces" },
-  { name: "Dining", image: diningImg, slug: "Dining", count: "15 pieces" },
-  { name: "Office", image: officeImg, slug: "Office", count: "12 pieces" },
-];
-
-const stats = [
-  { value: "500+", label: "Unique Designs" },
-  { value: "12+", label: "Years of Craft" },
-  { value: "10K+", label: "Happy Homes" },
-  { value: "100%", label: "Sustainable Wood" },
-];
-
-const features = [
-  {
-    icon: Gem,
-    title: "Artisan Craftsmanship",
-    desc: "Each piece is meticulously handcrafted by master artisans with decades of woodworking expertise.",
-  },
-  {
-    icon: Leaf,
-    title: "Sustainably Sourced",
-    desc: "We use only FSC-certified wood and eco-friendly finishes — beautiful furniture that respects the planet.",
-  },
-  {
-    icon: Shield,
-    title: "10-Year Warranty",
-    desc: "Built to last generations. Every product comes with our ironclad quality guarantee.",
-  },
-  {
-    icon: Truck,
-    title: "White Glove Delivery",
-    desc: "Professional delivery and setup in your home. We handle everything with care.",
-  },
-  {
-    icon: Star,
-    title: "Award-Winning Design",
-    desc: "Recognized for excellence in Scandinavian-inspired design adapted for modern Indian homes.",
-  },
-  {
-    icon: Recycle,
-    title: "Circular Lifecycle",
-    desc: "Trade in your old furniture for credit. We refurbish and rehome, ensuring nothing goes to waste.",
-  },
+const testimonials = [
+  { name: "Priya Sharma", city: "Mumbai", text: "The quality is absolutely world-class. Our Nordisk sofa has been the centerpiece of our living room for 3 years and still looks brand new.", rating: 5 },
+  { name: "Rajesh Kumar", city: "Delhi", text: "Fantastic craftsmanship! The Alma dining table is stunning. Every guest compliments it. Worth every rupee.", rating: 5 },
+  { name: "Ananya Patel", city: "Bengaluru", text: "Feel Good Industries transformed our home. The design consultation was exceptional and delivery was on time.", rating: 5 },
 ];
 
 const Index = () => {
+  const featuredProducts = products.filter((p) => p.status === "active").slice(0, 6);
+
   return (
     <Layout>
-      {/* ===== HERO ===== */}
-      <section className="relative h-screen flex items-end overflow-hidden">
+      {/* ===== HERO BANNER ===== */}
+      <section className="relative min-h-[500px] md:min-h-[600px] lg:min-h-[80vh] flex items-center overflow-hidden bg-secondary">
         <img
-          src={heroImage}
-          alt="Luxurious Scandinavian living room by Feel Good Industries"
+          src={heroImg}
+          alt="Premium furniture collection by Feel Good Industries"
           className="absolute inset-0 w-full h-full object-cover"
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-foreground/70 via-foreground/20 to-transparent" />
-        <div className="relative z-10 w-full container-narrow px-6 md:px-12 lg:px-20 pb-16 md:pb-24">
-          <div className="max-w-2xl">
-            <p className="text-sm font-semibold uppercase tracking-[0.25em] text-accent mb-4 animate-fade-up">
+        <div className="absolute inset-0 bg-gradient-to-r from-foreground/80 via-foreground/50 to-transparent" />
+        <div className="relative z-10 container-wide px-4 md:px-8 lg:px-16">
+          <div className="max-w-xl">
+            <span className="inline-block bg-accent text-accent-foreground text-xs font-bold uppercase tracking-widest px-4 py-1.5 rounded-full mb-5 animate-fade-up">
               New Collection 2026
-            </p>
-            <h1 className="text-5xl md:text-7xl lg:text-8xl font-display font-semibold text-primary-foreground mb-6 animate-fade-up leading-[0.95]">
-              Furniture That
-              <br />
-              Feels Like Home
+            </span>
+            <h1 className="text-4xl md:text-5xl lg:text-6xl font-heading font-black text-primary-foreground uppercase leading-[1.05] mb-5 animate-fade-up">
+              Premium Furniture<br />
+              <span className="text-accent">Crafted for You</span>
             </h1>
-            <p className="text-lg md:text-xl text-primary-foreground/80 mb-10 animate-fade-up-delay font-body max-w-lg leading-relaxed">
-              Timeless Scandinavian design, handcrafted with heart in India. Pieces that elevate every moment.
+            <p className="text-base md:text-lg text-primary-foreground/80 mb-8 animate-fade-up-delay leading-relaxed max-w-md">
+              Handcrafted Scandinavian-inspired furniture designed in India. Experience world-class quality and timeless design.
             </p>
             <div className="flex flex-wrap gap-4 animate-fade-up-delay-2">
-              <Link
-                to="/products"
-                className="inline-flex items-center gap-2 bg-accent text-accent-foreground px-8 py-4 text-sm font-semibold tracking-wide hover:opacity-90 transition-opacity"
-              >
-                Shop Collection <ArrowRight size={16} />
+              <Link to="/products" className="btn-primary">
+                Explore Collection <ArrowRight size={16} />
               </Link>
-              <Link
-                to="/about"
-                className="inline-flex items-center gap-2 border border-primary-foreground/40 text-primary-foreground px-8 py-4 text-sm font-semibold tracking-wide hover:bg-primary-foreground/10 transition-colors"
-              >
-                Our Story
+              <Link to="/contact" className="btn-white">
+                Get Free Quote
               </Link>
             </div>
           </div>
         </div>
       </section>
 
-      {/* ===== STATS BAR ===== */}
-      <section className="bg-primary">
-        <div className="container-narrow px-6 md:px-12 lg:px-20">
-          <div className="grid grid-cols-2 md:grid-cols-4 divide-x divide-primary-foreground/10">
-            {stats.map((stat) => (
-              <div key={stat.label} className="text-center py-10 md:py-14">
-                <p className="text-3xl md:text-4xl font-display font-bold text-primary-foreground mb-1">
-                  {stat.value}
-                </p>
-                <p className="text-xs md:text-sm uppercase tracking-widest text-primary-foreground/60">
-                  {stat.label}
-                </p>
-              </div>
+      {/* ===== SHOP BY CATEGORIES ===== */}
+      <section className="section-padding">
+        <div className="container-wide">
+          <h2 className="section-title">Shop By Categories</h2>
+          <div className="section-divider" />
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-6 md:gap-8">
+            {categories.map((cat) => (
+              <Link
+                key={cat.id}
+                to={`/products?category=${encodeURIComponent(cat.name)}`}
+                className="category-circle"
+              >
+                <div className="category-circle-img">
+                  <img src={cat.image} alt={cat.name} className="w-full h-full object-cover" />
+                </div>
+                <span className="text-sm md:text-base font-bold text-foreground group-hover:text-accent transition-colors uppercase tracking-wide">
+                  {cat.name}
+                </span>
+              </Link>
             ))}
           </div>
         </div>
       </section>
 
-      {/* ===== COLLECTIONS GRID ===== */}
-      <section className="section-padding">
-        <div className="container-narrow">
-          <div className="flex flex-col md:flex-row md:items-end md:justify-between mb-14 gap-4">
-            <div>
-              <p className="text-sm font-semibold uppercase tracking-[0.2em] text-accent mb-3">
-                Collections
-              </p>
-              <h2 className="text-3xl md:text-5xl font-display font-semibold text-foreground leading-tight">
-                Designed for
-                <br className="hidden md:block" /> Every Room
-              </h2>
-            </div>
-            <Link
-              to="/products"
-              className="inline-flex items-center gap-2 text-sm font-semibold text-foreground hover:text-accent transition-colors self-start md:self-auto"
-            >
-              View All Products <ArrowRight size={14} />
+      {/* ===== FEATURED PRODUCTS ===== */}
+      <section className="section-padding bg-secondary">
+        <div className="container-wide">
+          <h2 className="section-title">Our Bestsellers</h2>
+          <p className="section-subtitle">Handpicked favourites loved by thousands of happy homeowners across India.</p>
+          <div className="section-divider" />
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            {featuredProducts.map((product) => (
+              <Link key={product.id} to={`/products/${product.id}`} className="product-card">
+                <div className="relative aspect-square bg-muted image-reveal">
+                  <img src={product.image} alt={product.name} className="w-full h-full object-cover" loading="lazy" />
+                  {product.tag && (
+                    <span className="absolute top-3 left-3 bg-accent text-accent-foreground text-[10px] font-bold uppercase tracking-wider px-3 py-1 rounded-full">
+                      {product.tag}
+                    </span>
+                  )}
+                </div>
+                <div className="p-4">
+                  <p className="text-[10px] font-bold uppercase tracking-widest text-accent mb-1">{product.category}</p>
+                  <h3 className="font-heading font-bold text-foreground text-base mb-1">{product.name}</h3>
+                  <p className="text-xs text-muted-foreground line-clamp-2">{product.description}</p>
+                  <span className="inline-flex items-center gap-1 text-xs font-bold text-accent mt-3 uppercase tracking-wider">
+                    View Details <ArrowRight size={12} />
+                  </span>
+                </div>
+              </Link>
+            ))}
+          </div>
+          <div className="text-center mt-10">
+            <Link to="/products" className="btn-outline">
+              View All Products <ArrowRight size={16} />
             </Link>
           </div>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
-            {collections.map((col) => (
-              <Link
-                key={col.name}
-                to={`/products?category=${encodeURIComponent(col.slug)}`}
-                className="group relative"
-              >
-                <div className="image-reveal aspect-[3/4] overflow-hidden">
-                  <img
-                    src={col.image}
-                    alt={col.name}
-                    className="w-full h-full object-cover"
-                    loading="lazy"
-                  />
-                </div>
-                <div className="mt-4">
-                  <h3 className="text-lg font-display font-semibold text-foreground group-hover:text-accent transition-colors">
-                    {col.name}
-                  </h3>
-                  <p className="text-xs text-muted-foreground uppercase tracking-wider mt-1">{col.count}</p>
-                </div>
-              </Link>
-            ))}
-          </div>
         </div>
       </section>
 
-      {/* ===== LIFESTYLE SPLIT — CRAFTSMANSHIP ===== */}
-      <section className="bg-secondary">
-        <div className="grid grid-cols-1 lg:grid-cols-2">
-          <div className="image-reveal overflow-hidden">
-            <img
-              src={craftsmanshipImg}
-              alt="Artisan craftsmanship detail"
-              className="w-full h-full object-cover min-h-[400px] lg:min-h-[600px]"
-              loading="lazy"
-            />
-          </div>
-          <div className="flex items-center section-padding">
-            <div className="max-w-md">
-              <p className="text-sm font-semibold uppercase tracking-[0.2em] text-accent mb-4">
-                Our Process
-              </p>
-              <h2 className="text-3xl md:text-4xl font-display font-semibold text-foreground mb-6 leading-tight">
-                Where Tradition
-                <br />Meets Precision
-              </h2>
-              <p className="text-muted-foreground leading-relaxed mb-4">
-                Every joint, every curve, every finish is the result of generations of woodworking mastery combined with modern design thinking. We don't cut corners — we craft them.
-              </p>
-              <p className="text-muted-foreground leading-relaxed mb-8">
-                From raw FSC-certified timber to the final hand-rubbed oil finish, each piece passes through 47 quality checkpoints before earning the Feel Good mark.
-              </p>
-              <Link
-                to="/about"
-                className="inline-flex items-center gap-2 text-sm font-semibold text-foreground hover:text-accent transition-colors"
-              >
-                Learn About Our Craft <ArrowRight size={14} />
-              </Link>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* ===== LIFESTYLE SPLIT — DINING (REVERSED) ===== */}
-      <section>
-        <div className="grid grid-cols-1 lg:grid-cols-2">
-          <div className="flex items-center section-padding order-2 lg:order-1">
-            <div className="max-w-md">
-              <p className="text-sm font-semibold uppercase tracking-[0.2em] text-accent mb-4">
-                Featured Space
-              </p>
-              <h2 className="text-3xl md:text-4xl font-display font-semibold text-foreground mb-6 leading-tight">
-                The Art of
-                <br />Gathering
-              </h2>
-              <p className="text-muted-foreground leading-relaxed mb-8">
-                Our dining collection transforms meals into memories. Solid hardwood tables that anchor the room, chairs that invite lingering conversation, and lighting that sets the perfect mood — every element considered.
-              </p>
-              <Link
-                to="/products?category=Dining"
-                className="inline-flex items-center gap-2 bg-primary text-primary-foreground px-8 py-4 text-sm font-semibold tracking-wide hover:opacity-90 transition-opacity"
-              >
-                Explore Dining <ArrowRight size={16} />
-              </Link>
-            </div>
-          </div>
-          <div className="image-reveal overflow-hidden order-1 lg:order-2">
-            <img
-              src={lifestyleDining}
-              alt="Elegant dining room setup"
-              className="w-full h-full object-cover min-h-[400px] lg:min-h-[600px]"
-              loading="lazy"
-            />
-          </div>
-        </div>
-      </section>
-
-      {/* ===== WHY FEEL GOOD — 6 FEATURES ===== */}
-      <section className="section-padding bg-primary">
-        <div className="container-narrow">
-          <div className="text-center mb-16">
-            <p className="text-sm font-semibold uppercase tracking-[0.2em] text-accent mb-3">
-              The Feel Good Difference
-            </p>
-            <h2 className="text-3xl md:text-5xl font-display font-semibold text-primary-foreground">
-              Why Choose Us
+      {/* ===== LIFESTYLE BANNER ===== */}
+      <section className="relative min-h-[400px] md:min-h-[500px] flex items-center overflow-hidden">
+        <img src={lifestyleDining} alt="Beautiful dining room" className="absolute inset-0 w-full h-full object-cover" />
+        <div className="absolute inset-0 bg-gradient-to-r from-foreground/75 via-foreground/40 to-transparent" />
+        <div className="relative z-10 container-wide px-4 md:px-8 lg:px-16">
+          <div className="max-w-lg">
+            <span className="text-accent text-xs font-bold uppercase tracking-widest mb-3 inline-block">Dining Collection</span>
+            <h2 className="text-3xl md:text-5xl font-heading font-black text-primary-foreground uppercase leading-tight mb-4">
+              The Art of<br />Gathering
             </h2>
+            <p className="text-primary-foreground/75 mb-8 leading-relaxed">
+              Solid hardwood tables, sculpted chairs, and ambient lighting — every element designed for memorable meals.
+            </p>
+            <Link to="/products?category=Dining" className="btn-primary">
+              Shop Dining <ArrowRight size={16} />
+            </Link>
           </div>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-12 gap-y-14">
-            {features.map((f) => (
-              <div key={f.title} className="flex gap-5">
-                <div className="flex-shrink-0 w-12 h-12 rounded-full bg-primary-foreground/10 flex items-center justify-center">
-                  <f.icon size={20} className="text-accent" />
-                </div>
-                <div>
-                  <h3 className="text-base font-semibold text-primary-foreground mb-2 font-body">
-                    {f.title}
-                  </h3>
-                  <p className="text-sm text-primary-foreground/60 leading-relaxed">{f.desc}</p>
-                </div>
+        </div>
+      </section>
+
+      {/* ===== WHY CHOOSE US ===== */}
+      <section className="section-padding">
+        <div className="container-wide">
+          <h2 className="section-title">Why Choose Feel Good?</h2>
+          <div className="section-divider" />
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-0">
+            {/* Left: Image */}
+            <div className="image-reveal rounded-lg overflow-hidden">
+              <img src={craftsmanshipImg} alt="Artisan craftsmanship" className="w-full h-full object-cover min-h-[350px]" />
+            </div>
+            {/* Right: Features */}
+            <div className="flex flex-col justify-center p-6 md:p-10 lg:p-14 bg-secondary rounded-lg">
+              <div className="space-y-6">
+                {[
+                  { title: "Handcrafted by Master Artisans", desc: "Each piece passes through 47 quality checkpoints before earning the Feel Good mark." },
+                  { title: "FSC-Certified Sustainable Wood", desc: "100% responsibly sourced materials. Beautiful furniture that respects the planet." },
+                  { title: "10-Year Ironclad Warranty", desc: "Built to last generations. We stand behind every product we create." },
+                  { title: "White Glove Delivery & Setup", desc: "Professional delivery, assembly, and placement — we handle everything with care." },
+                ].map((item, i) => (
+                  <div key={i} className="flex gap-4">
+                    <div className="w-8 h-8 rounded-full bg-accent flex items-center justify-center text-accent-foreground text-xs font-bold flex-shrink-0 mt-0.5">
+                      {i + 1}
+                    </div>
+                    <div>
+                      <h3 className="font-heading font-bold text-foreground text-sm mb-1">{item.title}</h3>
+                      <p className="text-xs text-muted-foreground leading-relaxed">{item.desc}</p>
+                    </div>
+                  </div>
+                ))}
               </div>
-            ))}
+            </div>
           </div>
         </div>
       </section>
 
       {/* ===== BEDROOM LIFESTYLE BANNER ===== */}
-      <section className="relative h-[70vh] flex items-center overflow-hidden">
-        <img
-          src={lifestyleBedroom}
-          alt="Serene bedroom designed by Feel Good Industries"
-          className="absolute inset-0 w-full h-full object-cover"
-          loading="lazy"
-        />
-        <div className="absolute inset-0 bg-gradient-to-r from-foreground/60 via-foreground/30 to-transparent" />
-        <div className="relative z-10 container-narrow px-6 md:px-12 lg:px-20">
-          <div className="max-w-lg">
-            <p className="text-sm font-semibold uppercase tracking-[0.2em] text-accent mb-4">
-              Bedroom Collection
-            </p>
-            <h2 className="text-3xl md:text-5xl font-display font-semibold text-primary-foreground mb-6 leading-tight">
-              Sleep in
-              <br />Pure Comfort
+      <section className="relative min-h-[400px] md:min-h-[500px] flex items-center overflow-hidden">
+        <img src={lifestyleBedroom} alt="Serene bedroom" className="absolute inset-0 w-full h-full object-cover" />
+        <div className="absolute inset-0 bg-gradient-to-l from-foreground/75 via-foreground/40 to-transparent" />
+        <div className="relative z-10 container-wide px-4 md:px-8 lg:px-16 flex justify-end">
+          <div className="max-w-lg text-right">
+            <span className="text-accent text-xs font-bold uppercase tracking-widest mb-3 inline-block">Bedroom Collection</span>
+            <h2 className="text-3xl md:text-5xl font-heading font-black text-primary-foreground uppercase leading-tight mb-4">
+              Sleep in<br />Pure Comfort
             </h2>
             <p className="text-primary-foreground/75 mb-8 leading-relaxed">
               Platform beds, nightstands, and dressers — all crafted from natural oak for a sanctuary of calm.
             </p>
-            <Link
-              to="/products?category=Bedroom"
-              className="inline-flex items-center gap-2 bg-accent text-accent-foreground px-8 py-4 text-sm font-semibold tracking-wide hover:opacity-90 transition-opacity"
-            >
+            <Link to="/products?category=Bedroom" className="btn-primary">
               Shop Bedroom <ArrowRight size={16} />
             </Link>
           </div>
         </div>
       </section>
 
+      {/* ===== TESTIMONIALS ===== */}
+      <section className="section-padding bg-secondary">
+        <div className="container-wide">
+          <h2 className="section-title">What Our Customers Say</h2>
+          <div className="section-divider" />
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            {testimonials.map((t, i) => (
+              <div key={i} className="bg-background rounded-lg p-6 md:p-8 border border-border">
+                <Quote size={24} className="text-accent/30 mb-4" />
+                <div className="flex gap-0.5 mb-4">
+                  {Array.from({ length: t.rating }).map((_, j) => (
+                    <Star key={j} size={14} className="fill-accent text-accent" />
+                  ))}
+                </div>
+                <p className="text-sm text-muted-foreground leading-relaxed mb-6">"{t.text}"</p>
+                <div>
+                  <p className="text-sm font-bold text-foreground">{t.name}</p>
+                  <p className="text-xs text-muted-foreground">{t.city}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ===== STATS BAR ===== */}
+      <section className="bg-primary py-12 md:py-16">
+        <div className="container-wide px-4 md:px-8 lg:px-16">
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
+            {[
+              { value: "500+", label: "Unique Designs" },
+              { value: "12+", label: "Years of Craft" },
+              { value: "10K+", label: "Happy Homes" },
+              { value: "100%", label: "Sustainable" },
+            ].map((s) => (
+              <div key={s.label} className="text-center">
+                <p className="text-3xl md:text-4xl font-heading font-black text-accent">{s.value}</p>
+                <p className="text-xs md:text-sm uppercase tracking-widest text-primary-foreground/60 mt-1">{s.label}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* ===== FINAL CTA ===== */}
       <section className="section-padding">
-        <div className="container-narrow">
-          <div className="bg-secondary rounded-sm px-8 py-16 md:px-16 md:py-24 text-center">
-            <p className="text-sm font-semibold uppercase tracking-[0.2em] text-accent mb-3">
-              Let's Talk
-            </p>
-            <h2 className="text-3xl md:text-5xl font-display font-semibold text-foreground mb-6 leading-tight">
-              Ready to Transform
-              <br />Your Space?
+        <div className="container-wide">
+          <div className="bg-primary rounded-2xl px-6 py-12 md:px-12 md:py-16 lg:px-20 lg:py-20 text-center">
+            <h2 className="text-2xl md:text-4xl lg:text-5xl font-heading font-black text-primary-foreground uppercase mb-4">
+              Ready to Transform Your Space?
             </h2>
-            <p className="text-muted-foreground mb-10 max-w-lg mx-auto leading-relaxed">
-              Whether you're furnishing a new home or refreshing a single room, our design consultants are here to guide you every step of the way.
+            <p className="text-primary-foreground/70 mb-8 max-w-lg mx-auto">
+              Whether you're furnishing a new home or refreshing a room, our design consultants are here to help.
             </p>
             <div className="flex flex-wrap justify-center gap-4">
-              <Link
-                to="/contact"
-                className="inline-flex items-center gap-2 bg-primary text-primary-foreground px-10 py-4 text-sm font-semibold tracking-wide hover:opacity-90 transition-opacity"
-              >
-                Get In Touch <ArrowRight size={16} />
+              <Link to="/contact" className="btn-primary">
+                Get Free Consultation <ArrowRight size={16} />
               </Link>
-              <Link
-                to="/gallery"
-                className="inline-flex items-center gap-2 border border-border text-foreground px-10 py-4 text-sm font-semibold tracking-wide hover:bg-muted transition-colors"
-              >
+              <Link to="/gallery" className="btn-white">
                 View Our Work
               </Link>
             </div>

@@ -1,88 +1,104 @@
+import productSofa from "@/assets/product-sofa.jpg";
+import productDiningTable from "@/assets/product-dining-table.jpg";
+import productDesk from "@/assets/product-desk.jpg";
+import productBookshelf from "@/assets/product-bookshelf.jpg";
+import productArmchair from "@/assets/product-armchair.jpg";
+import livingImg from "@/assets/collection-living.jpg";
+import bedroomImg from "@/assets/collection-bedroom.jpg";
+import diningImg from "@/assets/collection-dining.jpg";
+import officeImg from "@/assets/collection-office.jpg";
+
 export interface Product {
   id: string;
   name: string;
   description: string;
   category: string;
-  images: string[];
+  image: string;
   status: "active" | "inactive";
+  tag?: string;
 }
 
 export interface Category {
   id: string;
   name: string;
   slug: string;
+  image: string;
 }
 
 export const categories: Category[] = [
-  { id: "1", name: "Living Room", slug: "living-room" },
-  { id: "2", name: "Bedroom", slug: "bedroom" },
-  { id: "3", name: "Dining", slug: "dining" },
-  { id: "4", name: "Office", slug: "office" },
+  { id: "1", name: "Living Room", slug: "living-room", image: livingImg },
+  { id: "2", name: "Bedroom", slug: "bedroom", image: bedroomImg },
+  { id: "3", name: "Dining", slug: "dining", image: diningImg },
+  { id: "4", name: "Office", slug: "office", image: officeImg },
 ];
 
 export const products: Product[] = [
   {
     id: "1",
-    name: "Nordisk Sofa",
-    description: "A beautifully crafted 3-seater sofa with solid oak legs and premium linen upholstery. Designed for comfort and durability, this piece brings warmth to any living space.",
+    name: "Nordisk 3-Seater Sofa",
+    description: "Beautifully crafted 3-seater with solid oak legs and premium linen upholstery. Designed for ultimate comfort and durability.",
     category: "Living Room",
-    images: [],
+    image: productSofa,
     status: "active",
+    tag: "Bestseller",
   },
   {
     id: "2",
-    name: "Alma Dining Table",
-    description: "Handcrafted from sustainable oak wood, this dining table seats six comfortably. Clean lines and a natural finish celebrate the beauty of Scandinavian design.",
+    name: "Alma Dining Table Set",
+    description: "Handcrafted from sustainable oak wood. Seats six comfortably with clean Scandinavian lines and a natural finish.",
     category: "Dining",
-    images: [],
+    image: productDiningTable,
     status: "active",
+    tag: "New Arrival",
   },
   {
     id: "3",
     name: "Sova Platform Bed",
-    description: "Minimalist platform bed in natural oak with an integrated headboard. Low-profile design creates a serene, grounded sleeping environment.",
+    description: "Minimalist platform bed in natural oak with integrated headboard. Low-profile design for a serene sleeping environment.",
     category: "Bedroom",
-    images: [],
+    image: bedroomImg,
     status: "active",
   },
   {
     id: "4",
     name: "Arbete Standing Desk",
-    description: "Ergonomic standing desk with smooth height adjustment. Solid wood top with powder-coated steel frame for a clean, professional workspace.",
+    description: "Ergonomic standing desk with smooth height adjustment. Solid wood top with powder-coated steel frame.",
     category: "Office",
-    images: [],
+    image: productDesk,
     status: "active",
+    tag: "Popular",
   },
   {
     id: "5",
-    name: "Ljus Floor Lamp",
-    description: "Sculptural floor lamp with a warm brass finish and linen shade. Casts a soft, ambient glow perfect for reading corners and living spaces.",
+    name: "Vila Accent Armchair",
+    description: "Generously proportioned armchair with deep cushioning and gentle curves. Upholstered in premium bouclé fabric.",
     category: "Living Room",
-    images: [],
+    image: productArmchair,
     status: "active",
+    tag: "New Arrival",
   },
   {
     id: "6",
-    name: "Vila Armchair",
-    description: "Generously proportioned armchair with deep cushioning and gentle curves. Upholstered in bouclé fabric for a tactile, inviting experience.",
-    category: "Living Room",
-    images: [],
+    name: "Skog Bookshelf",
+    description: "Open-concept bookshelf in solid walnut with asymmetric shelving. A statement piece for storage and display.",
+    category: "Office",
+    image: productBookshelf,
     status: "active",
   },
   {
     id: "7",
-    name: "Skog Bookshelf",
-    description: "Open-concept bookshelf in solid walnut with asymmetric shelving. A statement piece that blends storage with artistic display.",
-    category: "Office",
-    images: [],
+    name: "Middag Dining Chair",
+    description: "Sculpted wood dining chair with tapered legs. Lightweight yet sturdy, perfect for everyday use.",
+    category: "Dining",
+    image: diningImg,
     status: "active",
   },
   {
     id: "8",
-    name: "Middag Dining Chair",
-    description: "Stackable dining chair with a sculpted wood seat and tapered legs. Lightweight yet sturdy, perfect for everyday use.",
-    category: "Dining",
-    images: [],
+    name: "Ljus Floor Lamp",
+    description: "Sculptural floor lamp with warm brass finish and linen shade. Perfect ambient lighting for any living space.",
+    category: "Living Room",
+    image: livingImg,
     status: "active",
   },
 ];

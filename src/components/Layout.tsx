@@ -1,10 +1,10 @@
 import { Link, useLocation } from "react-router-dom";
 import { useState } from "react";
-import { Menu, X } from "lucide-react";
+import { Menu, X, Phone, MapPin, Truck, ShieldCheck, RotateCcw, Award } from "lucide-react";
 
 const navLinks = [
   { to: "/", label: "Home" },
-  { to: "/about", label: "About" },
+  { to: "/about", label: "About Us" },
   { to: "/products", label: "Products" },
   { to: "/gallery", label: "Gallery" },
   { to: "/contact", label: "Contact" },
@@ -16,21 +16,37 @@ const Layout = ({ children }: { children: React.ReactNode }) => {
 
   return (
     <div className="min-h-screen flex flex-col">
+      {/* Announcement Bar */}
+      <div className="bg-primary text-primary-foreground overflow-hidden">
+        <div className="flex items-center justify-center h-10 text-xs md:text-sm font-medium tracking-wide gap-2">
+          <Truck size={14} />
+          <span>Free Delivery Across India</span>
+          <span className="mx-3 opacity-30">|</span>
+          <ShieldCheck size={14} />
+          <span>10-Year Warranty</span>
+          <span className="mx-3 opacity-30 hidden sm:inline">|</span>
+          <span className="hidden sm:inline-flex items-center gap-1">
+            <RotateCcw size={14} />
+            <span>15-Day Easy Returns</span>
+          </span>
+        </div>
+      </div>
+
       {/* Navbar */}
-      <header className="fixed top-0 left-0 right-0 z-50 bg-background/90 backdrop-blur-md border-b">
-        <nav className="container-narrow flex items-center justify-between h-16 px-6 md:px-12 lg:px-20">
-          <Link to="/" className="font-display text-xl font-semibold tracking-tight text-foreground">
-            Feel Good Industries
+      <header className="sticky top-0 z-50 bg-background border-b shadow-sm">
+        <nav className="container-wide flex items-center justify-between h-16 px-4 md:px-8 lg:px-16">
+          <Link to="/" className="font-heading text-lg md:text-xl font-extrabold tracking-tight text-foreground uppercase">
+            Feel Good<span className="text-accent">.</span>
           </Link>
 
           {/* Desktop nav */}
-          <ul className="hidden md:flex items-center gap-8">
+          <ul className="hidden lg:flex items-center gap-8">
             {navLinks.map((link) => (
               <li key={link.to}>
                 <Link
                   to={link.to}
-                  className={`text-sm font-medium tracking-wide transition-colors hover:text-accent ${
-                    location.pathname === link.to ? "text-accent" : "text-muted-foreground"
+                  className={`text-sm font-semibold uppercase tracking-wider transition-colors hover:text-accent ${
+                    location.pathname === link.to ? "text-accent" : "text-foreground"
                   }`}
                 >
                   {link.label}
@@ -39,9 +55,19 @@ const Layout = ({ children }: { children: React.ReactNode }) => {
             ))}
           </ul>
 
+          <div className="hidden lg:flex items-center gap-4">
+            <a href="tel:+919000000000" className="flex items-center gap-2 text-sm font-medium text-muted-foreground hover:text-accent transition-colors">
+              <Phone size={16} />
+              <span>Call Us</span>
+            </a>
+            <Link to="/contact" className="btn-primary text-xs py-2.5 px-5">
+              Get Quote
+            </Link>
+          </div>
+
           {/* Mobile toggle */}
           <button
-            className="md:hidden text-foreground"
+            className="lg:hidden text-foreground"
             onClick={() => setMobileOpen(!mobileOpen)}
             aria-label="Toggle menu"
           >
@@ -51,14 +77,16 @@ const Layout = ({ children }: { children: React.ReactNode }) => {
 
         {/* Mobile nav */}
         {mobileOpen && (
-          <div className="md:hidden bg-background border-b">
-            <ul className="flex flex-col px-6 py-4 gap-4">
+          <div className="lg:hidden bg-background border-t">
+            <ul className="flex flex-col px-4 py-4 gap-1">
               {navLinks.map((link) => (
                 <li key={link.to}>
                   <Link
                     to={link.to}
-                    className={`text-sm font-medium tracking-wide ${
-                      location.pathname === link.to ? "text-accent" : "text-muted-foreground"
+                    className={`block py-3 px-3 text-sm font-semibold uppercase tracking-wider rounded-md ${
+                      location.pathname === link.to
+                        ? "text-accent bg-accent/5"
+                        : "text-foreground hover:bg-muted"
                     }`}
                     onClick={() => setMobileOpen(false)}
                   >
@@ -66,30 +94,70 @@ const Layout = ({ children }: { children: React.ReactNode }) => {
                   </Link>
                 </li>
               ))}
+              <li className="pt-2">
+                <Link
+                  to="/contact"
+                  className="btn-primary w-full text-center text-xs py-3"
+                  onClick={() => setMobileOpen(false)}
+                >
+                  Get Quote
+                </Link>
+              </li>
             </ul>
           </div>
         )}
       </header>
 
       {/* Main content */}
-      <main className="flex-1 pt-16">{children}</main>
+      <main className="flex-1">{children}</main>
+
+      {/* Trust Strip */}
+      <section className="bg-secondary border-t">
+        <div className="container-wide px-4 md:px-8 lg:px-16 py-8">
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
+            {[
+              { icon: Truck, label: "Free Delivery", sub: "Pan India" },
+              { icon: ShieldCheck, label: "10-Year Warranty", sub: "On All Products" },
+              { icon: RotateCcw, label: "Easy Returns", sub: "15-Day Policy" },
+              { icon: Award, label: "Premium Quality", sub: "Handcrafted" },
+            ].map((item) => (
+              <div key={item.label} className="trust-badge">
+                <item.icon size={28} className="text-accent" />
+                <div>
+                  <p className="text-sm font-bold text-foreground">{item.label}</p>
+                  <p className="text-xs text-muted-foreground">{item.sub}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
 
       {/* Footer */}
       <footer className="bg-primary text-primary-foreground">
-        <div className="container-narrow section-padding">
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-12">
+        <div className="container-wide px-4 md:px-8 lg:px-16 py-12 md:py-16">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
             <div>
-              <h3 className="font-display text-lg font-semibold mb-4">Feel Good Industries</h3>
-              <p className="text-sm opacity-80 leading-relaxed">
-                Crafting timeless furniture that brings warmth and beauty to every home. Designed in India, inspired by the world.
+              <h3 className="font-heading text-xl font-extrabold uppercase mb-4">
+                Feel Good<span className="text-accent">.</span>
+              </h3>
+              <p className="text-sm opacity-75 leading-relaxed mb-4">
+                Premium handcrafted furniture designed in India, inspired by global aesthetics. Making every home feel extraordinary.
               </p>
+              <div className="flex gap-3">
+                {["facebook", "instagram", "twitter"].map((s) => (
+                  <span key={s} className="w-9 h-9 rounded-full bg-primary-foreground/10 flex items-center justify-center text-xs uppercase font-bold hover:bg-accent transition-colors cursor-pointer">
+                    {s[0].toUpperCase()}
+                  </span>
+                ))}
+              </div>
             </div>
             <div>
-              <h4 className="text-sm font-semibold uppercase tracking-wider mb-4 opacity-70">Quick Links</h4>
-              <ul className="space-y-2">
+              <h4 className="text-sm font-bold uppercase tracking-wider mb-4">Quick Links</h4>
+              <ul className="space-y-2.5">
                 {navLinks.map((link) => (
                   <li key={link.to}>
-                    <Link to={link.to} className="text-sm opacity-80 hover:opacity-100 transition-opacity">
+                    <Link to={link.to} className="text-sm opacity-75 hover:opacity-100 hover:text-accent transition-all">
                       {link.label}
                     </Link>
                   </li>
@@ -97,17 +165,34 @@ const Layout = ({ children }: { children: React.ReactNode }) => {
               </ul>
             </div>
             <div>
-              <h4 className="text-sm font-semibold uppercase tracking-wider mb-4 opacity-70">Contact</h4>
-              <p className="text-sm opacity-80 leading-relaxed">
-                No.6/467, Srigandhika Kavalu<br />
-                Near Markandeshwara Temple<br />
-                Hegganahalli, Bengaluru – 560091
-              </p>
-              <p className="text-sm opacity-60 mt-3">GST: 29AAGFF7784AIZB</p>
+              <h4 className="text-sm font-bold uppercase tracking-wider mb-4">Categories</h4>
+              <ul className="space-y-2.5">
+                {["Living Room", "Bedroom", "Dining", "Office"].map((cat) => (
+                  <li key={cat}>
+                    <Link to={`/products?category=${encodeURIComponent(cat)}`} className="text-sm opacity-75 hover:opacity-100 hover:text-accent transition-all">
+                      {cat} Furniture
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <div>
+              <h4 className="text-sm font-bold uppercase tracking-wider mb-4">Contact Info</h4>
+              <div className="space-y-3 text-sm opacity-75">
+                <div className="flex gap-3">
+                  <MapPin size={16} className="flex-shrink-0 mt-0.5" />
+                  <p>No.6/467, Srigandhika Kavalu, Near Markandeshwara Temple, Hegganahalli, Bengaluru – 560091</p>
+                </div>
+                <div className="flex gap-3">
+                  <Phone size={16} className="flex-shrink-0 mt-0.5" />
+                  <p>+91 90000 00000</p>
+                </div>
+                <p className="text-xs opacity-60 mt-2">GST: 29AAGFF7784AIZB</p>
+              </div>
             </div>
           </div>
-          <div className="mt-12 pt-8 border-t border-primary-foreground/10 text-center">
-            <p className="text-xs opacity-50">© {new Date().getFullYear()} Feel Good Industries. All rights reserved.</p>
+          <div className="mt-10 pt-6 border-t border-primary-foreground/10 text-center">
+            <p className="text-xs opacity-40">© {new Date().getFullYear()} Feel Good Industries. All rights reserved.</p>
           </div>
         </div>
       </footer>
