@@ -48,18 +48,17 @@ const Index = () => {
         <div className="container-wide">
           <ScrollReveal>
             <h2 className="section-title">Shop By Categories</h2>
+            <p className="section-subtitle">Explore our curated collections designed for every room in your home.</p>
             <div className="section-divider" />
           </ScrollReveal>
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-6 md:gap-8">
+          <div className="flex flex-wrap justify-center gap-3 md:gap-4">
             {categories.map((cat, i) => (
-              <ScrollReveal key={cat.id} delay={i * 100}>
-                <Link to={`/products?category=${encodeURIComponent(cat.name)}`} className="category-circle">
-                  <div className="category-circle-img">
-                    <img src={cat.image} alt={cat.name} className="w-full h-full object-cover" />
-                  </div>
-                  <span className="text-sm md:text-base font-bold text-foreground group-hover:text-accent transition-colors uppercase tracking-wide">
-                    {cat.name}
-                  </span>
+              <ScrollReveal key={cat.id} delay={i * 80}>
+                <Link
+                  to={`/products?category=${encodeURIComponent(cat.name)}`}
+                  className="px-6 py-3 bg-secondary text-foreground text-sm font-bold uppercase tracking-wider rounded-full border border-border hover:bg-accent hover:text-accent-foreground hover:border-accent transition-all hover-lift"
+                >
+                  {cat.name}
                 </Link>
               </ScrollReveal>
             ))}
