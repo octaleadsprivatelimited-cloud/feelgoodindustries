@@ -1,5 +1,6 @@
 import { useParams, Link } from "react-router-dom";
 import Layout from "@/components/Layout";
+import { ScrollReveal } from "@/hooks/useScrollAnimation";
 import { products } from "@/data/products";
 import { ArrowLeft, ArrowRight, ShieldCheck, Truck, RotateCcw } from "lucide-react";
 
@@ -12,9 +13,7 @@ const ProductDetail = () => {
       <Layout>
         <section className="section-padding text-center py-32">
           <h1 className="text-2xl font-heading font-bold text-foreground">Product not found</h1>
-          <Link to="/products" className="text-accent mt-4 inline-block text-sm font-semibold">
-            ← Back to Products
-          </Link>
+          <Link to="/products" className="text-accent mt-4 inline-block text-sm font-semibold">← Back to Products</Link>
         </section>
       </Layout>
     );
@@ -38,65 +37,65 @@ const ProductDetail = () => {
       <section className="section-padding">
         <div className="container-wide">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-14">
-            {/* Image */}
-            <div className="aspect-square rounded-lg overflow-hidden bg-secondary">
-              <img src={product.image} alt={product.name} className="w-full h-full object-cover" />
-            </div>
-
-            {/* Details */}
-            <div className="flex flex-col justify-center">
-              {product.tag && (
-                <span className="inline-block self-start bg-accent text-accent-foreground text-[10px] font-bold uppercase tracking-widest px-3 py-1 rounded-full mb-3">
-                  {product.tag}
-                </span>
-              )}
-              <p className="text-xs font-bold uppercase tracking-widest text-accent mb-2">{product.category}</p>
-              <h1 className="text-2xl md:text-3xl lg:text-4xl font-heading font-black text-foreground uppercase mb-4">
-                {product.name}
-              </h1>
-              <p className="text-muted-foreground leading-relaxed mb-8">{product.description}</p>
-
-              {/* Trust badges inline */}
-              <div className="grid grid-cols-3 gap-4 mb-8 py-6 border-y border-border">
-                {[
-                  { icon: Truck, label: "Free Delivery" },
-                  { icon: ShieldCheck, label: "10-Year Warranty" },
-                  { icon: RotateCcw, label: "Easy Returns" },
-                ].map((b) => (
-                  <div key={b.label} className="flex flex-col items-center text-center gap-1">
-                    <b.icon size={20} className="text-accent" />
-                    <span className="text-[10px] font-bold uppercase tracking-wider text-muted-foreground">{b.label}</span>
-                  </div>
-                ))}
+            <ScrollReveal direction="left">
+              <div className="aspect-square rounded-lg overflow-hidden bg-secondary">
+                <img src={product.image} alt={product.name} className="w-full h-full object-cover" />
               </div>
+            </ScrollReveal>
 
-              <div className="flex flex-wrap gap-4">
-                <Link to="/contact" className="btn-primary">
-                  Enquire Now <ArrowRight size={16} />
-                </Link>
-                <Link to="/products" className="btn-outline">
-                  <ArrowLeft size={16} /> All Products
-                </Link>
+            <ScrollReveal direction="right">
+              <div className="flex flex-col justify-center">
+                {product.tag && (
+                  <span className="inline-block self-start bg-accent text-accent-foreground text-[10px] font-bold uppercase tracking-widest px-3 py-1 rounded-full mb-3">
+                    {product.tag}
+                  </span>
+                )}
+                <p className="text-xs font-bold uppercase tracking-widest text-accent mb-2">{product.category}</p>
+                <h1 className="text-2xl md:text-3xl lg:text-4xl font-heading font-black text-foreground uppercase mb-4">
+                  {product.name}
+                </h1>
+                <p className="text-muted-foreground leading-relaxed mb-8">{product.description}</p>
+
+                <div className="grid grid-cols-3 gap-4 mb-8 py-6 border-y border-border">
+                  {[
+                    { icon: Truck, label: "Free Delivery" },
+                    { icon: ShieldCheck, label: "10-Year Warranty" },
+                    { icon: RotateCcw, label: "Easy Returns" },
+                  ].map((b) => (
+                    <div key={b.label} className="flex flex-col items-center text-center gap-1">
+                      <b.icon size={20} className="text-accent" />
+                      <span className="text-[10px] font-bold uppercase tracking-wider text-muted-foreground">{b.label}</span>
+                    </div>
+                  ))}
+                </div>
+
+                <div className="flex flex-wrap gap-4">
+                  <Link to="/contact" className="btn-primary">Enquire Now <ArrowRight size={16} /></Link>
+                  <Link to="/products" className="btn-outline"><ArrowLeft size={16} /> All Products</Link>
+                </div>
               </div>
-            </div>
+            </ScrollReveal>
           </div>
 
-          {/* Related */}
           {relatedProducts.length > 0 && (
             <div className="mt-16 md:mt-24">
-              <h2 className="section-title text-xl md:text-2xl">You May Also Like</h2>
-              <div className="section-divider" />
+              <ScrollReveal>
+                <h2 className="section-title text-xl md:text-2xl">You May Also Like</h2>
+                <div className="section-divider" />
+              </ScrollReveal>
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-                {relatedProducts.map((rp) => (
-                  <Link key={rp.id} to={`/products/${rp.id}`} className="product-card">
-                    <div className="aspect-square bg-muted image-reveal">
-                      <img src={rp.image} alt={rp.name} className="w-full h-full object-cover" loading="lazy" />
-                    </div>
-                    <div className="p-4">
-                      <p className="text-[10px] font-bold uppercase tracking-widest text-accent mb-1">{rp.category}</p>
-                      <h3 className="font-heading font-bold text-foreground text-sm">{rp.name}</h3>
-                    </div>
-                  </Link>
+                {relatedProducts.map((rp, i) => (
+                  <ScrollReveal key={rp.id} delay={i * 100}>
+                    <Link to={`/products/${rp.id}`} className="product-card block">
+                      <div className="aspect-square bg-muted image-reveal">
+                        <img src={rp.image} alt={rp.name} className="w-full h-full object-cover" loading="lazy" />
+                      </div>
+                      <div className="p-4">
+                        <p className="text-[10px] font-bold uppercase tracking-widest text-accent mb-1">{rp.category}</p>
+                        <h3 className="font-heading font-bold text-foreground text-sm">{rp.name}</h3>
+                      </div>
+                    </Link>
+                  </ScrollReveal>
                 ))}
               </div>
             </div>
