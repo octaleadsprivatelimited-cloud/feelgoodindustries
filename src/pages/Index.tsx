@@ -226,24 +226,24 @@ const Index = () => {
             <p className="section-subtitle">Handpicked favourites loved by thousands of happy homeowners across India.</p>
             <div className="section-divider" />
           </ScrollReveal>
-          <div className="flex gap-4 overflow-x-auto pb-3 snap-x snap-mandatory scrollbar-hide sm:grid sm:grid-cols-2 lg:grid-cols-3 sm:gap-6 sm:overflow-visible sm:pb-0">
+          <div className="grid grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-6">
             {featuredProducts.map((product, i) => (
               <ScrollReveal key={product.id} delay={i * 80}>
-                <Link to={`/products/${product.id}`} className="product-card flex-shrink-0 w-64 snap-start sm:w-auto">
+                <Link to={`/products/${product.id}`} className="product-card">
                   <div className="relative aspect-square bg-muted image-reveal">
                     <img src={product.image} alt={product.name} className="w-full h-full object-cover" loading="lazy" />
                     {product.tag && (
-                      <span className="absolute top-3 left-3 bg-accent text-accent-foreground text-[10px] font-bold uppercase tracking-wider px-3 py-1 rounded-full">
+                      <span className="absolute top-2 left-2 sm:top-3 sm:left-3 bg-accent text-accent-foreground text-[8px] sm:text-[10px] font-bold uppercase tracking-wider px-2 sm:px-3 py-0.5 sm:py-1 rounded-full">
                         {product.tag}
                       </span>
                     )}
                   </div>
-                  <div className="p-4">
-                    <p className="text-[10px] font-bold uppercase tracking-widest text-accent mb-1">{product.category}</p>
-                    <h3 className="font-heading font-bold text-foreground text-base mb-1">{product.name}</h3>
-                    <p className="text-xs text-muted-foreground line-clamp-2">{product.description}</p>
-                    <span className="inline-flex items-center gap-1 text-xs font-bold text-accent mt-3 uppercase tracking-wider">
-                      View Details <ArrowRight size={12} />
+                  <div className="p-2.5 sm:p-4">
+                    <p className="text-[8px] sm:text-[10px] font-bold uppercase tracking-widest text-accent mb-0.5">{product.category}</p>
+                    <h3 className="font-heading font-bold text-foreground text-xs sm:text-base mb-0.5 line-clamp-1">{product.name}</h3>
+                    <p className="text-[10px] sm:text-xs text-muted-foreground line-clamp-1 sm:line-clamp-2 hidden sm:block">{product.description}</p>
+                    <span className="inline-flex items-center gap-1 text-[10px] sm:text-xs font-bold text-accent mt-1.5 sm:mt-3 uppercase tracking-wider">
+                      View <ArrowRight size={10} />
                     </span>
                   </div>
                 </Link>
