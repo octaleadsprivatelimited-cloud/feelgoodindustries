@@ -25,6 +25,8 @@ import InteriorDetail from "./pages/InteriorDetail";
 import AdminInteriors from "./pages/admin/Interiors";
 import ResidentialInteriors from "./pages/ResidentialInteriors";
 import ResidentialSubPage from "./pages/ResidentialSubPage";
+import CommercialInteriors from "./pages/CommercialInteriors";
+import CommercialSubPage from "./pages/CommercialSubPage";
 
 const queryClient = new QueryClient();
 
@@ -44,6 +46,8 @@ const App = () => (
             <Route path="/interiors/:slug" element={<InteriorDetail />} />
             <Route path="/residential" element={<ResidentialInteriors />} />
             <Route path="/residential/:category" element={<ResidentialSubPage />} />
+            <Route path="/commercial" element={<CommercialInteriors />} />
+            <Route path="/commercial/:category" element={<CommercialSubPage />} />
             <Route path="/gallery" element={<Gallery />} />
             <Route path="/testimonials" element={<Testimonials />} />
             <Route path="/blog" element={<Blog />} />

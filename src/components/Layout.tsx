@@ -8,6 +8,7 @@ const navLinks = [
   { to: "/about", label: "About Us" },
   { to: "/products", label: "Products" },
   { to: "/residential", label: "Residential Interiors" },
+  { to: "/commercial", label: "Commercial Interiors" },
   { to: "/interiors", label: "Interiors" },
   { to: "/gallery", label: "Gallery" },
   { to: "/blog", label: "Blog" },
