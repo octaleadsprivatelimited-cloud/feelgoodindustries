@@ -1,6 +1,6 @@
 import { Link, useLocation } from "react-router-dom";
 import { useState, useRef, useEffect } from "react";
-import { Menu, X, Phone, MapPin, Truck, ShieldCheck, RotateCcw, Award, ChevronDown } from "lucide-react";
+import { Menu, X, Phone, MapPin, Truck, ShieldCheck, RotateCcw, Award, ChevronDown, ChevronRight } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import WhatsAppButton from "./WhatsAppButton";
 
@@ -131,6 +131,32 @@ const MobileDropdown = ({ link, pathname, onClose }: { link: NavItem; pathname: 
         </ul>
       )}
     </li>
+  );
+};
+
+const FooterCollapsible = ({ title, children }: { title: string; children: React.ReactNode }) => {
+  const [open, setOpen] = useState(false);
+  return (
+    <div>
+      {/* Desktop: always visible */}
+      <div className="hidden md:block">
+        <h4 className="text-sm font-bold uppercase tracking-wider mb-4">{title}</h4>
+        {children}
+      </div>
+      {/* Mobile: collapsible */}
+      <div className="md:hidden border-b border-primary-foreground/10 pb-3">
+        <button
+          onClick={() => setOpen(!open)}
+          className="flex items-center justify-between w-full py-2 text-sm font-bold uppercase tracking-wider"
+        >
+          {title}
+          <ChevronRight size={16} className={`transition-transform duration-200 ${open ? "rotate-90" : ""}`} />
+        </button>
+        <div className={`overflow-hidden transition-all duration-300 ${open ? "max-h-60 opacity-100 mt-2" : "max-h-0 opacity-0"}`}>
+          {children}
+        </div>
+      </div>
+    </div>
   );
 };
 
@@ -296,8 +322,17 @@ const Layout = ({ children }: { children: React.ReactNode }) => {
       </section>
 
       {/* Footer */}
-      <footer className="bg-primary text-primary-foreground">
-        <div className="container-wide px-4 md:px-8 lg:px-16 py-12 md:py-16">
+      <footer className="bg-primary text-primary-foreground relative overflow-hidden">
+        {/* Decorative background pattern */}
+        <div className="absolute inset-0 opacity-[0.03]">
+          <div className="absolute top-0 right-0 w-96 h-96 rounded-full bg-accent translate-x-1/3 -translate-y-1/3" />
+          <div className="absolute bottom-0 left-0 w-72 h-72 rounded-full bg-accent -translate-x-1/4 translate-y-1/4" />
+          <div className="absolute top-1/2 left-1/2 w-[600px] h-[600px] -translate-x-1/2 -translate-y-1/2 border border-primary-foreground/20 rounded-full" />
+          <div className="absolute top-1/2 left-1/2 w-[400px] h-[400px] -translate-x-1/2 -translate-y-1/2 border border-primary-foreground/10 rounded-full" />
+        </div>
+        <div className="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.02)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.02)_1px,transparent_1px)] bg-[size:40px_40px]" />
+
+        <div className="relative z-10 container-wide px-4 md:px-8 lg:px-16 py-12 md:py-16">
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
             <div>
               <h3 className="font-heading text-xl font-extrabold uppercase mb-4">
@@ -314,8 +349,9 @@ const Layout = ({ children }: { children: React.ReactNode }) => {
                 ))}
               </div>
             </div>
-            <div>
-              <h4 className="text-sm font-bold uppercase tracking-wider mb-4">Quick Links</h4>
+
+            {/* Quick Links - collapsible on mobile */}
+            <FooterCollapsible title="Quick Links">
               <ul className="space-y-2.5">
                 {navLinks.map((link) => (
                   <li key={link.to}>
@@ -325,9 +361,10 @@ const Layout = ({ children }: { children: React.ReactNode }) => {
                   </li>
                 ))}
               </ul>
-            </div>
-            <div>
-              <h4 className="text-sm font-bold uppercase tracking-wider mb-4">Services</h4>
+            </FooterCollapsible>
+
+            {/* Services - collapsible on mobile */}
+            <FooterCollapsible title="Services">
               <ul className="space-y-2.5">
                 {["Living Room", "Bedroom", "Dining", "Office"].map((cat) => (
                   <li key={cat}>
@@ -337,12 +374,13 @@ const Layout = ({ children }: { children: React.ReactNode }) => {
                   </li>
                 ))}
                 <li>
-                  <Link to="/interiors" className="text-sm opacity-75 hover:opacity-100 hover:text-accent transition-all">
+                  <Link to="/residential" className="text-sm opacity-75 hover:opacity-100 hover:text-accent transition-all">
                     Interior Design
                   </Link>
                 </li>
               </ul>
-            </div>
+            </FooterCollapsible>
+
             <div>
               <h4 className="text-sm font-bold uppercase tracking-wider mb-4">Contact Info</h4>
               <div className="space-y-3 text-sm opacity-75">
