@@ -389,17 +389,17 @@ const Index = () => {
             <h2 className="section-title">What Our Customers Say</h2>
             <div className="section-divider" />
           </ScrollReveal>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div className="flex gap-4 overflow-x-auto pb-3 snap-x snap-mandatory scrollbar-hide md:grid md:grid-cols-3 md:overflow-visible md:pb-0">
             {testimonials.map((t, i) => (
               <ScrollReveal key={i} delay={i * 120}>
-                <div className="bg-background rounded-lg p-6 md:p-8 border border-border h-full">
-                  <Quote size={24} className="text-accent/30 mb-4" />
-                  <div className="flex gap-0.5 mb-4">
+                <div className="bg-background rounded-lg p-5 md:p-8 border border-border h-full flex-shrink-0 w-72 snap-start md:w-auto">
+                  <Quote size={20} className="text-accent/30 mb-3" />
+                  <div className="flex gap-0.5 mb-3">
                     {Array.from({ length: t.rating }).map((_, j) => (
-                      <Star key={j} size={14} className="fill-accent text-accent" />
+                      <Star key={j} size={12} className="fill-accent text-accent" />
                     ))}
                   </div>
-                  <p className="text-sm text-muted-foreground leading-relaxed mb-6">"{t.text}"</p>
+                  <p className="text-sm text-muted-foreground leading-relaxed mb-4 line-clamp-4">"{t.text}"</p>
                   <div>
                     <p className="text-sm font-bold text-foreground">{t.name}</p>
                     <p className="text-xs text-muted-foreground">{t.city}</p>
