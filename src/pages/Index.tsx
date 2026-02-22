@@ -422,14 +422,14 @@ const Index = () => {
             <p className="section-subtitle">@feelgoodindustries — Daily inspiration for your home & office</p>
             <div className="section-divider" />
           </ScrollReveal>
-          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3">
+          <div className="flex gap-3 overflow-x-auto pb-3 snap-x snap-mandatory scrollbar-hide md:grid md:grid-cols-3 lg:grid-cols-6 md:overflow-visible md:pb-0">
             {instagramPosts.map((post, i) => (
               <ScrollReveal key={i} delay={i * 60}>
                 <a
                   href="https://instagram.com"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="relative aspect-square rounded-lg overflow-hidden group cursor-pointer"
+                  className="relative aspect-square rounded-lg overflow-hidden group cursor-pointer flex-shrink-0 w-40 snap-start md:w-auto"
                 >
                   <img src={post.image} alt="Instagram post" className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" loading="lazy" />
                   <div className="absolute inset-0 bg-foreground/0 group-hover:bg-foreground/50 transition-colors flex items-center justify-center">
