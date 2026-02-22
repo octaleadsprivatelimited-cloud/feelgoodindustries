@@ -206,55 +206,65 @@ const Layout = ({ children }: { children: React.ReactNode }) => {
         {/* Mobile nav */}
         <AnimatePresence>
           {mobileOpen && (
-            <motion.div
-              initial={{ opacity: 0, height: 0 }}
-              animate={{ opacity: 1, height: "auto" }}
-              exit={{ opacity: 0, height: 0 }}
-              transition={{ duration: 0.3, ease: "easeInOut" }}
-              className="lg:hidden absolute left-0 right-0 top-full bg-background/95 backdrop-blur-md border-t shadow-lg overflow-hidden z-50"
-            >
-              <motion.ul
-                initial="hidden"
-                animate="visible"
-                exit="hidden"
-                variants={{
-                  visible: { transition: { staggerChildren: 0.05 } },
-                  hidden: {},
-                }}
-                className="flex flex-col px-4 py-4 gap-1"
+            <>
+              <motion.div
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+                transition={{ duration: 0.3 }}
+                className="lg:hidden fixed inset-0 top-[calc(2.5rem+4rem)] bg-foreground/50 backdrop-blur-sm z-40"
+                onClick={() => setMobileOpen(false)}
+              />
+              <motion.div
+                initial={{ opacity: 0, height: 0 }}
+                animate={{ opacity: 1, height: "auto" }}
+                exit={{ opacity: 0, height: 0 }}
+                transition={{ duration: 0.3, ease: "easeInOut" }}
+                className="lg:hidden absolute left-0 right-0 top-full bg-background/95 backdrop-blur-md border-t shadow-lg overflow-hidden z-50"
               >
-                {navLinks.map((link) =>
-                  link.children ? (
-                    <motion.div key={link.to} variants={{ hidden: { opacity: 0, x: -20 }, visible: { opacity: 1, x: 0 } }}>
-                      <MobileDropdown link={link} pathname={location.pathname} onClose={() => setMobileOpen(false)} />
-                    </motion.div>
-                  ) : (
-                    <motion.li key={link.to} variants={{ hidden: { opacity: 0, x: -20 }, visible: { opacity: 1, x: 0 } }}>
-                      <Link
-                        to={link.to}
-                        className={`block py-3 px-3 text-sm font-semibold uppercase tracking-wider rounded-md ${
-                          location.pathname === link.to
-                            ? "text-accent bg-accent/5"
-                            : "text-foreground hover:bg-muted"
-                        }`}
-                        onClick={() => setMobileOpen(false)}
-                      >
-                        {link.label}
-                      </Link>
-                    </motion.li>
-                  )
-                )}
-                <motion.li className="pt-2" variants={{ hidden: { opacity: 0, x: -20 }, visible: { opacity: 1, x: 0 } }}>
-                  <Link
-                    to="/contact"
-                    className="btn-primary w-full text-center text-xs py-3"
-                    onClick={() => setMobileOpen(false)}
-                  >
-                    Get Quote
-                  </Link>
-                </motion.li>
-              </motion.ul>
-            </motion.div>
+                <motion.ul
+                  initial="hidden"
+                  animate="visible"
+                  exit="hidden"
+                  variants={{
+                    visible: { transition: { staggerChildren: 0.05 } },
+                    hidden: {},
+                  }}
+                  className="flex flex-col px-4 py-4 gap-1"
+                >
+                  {navLinks.map((link) =>
+                    link.children ? (
+                      <motion.div key={link.to} variants={{ hidden: { opacity: 0, x: -20 }, visible: { opacity: 1, x: 0 } }}>
+                        <MobileDropdown link={link} pathname={location.pathname} onClose={() => setMobileOpen(false)} />
+                      </motion.div>
+                    ) : (
+                      <motion.li key={link.to} variants={{ hidden: { opacity: 0, x: -20 }, visible: { opacity: 1, x: 0 } }}>
+                        <Link
+                          to={link.to}
+                          className={`block py-3 px-3 text-sm font-semibold uppercase tracking-wider rounded-md ${
+                            location.pathname === link.to
+                              ? "text-accent bg-accent/5"
+                              : "text-foreground hover:bg-muted"
+                          }`}
+                          onClick={() => setMobileOpen(false)}
+                        >
+                          {link.label}
+                        </Link>
+                      </motion.li>
+                    )
+                  )}
+                  <motion.li className="pt-2" variants={{ hidden: { opacity: 0, x: -20 }, visible: { opacity: 1, x: 0 } }}>
+                    <Link
+                      to="/contact"
+                      className="btn-primary w-full text-center text-xs py-3"
+                      onClick={() => setMobileOpen(false)}
+                    >
+                      Get Quote
+                    </Link>
+                  </motion.li>
+                </motion.ul>
+              </motion.div>
+            </>
           )}
         </AnimatePresence>
       </header>
