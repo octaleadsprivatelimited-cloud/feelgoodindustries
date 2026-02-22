@@ -445,9 +445,9 @@ const Index = () => {
       </section>
 
       {/* ===== STATS BAR ===== */}
-      <section className="bg-primary py-12 md:py-16">
+      <section className="bg-primary py-8 md:py-16">
         <div className="container-wide px-4 md:px-8 lg:px-16">
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
+          <div className="flex flex-col divide-y divide-primary-foreground/10 md:divide-y-0 md:grid md:grid-cols-4 md:gap-8">
             {[
               { value: "500+", label: "Unique Designs" },
               { value: "12+", label: "Years of Craft" },
@@ -455,9 +455,9 @@ const Index = () => {
               { value: "100%", label: "Sustainable" },
             ].map((s, i) => (
               <ScrollReveal key={s.label} delay={i * 100}>
-                <div className="text-center">
-                  <p className="text-3xl md:text-4xl font-heading font-black text-accent">{s.value}</p>
-                  <p className="text-xs md:text-sm uppercase tracking-widest text-primary-foreground/60 mt-1">{s.label}</p>
+                <div className="flex items-center justify-between py-3 md:py-0 md:flex-col md:text-center">
+                  <p className="text-xs md:text-sm uppercase tracking-widest text-primary-foreground/60">{s.label}</p>
+                  <p className="text-2xl md:text-4xl font-heading font-black text-accent">{s.value}</p>
                 </div>
               </ScrollReveal>
             ))}
