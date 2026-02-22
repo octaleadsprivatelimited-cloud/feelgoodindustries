@@ -3,6 +3,7 @@ import Layout from "@/components/Layout";
 import { ScrollReveal } from "@/hooks/useScrollAnimation";
 import { MapPin, Mail, Phone, Clock } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
+import heroImg from "@/assets/craftsmanship-detail.jpg?format=webp";
 
 const Contact = () => {
   const { toast } = useToast();
@@ -22,10 +23,12 @@ const Contact = () => {
   return (
     <Layout>
       {/* Header */}
-      <section className="bg-primary py-12 md:py-16">
-        <div className="container-wide px-4 md:px-8 lg:px-16 text-center">
+      <section className="relative min-h-[300px] md:min-h-[380px] flex items-center overflow-hidden">
+        <img src={heroImg} alt="Contact us" className="absolute inset-0 w-full h-full object-cover" />
+        <div className="absolute inset-0 bg-primary/70" />
+        <div className="relative z-10 container-wide px-4 md:px-8 lg:px-16 text-center">
           <h1 className="text-3xl md:text-5xl font-heading font-black text-primary-foreground uppercase">Contact Us</h1>
-          <p className="text-primary-foreground/60 mt-3 max-w-lg mx-auto text-sm">
+          <p className="text-primary-foreground/70 mt-3 max-w-lg mx-auto text-sm">
             Have a question or want to discuss a project? We'd love to hear from you.
           </p>
         </div>

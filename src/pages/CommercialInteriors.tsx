@@ -3,13 +3,16 @@ import Layout from "@/components/Layout";
 import { ScrollReveal } from "@/hooks/useScrollAnimation";
 import { commercialCategories } from "@/data/commercial";
 import { ArrowRight, Building2, CheckCircle2 } from "lucide-react";
+import heroImg from "@/assets/commercial-workstations.jpg?format=webp";
 
 const CommercialInteriors = () => {
   return (
     <Layout>
       {/* Header */}
-      <section className="bg-primary py-12 md:py-20">
-        <div className="container-wide px-4 md:px-8 lg:px-16 text-center">
+      <section className="relative min-h-[350px] md:min-h-[420px] flex items-center overflow-hidden">
+        <img src={heroImg} alt="Commercial interiors" className="absolute inset-0 w-full h-full object-cover" />
+        <div className="absolute inset-0 bg-primary/70" />
+        <div className="relative z-10 container-wide px-4 md:px-8 lg:px-16 text-center">
           <span className="text-accent text-xs font-bold uppercase tracking-widest mb-3 inline-block">
             <Building2 size={14} className="inline mr-2" />
             Commercial Interiors
@@ -18,7 +21,7 @@ const CommercialInteriors = () => {
             Workspaces That<br />
             <span className="text-accent">Drive Performance</span>
           </h1>
-          <p className="text-primary-foreground/60 mt-4 max-w-xl mx-auto text-sm leading-relaxed">
+          <p className="text-primary-foreground/70 mt-4 max-w-xl mx-auto text-sm leading-relaxed">
             From workstations to ergonomic solutions — we design and furnish high-performance commercial spaces that inspire productivity and well-being.
           </p>
           <div className="flex flex-wrap justify-center gap-4 mt-8">

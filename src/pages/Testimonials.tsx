@@ -1,6 +1,7 @@
 import Layout from "@/components/Layout";
 import { ScrollReveal } from "@/hooks/useScrollAnimation";
 import { Star, Quote, ThumbsUp, Award, Users } from "lucide-react";
+import heroImg from "@/assets/lifestyle-dining.jpg?format=webp";
 
 const testimonials = [
   { name: "Priya Sharma", city: "Mumbai", text: "The quality is absolutely world-class. Our Nordisk sofa has been the centerpiece of our living room for 3 years and still looks brand new. The craftsmanship is evident in every stitch.", rating: 5, product: "Nordisk 3-Seater Sofa" },
@@ -25,8 +26,10 @@ const Testimonials = () => {
   return (
     <Layout>
       {/* Hero */}
-      <section className="bg-primary py-16 md:py-24">
-        <div className="container-wide px-4 md:px-8 lg:px-16 text-center">
+      <section className="relative min-h-[300px] md:min-h-[380px] flex items-center overflow-hidden">
+        <img src={heroImg} alt="Customer testimonials" className="absolute inset-0 w-full h-full object-cover" />
+        <div className="absolute inset-0 bg-primary/70" />
+        <div className="relative z-10 container-wide px-4 md:px-8 lg:px-16 text-center">
           <span className="inline-block bg-accent text-accent-foreground text-xs font-bold uppercase tracking-widest px-4 py-1.5 rounded-full mb-5">
             Customer Stories
           </span>

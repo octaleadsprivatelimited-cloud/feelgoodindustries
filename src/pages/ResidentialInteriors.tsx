@@ -3,13 +3,16 @@ import Layout from "@/components/Layout";
 import { ScrollReveal } from "@/hooks/useScrollAnimation";
 import { residentialCategories } from "@/data/residential";
 import { ArrowRight, Home, CheckCircle2 } from "lucide-react";
+import heroImg from "@/assets/residential-kitchen.jpg?format=webp";
 
 const ResidentialInteriors = () => {
   return (
     <Layout>
       {/* Header */}
-      <section className="bg-primary py-12 md:py-20">
-        <div className="container-wide px-4 md:px-8 lg:px-16 text-center">
+      <section className="relative min-h-[350px] md:min-h-[420px] flex items-center overflow-hidden">
+        <img src={heroImg} alt="Residential interiors" className="absolute inset-0 w-full h-full object-cover" />
+        <div className="absolute inset-0 bg-primary/70" />
+        <div className="relative z-10 container-wide px-4 md:px-8 lg:px-16 text-center">
           <span className="text-accent text-xs font-bold uppercase tracking-widest mb-3 inline-block">
             <Home size={14} className="inline mr-2" />
             Residential Interiors
@@ -18,7 +21,7 @@ const ResidentialInteriors = () => {
             Transform Your Home<br />
             <span className="text-accent">Inside Out</span>
           </h1>
-          <p className="text-primary-foreground/60 mt-4 max-w-xl mx-auto text-sm leading-relaxed">
+          <p className="text-primary-foreground/70 mt-4 max-w-xl mx-auto text-sm leading-relaxed">
             From modular kitchens to complete turnkey interiors — we design and execute every detail of your dream home with precision and style.
           </p>
           <div className="flex flex-wrap justify-center gap-4 mt-8">
