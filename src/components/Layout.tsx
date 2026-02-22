@@ -1,6 +1,7 @@
 import { Link, useLocation } from "react-router-dom";
 import { useState, useRef, useEffect } from "react";
 import { Menu, X, Phone, MapPin, Truck, ShieldCheck, RotateCcw, Award, ChevronDown } from "lucide-react";
+import { motion, AnimatePresence } from "framer-motion";
 import WhatsAppButton from "./WhatsAppButton";
 
 const navLinks = [
@@ -203,40 +204,59 @@ const Layout = ({ children }: { children: React.ReactNode }) => {
         </nav>
 
         {/* Mobile nav */}
-        {mobileOpen && (
-          <div className="lg:hidden bg-background border-t">
-            <ul className="flex flex-col px-4 py-4 gap-1">
-              {navLinks.map((link) =>
-                link.children ? (
-                  <MobileDropdown key={link.to} link={link} pathname={location.pathname} onClose={() => setMobileOpen(false)} />
-                ) : (
-                  <li key={link.to}>
-                    <Link
-                      to={link.to}
-                      className={`block py-3 px-3 text-sm font-semibold uppercase tracking-wider rounded-md ${
-                        location.pathname === link.to
-                          ? "text-accent bg-accent/5"
-                          : "text-foreground hover:bg-muted"
-                      }`}
-                      onClick={() => setMobileOpen(false)}
-                    >
-                      {link.label}
-                    </Link>
-                  </li>
-                )
-              )}
-              <li className="pt-2">
-                <Link
-                  to="/contact"
-                  className="btn-primary w-full text-center text-xs py-3"
-                  onClick={() => setMobileOpen(false)}
-                >
-                  Get Quote
-                </Link>
-              </li>
-            </ul>
-          </div>
-        )}
+        <AnimatePresence>
+          {mobileOpen && (
+            <motion.div
+              initial={{ opacity: 0, height: 0 }}
+              animate={{ opacity: 1, height: "auto" }}
+              exit={{ opacity: 0, height: 0 }}
+              transition={{ duration: 0.3, ease: "easeInOut" }}
+              className="lg:hidden absolute left-0 right-0 top-full bg-background border-t shadow-lg overflow-hidden z-50"
+            >
+              <motion.ul
+                initial="hidden"
+                animate="visible"
+                exit="hidden"
+                variants={{
+                  visible: { transition: { staggerChildren: 0.05 } },
+                  hidden: {},
+                }}
+                className="flex flex-col px-4 py-4 gap-1"
+              >
+                {navLinks.map((link) =>
+                  link.children ? (
+                    <motion.div key={link.to} variants={{ hidden: { opacity: 0, x: -20 }, visible: { opacity: 1, x: 0 } }}>
+                      <MobileDropdown link={link} pathname={location.pathname} onClose={() => setMobileOpen(false)} />
+                    </motion.div>
+                  ) : (
+                    <motion.li key={link.to} variants={{ hidden: { opacity: 0, x: -20 }, visible: { opacity: 1, x: 0 } }}>
+                      <Link
+                        to={link.to}
+                        className={`block py-3 px-3 text-sm font-semibold uppercase tracking-wider rounded-md ${
+                          location.pathname === link.to
+                            ? "text-accent bg-accent/5"
+                            : "text-foreground hover:bg-muted"
+                        }`}
+                        onClick={() => setMobileOpen(false)}
+                      >
+                        {link.label}
+                      </Link>
+                    </motion.li>
+                  )
+                )}
+                <motion.li className="pt-2" variants={{ hidden: { opacity: 0, x: -20 }, visible: { opacity: 1, x: 0 } }}>
+                  <Link
+                    to="/contact"
+                    className="btn-primary w-full text-center text-xs py-3"
+                    onClick={() => setMobileOpen(false)}
+                  >
+                    Get Quote
+                  </Link>
+                </motion.li>
+              </motion.ul>
+            </motion.div>
+          )}
+        </AnimatePresence>
       </header>
 
       {/* Main content */}
