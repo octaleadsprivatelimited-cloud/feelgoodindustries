@@ -1,8 +1,8 @@
 import Layout from "@/components/Layout";
 import { ScrollReveal } from "@/hooks/useScrollAnimation";
-import craftsmanshipImg from "@/assets/craftsmanship-detail.jpg";
-import lifestyleDining from "@/assets/lifestyle-dining.jpg";
-import heroImg from "@/assets/hero-main.jpg";
+import craftsmanshipImg from "@/assets/craftsmanship-detail.jpg?format=webp";
+import lifestyleDining from "@/assets/lifestyle-dining.jpg?format=webp";
+import heroImg from "@/assets/hero-main.jpg?format=webp";
 import { Target, Eye, Heart } from "lucide-react";
 
 const About = () => {

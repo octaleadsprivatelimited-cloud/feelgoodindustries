@@ -1,8 +1,8 @@
-import kitchenImg from "@/assets/residential-kitchen.jpg";
-import wardrobesImg from "@/assets/residential-wardrobes.jpg";
-import bedsImg from "@/assets/residential-beds.jpg";
-import sofaImg from "@/assets/residential-sofa.jpg";
-import turnkeyImg from "@/assets/residential-turnkey.jpg";
+import kitchenImg from "@/assets/residential-kitchen.jpg?format=webp";
+import wardrobesImg from "@/assets/residential-wardrobes.jpg?format=webp";
+import bedsImg from "@/assets/residential-beds.jpg?format=webp";
+import sofaImg from "@/assets/residential-sofa.jpg?format=webp";
+import turnkeyImg from "@/assets/residential-turnkey.jpg?format=webp";
 
 export interface ResidentialCategory {
   slug: string;

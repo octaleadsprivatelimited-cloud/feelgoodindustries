@@ -4,7 +4,7 @@ import Layout from "@/components/Layout";
 import { ScrollReveal } from "@/hooks/useScrollAnimation";
 import { ArrowRight, Calendar, Clock, User } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
-import heroImg from "@/assets/hero-living-room.jpg";
+import heroImg from "@/assets/hero-living-room.jpg?format=webp";
 
 interface BlogPost {
   id: string;

@@ -1,7 +1,7 @@
-import workstationsImg from "@/assets/commercial-workstations.jpg";
-import chairsImg from "@/assets/commercial-chairs.jpg";
-import partitionsImg from "@/assets/commercial-partitions.jpg";
-import ergonomicImg from "@/assets/commercial-ergonomic.jpg";
+import workstationsImg from "@/assets/commercial-workstations.jpg?format=webp";
+import chairsImg from "@/assets/commercial-chairs.jpg?format=webp";
+import partitionsImg from "@/assets/commercial-partitions.jpg?format=webp";
+import ergonomicImg from "@/assets/commercial-ergonomic.jpg?format=webp";
 
 export interface CommercialCategory {
   slug: string;
