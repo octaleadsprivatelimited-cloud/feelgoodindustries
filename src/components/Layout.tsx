@@ -211,7 +211,7 @@ const Layout = ({ children }: { children: React.ReactNode }) => {
               animate={{ opacity: 1, height: "auto" }}
               exit={{ opacity: 0, height: 0 }}
               transition={{ duration: 0.3, ease: "easeInOut" }}
-              className="lg:hidden absolute left-0 right-0 top-full bg-background border-t shadow-lg overflow-hidden z-50"
+              className="lg:hidden absolute left-0 right-0 top-full bg-background/95 backdrop-blur-md border-t shadow-lg overflow-hidden z-50"
             >
               <motion.ul
                 initial="hidden"
