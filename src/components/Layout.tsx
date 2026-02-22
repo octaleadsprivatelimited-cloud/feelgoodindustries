@@ -396,8 +396,9 @@ const Layout = ({ children }: { children: React.ReactNode }) => {
               </div>
             </div>
           </div>
-          <div className="mt-10 pt-6 border-t border-primary-foreground/10 text-center">
+          <div className="mt-10 pt-6 border-t border-primary-foreground/10 text-center space-y-1">
             <p className="text-xs opacity-40">© {new Date().getFullYear()} Feel Good Industries. All rights reserved.</p>
+            <p className="text-xs opacity-40">Developed by <a href="https://www.octaleads.com" target="_blank" rel="noopener noreferrer" className="hover:text-accent hover:opacity-100 transition-all underline underline-offset-2">Octaleads Pvt Ltd</a></p>
           </div>
         </div>
       </footer>
