@@ -7,6 +7,7 @@ const navLinks = [
   { to: "/", label: "Home" },
   { to: "/about", label: "About Us" },
   { to: "/products", label: "Products" },
+  { to: "/interiors", label: "Interiors" },
   { to: "/gallery", label: "Gallery" },
   { to: "/blog", label: "Blog" },
   { to: "/testimonials", label: "Reviews" },
@@ -147,7 +148,7 @@ const Layout = ({ children }: { children: React.ReactNode }) => {
                 Feel Good<span className="text-accent">.</span>
               </h3>
               <p className="text-sm opacity-75 leading-relaxed mb-4">
-                Premium handcrafted furniture designed in India, inspired by global aesthetics. Making every home feel extraordinary.
+                Premium handcrafted furniture & complete interior design solutions. Making every space feel extraordinary.
               </p>
               <div className="flex gap-3">
                 {["facebook", "instagram", "twitter"].map((s) => (
@@ -170,7 +171,7 @@ const Layout = ({ children }: { children: React.ReactNode }) => {
               </ul>
             </div>
             <div>
-              <h4 className="text-sm font-bold uppercase tracking-wider mb-4">Categories</h4>
+              <h4 className="text-sm font-bold uppercase tracking-wider mb-4">Services</h4>
               <ul className="space-y-2.5">
                 {["Living Room", "Bedroom", "Dining", "Office"].map((cat) => (
                   <li key={cat}>
@@ -179,6 +180,11 @@ const Layout = ({ children }: { children: React.ReactNode }) => {
                     </Link>
                   </li>
                 ))}
+                <li>
+                  <Link to="/interiors" className="text-sm opacity-75 hover:opacity-100 hover:text-accent transition-all">
+                    Interior Design
+                  </Link>
+                </li>
               </ul>
             </div>
             <div>
