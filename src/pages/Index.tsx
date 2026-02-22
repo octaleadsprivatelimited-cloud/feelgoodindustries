@@ -43,14 +43,14 @@ const Index = () => {
             </span>
             <h1 className="text-4xl md:text-5xl lg:text-6xl font-heading font-black text-primary-foreground uppercase leading-[1.05] mb-5 animate-fade-up">
               Premium Furniture<br />
-              <span className="text-accent">Crafted for You</span>
+              <span className="text-accent">& Interior Design</span>
             </h1>
             <p className="text-base md:text-lg text-primary-foreground/80 mb-8 animate-fade-up-delay leading-relaxed max-w-md">
-              Handcrafted Scandinavian-inspired furniture designed in India. Experience world-class quality and timeless design.
+              Handcrafted furniture & complete interior design solutions. From a single piece to transforming your entire space.
             </p>
             <div className="flex flex-wrap gap-4 animate-fade-up-delay-2">
-              <Link to="/products" className="btn-primary">Explore Collection <ArrowRight size={16} /></Link>
-              <Link to="/contact" className="btn-white">Get Free Quote</Link>
+              <Link to="/products" className="btn-primary">Explore Furniture <ArrowRight size={16} /></Link>
+              <Link to="/interiors" className="btn-white">Interior Services</Link>
             </div>
           </div>
         </div>
@@ -134,6 +134,40 @@ const Index = () => {
           <ScrollReveal>
             <div className="text-center mt-10">
               <Link to="/products" className="btn-outline">View All Products <ArrowRight size={16} /></Link>
+            </div>
+          </ScrollReveal>
+        </div>
+      </section>
+
+      {/* ===== INTERIOR DESIGN SERVICES ===== */}
+      <section className="section-padding">
+        <div className="container-wide">
+          <ScrollReveal>
+            <h2 className="section-title">Interior Design Services</h2>
+            <p className="section-subtitle">50% of our work is dedicated to transforming spaces — from homes to offices and commercial spaces.</p>
+            <div className="section-divider" />
+          </ScrollReveal>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            {[
+              { title: "Full Home Interiors", desc: "End-to-end home design from concept to completion. Layout planning, material selection, furniture & decor.", icon: "🏠" },
+              { title: "Commercial Interiors", desc: "Office spaces, restaurants, hotels — designed for functionality, productivity, and brand identity.", icon: "🏢" },
+              { title: "Room Makeovers", desc: "Transform any single room with a fresh perspective. Living rooms, bedrooms, kitchens & more.", icon: "✨" },
+              { title: "Consultation & Planning", desc: "Expert design guidance with detailed floor plans, 3D renders, and material mood boards.", icon: "📐" },
+            ].map((s, i) => (
+              <ScrollReveal key={s.title} delay={i * 100}>
+                <Link to="/interiors" className="flex gap-4 p-6 rounded-lg border border-border bg-background hover:border-accent/30 transition-colors group">
+                  <span className="text-2xl">{s.icon}</span>
+                  <div>
+                    <h3 className="font-heading font-bold text-foreground text-sm mb-1 group-hover:text-accent transition-colors">{s.title}</h3>
+                    <p className="text-xs text-muted-foreground leading-relaxed">{s.desc}</p>
+                  </div>
+                </Link>
+              </ScrollReveal>
+            ))}
+          </div>
+          <ScrollReveal>
+            <div className="text-center mt-8">
+              <Link to="/interiors" className="btn-outline">View All Projects <ArrowRight size={16} /></Link>
             </div>
           </ScrollReveal>
         </div>

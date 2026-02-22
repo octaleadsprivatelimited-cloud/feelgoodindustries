@@ -122,6 +122,81 @@ export type Database = {
         }
         Relationships: []
       }
+      interior_projects: {
+        Row: {
+          after_image_url: string | null
+          before_image_url: string | null
+          budget_range: string | null
+          category: string
+          client_name: string | null
+          completed_at: string | null
+          content: string | null
+          created_at: string
+          description: string | null
+          duration: string | null
+          gallery_images: string[] | null
+          id: string
+          image_url: string | null
+          is_featured: boolean | null
+          location: string | null
+          project_area: string | null
+          service_type: string
+          slug: string
+          sort_order: number | null
+          status: string
+          title: string
+          updated_at: string
+        }
+        Insert: {
+          after_image_url?: string | null
+          before_image_url?: string | null
+          budget_range?: string | null
+          category?: string
+          client_name?: string | null
+          completed_at?: string | null
+          content?: string | null
+          created_at?: string
+          description?: string | null
+          duration?: string | null
+          gallery_images?: string[] | null
+          id?: string
+          image_url?: string | null
+          is_featured?: boolean | null
+          location?: string | null
+          project_area?: string | null
+          service_type?: string
+          slug: string
+          sort_order?: number | null
+          status?: string
+          title: string
+          updated_at?: string
+        }
+        Update: {
+          after_image_url?: string | null
+          before_image_url?: string | null
+          budget_range?: string | null
+          category?: string
+          client_name?: string | null
+          completed_at?: string | null
+          content?: string | null
+          created_at?: string
+          description?: string | null
+          duration?: string | null
+          gallery_images?: string[] | null
+          id?: string
+          image_url?: string | null
+          is_featured?: boolean | null
+          location?: string | null
+          project_area?: string | null
+          service_type?: string
+          slug?: string
+          sort_order?: number | null
+          status?: string
+          title?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
       products: {
         Row: {
           category: string

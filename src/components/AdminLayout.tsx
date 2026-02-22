@@ -1,11 +1,12 @@
 import { Link, useLocation } from "react-router-dom";
 import { useAuth } from "@/hooks/useAuth";
-import { LayoutDashboard, Package, Image, FileText, LogOut, Menu, X } from "lucide-react";
+import { LayoutDashboard, Package, Image, FileText, Home, LogOut, Menu, X } from "lucide-react";
 import { useState } from "react";
 
 const links = [
   { to: "/admin", label: "Dashboard", icon: LayoutDashboard },
   { to: "/admin/products", label: "Products", icon: Package },
+  { to: "/admin/interiors", label: "Interiors", icon: Home },
   { to: "/admin/gallery", label: "Gallery", icon: Image },
   { to: "/admin/blog", label: "Blog", icon: FileText },
 ];

@@ -20,6 +20,9 @@ import Dashboard from "./pages/admin/Dashboard";
 import AdminProducts from "./pages/admin/Products";
 import AdminGallery from "./pages/admin/Gallery";
 import AdminBlog from "./pages/admin/Blog";
+import Interiors from "./pages/Interiors";
+import InteriorDetail from "./pages/InteriorDetail";
+import AdminInteriors from "./pages/admin/Interiors";
 
 const queryClient = new QueryClient();
 
@@ -35,6 +38,8 @@ const App = () => (
             <Route path="/about" element={<About />} />
             <Route path="/products" element={<Products />} />
             <Route path="/products/:id" element={<ProductDetail />} />
+            <Route path="/interiors" element={<Interiors />} />
+            <Route path="/interiors/:slug" element={<InteriorDetail />} />
             <Route path="/gallery" element={<Gallery />} />
             <Route path="/testimonials" element={<Testimonials />} />
             <Route path="/blog" element={<Blog />} />
@@ -43,6 +48,7 @@ const App = () => (
             <Route path="/admin/login" element={<AdminLogin />} />
             <Route path="/admin" element={<AdminRoute><Dashboard /></AdminRoute>} />
             <Route path="/admin/products" element={<AdminRoute><AdminProducts /></AdminRoute>} />
+            <Route path="/admin/interiors" element={<AdminRoute><AdminInteriors /></AdminRoute>} />
             <Route path="/admin/gallery" element={<AdminRoute><AdminGallery /></AdminRoute>} />
             <Route path="/admin/blog" element={<AdminRoute><AdminBlog /></AdminRoute>} />
             <Route path="*" element={<NotFound />} />
