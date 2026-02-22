@@ -29,8 +29,6 @@ const navLinks = [
     ],
   },
   { to: "/gallery", label: "Gallery" },
-  { to: "/blog", label: "Blog" },
-  { to: "/contact", label: "Contact" },
 ];
 
 type NavItem = (typeof navLinks)[number];
