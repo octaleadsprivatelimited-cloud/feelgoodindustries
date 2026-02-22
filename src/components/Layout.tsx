@@ -1,18 +1,139 @@
 import { Link, useLocation } from "react-router-dom";
-import { useState } from "react";
-import { Menu, X, Phone, MapPin, Truck, ShieldCheck, RotateCcw, Award } from "lucide-react";
+import { useState, useRef, useEffect } from "react";
+import { Menu, X, Phone, MapPin, Truck, ShieldCheck, RotateCcw, Award, ChevronDown } from "lucide-react";
 import WhatsAppButton from "./WhatsAppButton";
 
 const navLinks = [
   { to: "/", label: "Home" },
   { to: "/about", label: "About Us" },
   { to: "/products", label: "Products" },
-  { to: "/residential", label: "Residential Interiors" },
-  { to: "/commercial", label: "Commercial Interiors" },
+  {
+    to: "/residential",
+    label: "Residential Interiors",
+    children: [
+      { to: "/residential/kitchen", label: "Kitchen" },
+      { to: "/residential/wardrobes", label: "Wardrobes" },
+      { to: "/residential/beds", label: "Beds" },
+      { to: "/residential/premium-sofa", label: "Premium Sofa" },
+      { to: "/residential/turnkey-interiors", label: "Turnkey Interiors" },
+    ],
+  },
+  {
+    to: "/commercial",
+    label: "Commercial Interiors",
+    children: [
+      { to: "/commercial/workstations", label: "Workstations" },
+      { to: "/commercial/chairs", label: "Chairs" },
+      { to: "/commercial/demountable-partitions", label: "Demountable Partitions" },
+      { to: "/commercial/ergonomic-products", label: "Ergonomic Products" },
+    ],
+  },
   { to: "/gallery", label: "Gallery" },
   { to: "/blog", label: "Blog" },
   { to: "/contact", label: "Contact" },
 ];
+
+type NavItem = (typeof navLinks)[number];
+
+const DropdownNav = ({ link, pathname }: { link: NavItem; pathname: string }) => {
+  const [open, setOpen] = useState(false);
+  const ref = useRef<HTMLLIElement>(null);
+  const timeoutRef = useRef<ReturnType<typeof setTimeout>>();
+
+  useEffect(() => {
+    return () => { if (timeoutRef.current) clearTimeout(timeoutRef.current); };
+  }, []);
+
+  const handleEnter = () => {
+    if (timeoutRef.current) clearTimeout(timeoutRef.current);
+    setOpen(true);
+  };
+
+  const handleLeave = () => {
+    timeoutRef.current = setTimeout(() => setOpen(false), 150);
+  };
+
+  const isActive = pathname === link.to || pathname.startsWith(link.to + "/");
+
+  return (
+    <li ref={ref} className="relative" onMouseEnter={handleEnter} onMouseLeave={handleLeave}>
+      <Link
+        to={link.to}
+        className={`text-sm font-semibold uppercase tracking-wider transition-colors hover:text-accent inline-flex items-center gap-1 ${
+          isActive ? "text-accent" : "text-foreground"
+        }`}
+      >
+        {link.label}
+        <ChevronDown size={12} className={`transition-transform ${open ? "rotate-180" : ""}`} />
+      </Link>
+      {open && link.children && (
+        <div className="absolute top-full left-0 pt-2 z-[60]">
+          <div className="bg-background border border-border rounded-lg shadow-lg py-2 min-w-[220px]">
+            {link.children.map((child) => (
+              <Link
+                key={child.to}
+                to={child.to}
+                className={`block px-4 py-2.5 text-sm font-medium transition-colors hover:bg-accent/10 hover:text-accent ${
+                  pathname === child.to ? "text-accent bg-accent/5" : "text-foreground"
+                }`}
+                onClick={() => setOpen(false)}
+              >
+                {child.label}
+              </Link>
+            ))}
+          </div>
+        </div>
+      )}
+    </li>
+  );
+};
+
+const MobileDropdown = ({ link, pathname, onClose }: { link: NavItem; pathname: string; onClose: () => void }) => {
+  const [expanded, setExpanded] = useState(false);
+
+  return (
+    <li>
+      <div className="flex items-center">
+        <Link
+          to={link.to}
+          className={`flex-1 py-3 px-3 text-sm font-semibold uppercase tracking-wider rounded-md ${
+            pathname === link.to || pathname.startsWith(link.to + "/")
+              ? "text-accent bg-accent/5"
+              : "text-foreground hover:bg-muted"
+          }`}
+          onClick={onClose}
+        >
+          {link.label}
+        </Link>
+        {link.children && (
+          <button
+            onClick={() => setExpanded(!expanded)}
+            className="p-3 text-muted-foreground hover:text-accent transition-colors"
+          >
+            <ChevronDown size={16} className={`transition-transform ${expanded ? "rotate-180" : ""}`} />
+          </button>
+        )}
+      </div>
+      {expanded && link.children && (
+        <ul className="ml-4 mb-2 border-l border-border">
+          {link.children.map((child) => (
+            <li key={child.to}>
+              <Link
+                to={child.to}
+                className={`block py-2.5 px-4 text-sm font-medium rounded-md ${
+                  pathname === child.to ? "text-accent bg-accent/5" : "text-muted-foreground hover:bg-muted hover:text-foreground"
+                }`}
+                onClick={onClose}
+              >
+                {child.label}
+              </Link>
+            </li>
+          ))}
+        </ul>
+      )}
+    </li>
+  );
+};
 
 const Layout = ({ children }: { children: React.ReactNode }) => {
   const location = useLocation();
@@ -45,18 +166,22 @@ const Layout = ({ children }: { children: React.ReactNode }) => {
 
           {/* Desktop nav */}
           <ul className="hidden lg:flex items-center gap-8">
-            {navLinks.map((link) => (
-              <li key={link.to}>
-                <Link
-                  to={link.to}
-                  className={`text-sm font-semibold uppercase tracking-wider transition-colors hover:text-accent ${
-                    location.pathname === link.to ? "text-accent" : "text-foreground"
-                  }`}
-                >
-                  {link.label}
-                </Link>
-              </li>
-            ))}
+            {navLinks.map((link) =>
+              link.children ? (
+                <DropdownNav key={link.to} link={link} pathname={location.pathname} />
+              ) : (
+                <li key={link.to}>
+                  <Link
+                    to={link.to}
+                    className={`text-sm font-semibold uppercase tracking-wider transition-colors hover:text-accent ${
+                      location.pathname === link.to ? "text-accent" : "text-foreground"
+                    }`}
+                  >
+                    {link.label}
+                  </Link>
+                </li>
+              )
+            )}
           </ul>
 
           <div className="hidden lg:flex items-center gap-4">
@@ -83,21 +208,25 @@ const Layout = ({ children }: { children: React.ReactNode }) => {
         {mobileOpen && (
           <div className="lg:hidden bg-background border-t">
             <ul className="flex flex-col px-4 py-4 gap-1">
-              {navLinks.map((link) => (
-                <li key={link.to}>
-                  <Link
-                    to={link.to}
-                    className={`block py-3 px-3 text-sm font-semibold uppercase tracking-wider rounded-md ${
-                      location.pathname === link.to
-                        ? "text-accent bg-accent/5"
-                        : "text-foreground hover:bg-muted"
-                    }`}
-                    onClick={() => setMobileOpen(false)}
-                  >
-                    {link.label}
-                  </Link>
-                </li>
-              ))}
+              {navLinks.map((link) =>
+                link.children ? (
+                  <MobileDropdown key={link.to} link={link} pathname={location.pathname} onClose={() => setMobileOpen(false)} />
+                ) : (
+                  <li key={link.to}>
+                    <Link
+                      to={link.to}
+                      className={`block py-3 px-3 text-sm font-semibold uppercase tracking-wider rounded-md ${
+                        location.pathname === link.to
+                          ? "text-accent bg-accent/5"
+                          : "text-foreground hover:bg-muted"
+                      }`}
+                      onClick={() => setMobileOpen(false)}
+                    >
+                      {link.label}
+                    </Link>
+                  </li>
+                )
+              )}
               <li className="pt-2">
                 <Link
                   to="/contact"
