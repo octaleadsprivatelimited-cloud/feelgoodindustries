@@ -226,10 +226,10 @@ const Index = () => {
             <p className="section-subtitle">Handpicked favourites loved by thousands of happy homeowners across India.</p>
             <div className="section-divider" />
           </ScrollReveal>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div className="flex gap-4 overflow-x-auto pb-3 snap-x snap-mandatory scrollbar-hide sm:grid sm:grid-cols-2 lg:grid-cols-3 sm:gap-6 sm:overflow-visible sm:pb-0">
             {featuredProducts.map((product, i) => (
               <ScrollReveal key={product.id} delay={i * 80}>
-                <Link to={`/products/${product.id}`} className="product-card">
+                <Link to={`/products/${product.id}`} className="product-card flex-shrink-0 w-64 snap-start sm:w-auto">
                   <div className="relative aspect-square bg-muted image-reveal">
                     <img src={product.image} alt={product.name} className="w-full h-full object-cover" loading="lazy" />
                     {product.tag && (
