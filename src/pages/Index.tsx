@@ -2,6 +2,8 @@ import { Link } from "react-router-dom";
 import Layout from "@/components/Layout";
 import { ScrollReveal } from "@/hooks/useScrollAnimation";
 import { products, categories } from "@/data/products";
+import { residentialCategories } from "@/data/residential";
+import { commercialCategories } from "@/data/commercial";
 import heroImg from "@/assets/hero-main.jpg";
 import lifestyleDining from "@/assets/lifestyle-dining.jpg";
 import lifestyleBedroom from "@/assets/lifestyle-bedroom.jpg";
@@ -10,7 +12,7 @@ import collectionLiving from "@/assets/collection-living.jpg";
 import collectionOffice from "@/assets/collection-office.jpg";
 import collectionBedroom from "@/assets/collection-bedroom.jpg";
 import collectionDining from "@/assets/collection-dining.jpg";
-import { ArrowRight, Star, Quote, Instagram, Play, Send, Sparkles } from "lucide-react";
+import { ArrowRight, Star, Quote, Instagram, Play, Send, Sparkles, Home, Building2 } from "lucide-react";
 
 const testimonials = [
   { name: "Priya Sharma", city: "Mumbai", text: "The quality is absolutely world-class. Our Nordisk sofa has been the centerpiece of our living room for 3 years and still looks brand new.", rating: 5 },
@@ -34,52 +36,130 @@ const Index = () => {
     <Layout>
       {/* ===== HERO BANNER ===== */}
       <section className="relative min-h-[500px] md:min-h-[600px] lg:min-h-[80vh] flex items-center overflow-hidden bg-secondary">
-        <img src={heroImg} alt="Premium furniture collection by Feel Good Industries" className="absolute inset-0 w-full h-full object-cover" />
+        <img src={heroImg} alt="Premium furniture & interior design by Feel Good Industries" className="absolute inset-0 w-full h-full object-cover" />
         <div className="absolute inset-0 bg-gradient-to-r from-foreground/80 via-foreground/50 to-transparent" />
         <div className="relative z-10 container-wide px-4 md:px-8 lg:px-16">
           <div className="max-w-xl">
             <span className="inline-block bg-accent text-accent-foreground text-xs font-bold uppercase tracking-widest px-4 py-1.5 rounded-full mb-5 animate-fade-up">
-              New Collection 2026
+              Furniture & Interior Solutions
             </span>
             <h1 className="text-4xl md:text-5xl lg:text-6xl font-heading font-black text-primary-foreground uppercase leading-[1.05] mb-5 animate-fade-up">
               Premium Furniture<br />
               <span className="text-accent">& Interior Design</span>
             </h1>
             <p className="text-base md:text-lg text-primary-foreground/80 mb-8 animate-fade-up-delay leading-relaxed max-w-md">
-              Handcrafted furniture & complete interior design solutions. From a single piece to transforming your entire space.
+              From handcrafted furniture to complete residential & commercial interiors — we design, build, and deliver spaces that inspire.
             </p>
             <div className="flex flex-wrap gap-4 animate-fade-up-delay-2">
               <Link to="/products" className="btn-primary">Explore Furniture <ArrowRight size={16} /></Link>
-              <Link to="/interiors" className="btn-white">Interior Services</Link>
+              <Link to="/residential" className="btn-white">Residential Interiors</Link>
             </div>
           </div>
         </div>
       </section>
 
-      {/* ===== TRENDING / NEW ARRIVALS STRIP ===== */}
+      {/* ===== TRENDING STRIP ===== */}
       <section className="bg-accent/5 border-y border-accent/10 py-4 overflow-hidden">
         <div className="flex items-center gap-6 animate-marquee whitespace-nowrap">
           {Array.from({ length: 3 }).map((_, rep) => (
             <div key={rep} className="flex items-center gap-6">
               <span className="flex items-center gap-2 text-sm font-bold text-accent uppercase tracking-widest"><Sparkles size={14} /> Trending Now</span>
-              <span className="text-sm text-muted-foreground">Nordisk Sofa Collection</span>
+              <span className="text-sm text-muted-foreground">Modular Kitchen Designs</span>
               <span className="w-1.5 h-1.5 rounded-full bg-accent/40" />
-              <span className="text-sm text-muted-foreground">New Dining Sets Available</span>
+              <span className="text-sm text-muted-foreground">Premium Sofa Collection</span>
+              <span className="w-1.5 h-1.5 rounded-full bg-accent/40" />
+              <span className="text-sm text-muted-foreground">Turnkey Home Interiors</span>
+              <span className="w-1.5 h-1.5 rounded-full bg-accent/40" />
+              <span className="text-sm text-muted-foreground">Office Workstation Solutions</span>
               <span className="w-1.5 h-1.5 rounded-full bg-accent/40" />
               <span className="text-sm text-muted-foreground">Free Design Consultation</span>
-              <span className="w-1.5 h-1.5 rounded-full bg-accent/40" />
-              <span className="text-sm text-muted-foreground">Sale: Up to 30% Off Office Range</span>
               <span className="w-1.5 h-1.5 rounded-full bg-accent/40 mr-6" />
             </div>
           ))}
         </div>
       </section>
 
-      {/* ===== SHOP BY CATEGORIES ===== */}
+      {/* ===== TWO PILLARS: FURNITURE + INTERIORS ===== */}
       <section className="section-padding">
         <div className="container-wide">
           <ScrollReveal>
-            <h2 className="section-title">Shop By Categories</h2>
+            <h2 className="section-title">What We Do</h2>
+            <p className="section-subtitle">Two core services, one seamless experience — premium furniture & complete interior solutions.</p>
+            <div className="section-divider" />
+          </ScrollReveal>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <ScrollReveal delay={0}>
+              <Link to="/products" className="relative aspect-[4/3] rounded-xl overflow-hidden group block">
+                <img src={collectionLiving} alt="Furniture collection" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+                <div className="absolute inset-0 bg-gradient-to-t from-foreground/80 via-foreground/30 to-transparent" />
+                <div className="absolute bottom-6 left-6 right-6">
+                  <span className="text-accent text-xs font-bold uppercase tracking-widest mb-2 block">50% of our work</span>
+                  <h3 className="text-2xl md:text-3xl font-heading font-black text-primary-foreground uppercase mb-2">Premium Furniture</h3>
+                  <p className="text-primary-foreground/70 text-sm mb-4">Handcrafted sofas, beds, dining sets, desks & more — designed for comfort and durability.</p>
+                  <span className="inline-flex items-center gap-1 text-sm font-bold text-accent uppercase tracking-wider">
+                    Shop Now <ArrowRight size={14} />
+                  </span>
+                </div>
+              </Link>
+            </ScrollReveal>
+            <ScrollReveal delay={100}>
+              <Link to="/residential" className="relative aspect-[4/3] rounded-xl overflow-hidden group block">
+                <img src={lifestyleBedroom} alt="Interior design" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+                <div className="absolute inset-0 bg-gradient-to-t from-foreground/80 via-foreground/30 to-transparent" />
+                <div className="absolute bottom-6 left-6 right-6">
+                  <span className="text-accent text-xs font-bold uppercase tracking-widest mb-2 block">50% of our work</span>
+                  <h3 className="text-2xl md:text-3xl font-heading font-black text-primary-foreground uppercase mb-2">Interior Design</h3>
+                  <p className="text-primary-foreground/70 text-sm mb-4">Complete residential & commercial interiors — kitchen, wardrobes, offices & turnkey solutions.</p>
+                  <span className="inline-flex items-center gap-1 text-sm font-bold text-accent uppercase tracking-wider">
+                    Explore Interiors <ArrowRight size={14} />
+                  </span>
+                </div>
+              </Link>
+            </ScrollReveal>
+          </div>
+        </div>
+      </section>
+
+      {/* ===== RESIDENTIAL INTERIORS ===== */}
+      <section className="section-padding bg-secondary">
+        <div className="container-wide">
+          <ScrollReveal>
+            <div className="flex items-center justify-center gap-2 mb-2">
+              <Home size={20} className="text-accent" />
+              <h2 className="section-title">Residential Interiors</h2>
+            </div>
+            <p className="section-subtitle">Complete home interior solutions — from modular kitchens to turnkey homes.</p>
+            <div className="section-divider" />
+          </ScrollReveal>
+          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4">
+            {residentialCategories.map((cat, i) => (
+              <ScrollReveal key={cat.slug} delay={i * 80}>
+                <Link to={`/residential/${cat.slug}`} className="group block">
+                  <div className="relative aspect-[3/4] rounded-lg overflow-hidden">
+                    <img src={cat.image} alt={cat.name} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy" />
+                    <div className="absolute inset-0 bg-gradient-to-t from-foreground/70 via-foreground/20 to-transparent" />
+                    <div className="absolute bottom-3 left-3 right-3">
+                      <h3 className="font-heading font-bold text-primary-foreground text-sm uppercase">{cat.name}</h3>
+                      <p className="text-primary-foreground/60 text-[10px] mt-0.5">{cat.tagline}</p>
+                    </div>
+                  </div>
+                </Link>
+              </ScrollReveal>
+            ))}
+          </div>
+          <ScrollReveal>
+            <div className="text-center mt-8">
+              <Link to="/residential" className="btn-outline">View All Residential Services <ArrowRight size={16} /></Link>
+            </div>
+          </ScrollReveal>
+        </div>
+      </section>
+
+      {/* ===== SHOP BY FURNITURE CATEGORIES ===== */}
+      <section className="section-padding">
+        <div className="container-wide">
+          <ScrollReveal>
+            <h2 className="section-title">Shop Furniture by Category</h2>
             <div className="section-divider" />
           </ScrollReveal>
           <div className="grid grid-cols-2 md:grid-cols-4 gap-6 md:gap-8">
@@ -103,7 +183,7 @@ const Index = () => {
       <section className="section-padding bg-secondary">
         <div className="container-wide">
           <ScrollReveal>
-            <h2 className="section-title">Our Bestsellers</h2>
+            <h2 className="section-title">Bestselling Furniture</h2>
             <p className="section-subtitle">Handpicked favourites loved by thousands of happy homeowners across India.</p>
             <div className="section-divider" />
           </ScrollReveal>
@@ -139,27 +219,33 @@ const Index = () => {
         </div>
       </section>
 
-      {/* ===== INTERIOR DESIGN SERVICES ===== */}
+      {/* ===== COMMERCIAL INTERIORS ===== */}
       <section className="section-padding">
         <div className="container-wide">
           <ScrollReveal>
-            <h2 className="section-title">Interior Design Services</h2>
-            <p className="section-subtitle">50% of our work is dedicated to transforming spaces — from homes to offices and commercial spaces.</p>
+            <div className="flex items-center justify-center gap-2 mb-2">
+              <Building2 size={20} className="text-accent" />
+              <h2 className="section-title">Commercial Interiors</h2>
+            </div>
+            <p className="section-subtitle">Workstations, chairs, partitions & ergonomic solutions for modern offices.</p>
             <div className="section-divider" />
           </ScrollReveal>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            {[
-              { title: "Full Home Interiors", desc: "End-to-end home design from concept to completion. Layout planning, material selection, furniture & decor.", icon: "🏠" },
-              { title: "Commercial Interiors", desc: "Office spaces, restaurants, hotels — designed for functionality, productivity, and brand identity.", icon: "🏢" },
-              { title: "Room Makeovers", desc: "Transform any single room with a fresh perspective. Living rooms, bedrooms, kitchens & more.", icon: "✨" },
-              { title: "Consultation & Planning", desc: "Expert design guidance with detailed floor plans, 3D renders, and material mood boards.", icon: "📐" },
-            ].map((s, i) => (
-              <ScrollReveal key={s.title} delay={i * 100}>
-                <Link to="/interiors" className="flex gap-4 p-6 rounded-lg border border-border bg-background hover:border-accent/30 transition-colors group">
-                  <span className="text-2xl">{s.icon}</span>
-                  <div>
-                    <h3 className="font-heading font-bold text-foreground text-sm mb-1 group-hover:text-accent transition-colors">{s.title}</h3>
-                    <p className="text-xs text-muted-foreground leading-relaxed">{s.desc}</p>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            {commercialCategories.map((cat, i) => (
+              <ScrollReveal key={cat.slug} delay={i * 80}>
+                <Link to={`/commercial/${cat.slug}`} className="product-card block group">
+                  <div className="relative aspect-[4/3] bg-muted overflow-hidden image-reveal">
+                    <img src={cat.image} alt={cat.name} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy" />
+                    <div className="absolute inset-0 bg-gradient-to-t from-foreground/60 to-transparent" />
+                    <div className="absolute bottom-3 left-3">
+                      <h3 className="font-heading font-bold text-primary-foreground text-sm uppercase">{cat.name}</h3>
+                    </div>
+                  </div>
+                  <div className="p-4">
+                    <p className="text-xs text-muted-foreground line-clamp-2 mb-2">{cat.description}</p>
+                    <span className="inline-flex items-center gap-1 text-xs font-bold text-accent uppercase tracking-wider">
+                      Explore <ArrowRight size={12} />
+                    </span>
                   </div>
                 </Link>
               </ScrollReveal>
@@ -167,13 +253,13 @@ const Index = () => {
           </div>
           <ScrollReveal>
             <div className="text-center mt-8">
-              <Link to="/interiors" className="btn-outline">View All Projects <ArrowRight size={16} /></Link>
+              <Link to="/commercial" className="btn-outline">View All Commercial Solutions <ArrowRight size={16} /></Link>
             </div>
           </ScrollReveal>
         </div>
       </section>
 
-      {/* ===== LIFESTYLE BANNER ===== */}
+      {/* ===== LIFESTYLE BANNER - DINING ===== */}
       <ScrollReveal direction="none">
         <section className="relative min-h-[400px] md:min-h-[500px] flex items-center overflow-hidden">
           <img src={lifestyleDining} alt="Beautiful dining room" className="absolute inset-0 w-full h-full object-cover" />
@@ -210,10 +296,10 @@ const Index = () => {
               <div className="flex flex-col justify-center p-6 md:p-10 lg:p-14 bg-secondary rounded-lg h-full">
                 <div className="space-y-6">
                   {[
+                    { title: "Furniture + Interiors Under One Roof", desc: "We're not just a furniture brand — we design, build, and deliver complete spaces. 50% furniture, 50% interiors." },
                     { title: "Handcrafted by Master Artisans", desc: "Each piece passes through 47 quality checkpoints before earning the Feel Good mark." },
-                    { title: "FSC-Certified Sustainable Wood", desc: "100% responsibly sourced materials. Beautiful furniture that respects the planet." },
-                    { title: "10-Year Ironclad Warranty", desc: "Built to last generations. We stand behind every product we create." },
-                    { title: "White Glove Delivery & Setup", desc: "Professional delivery, assembly, and placement — we handle everything with care." },
+                    { title: "10-Year Ironclad Warranty", desc: "Built to last generations. We stand behind every product and project we create." },
+                    { title: "White Glove Delivery & Installation", desc: "Professional delivery, assembly, and placement — from a single chair to a full home interior." },
                   ].map((item, i) => (
                     <div key={i} className="flex gap-4">
                       <div className="w-8 h-8 rounded-full bg-accent flex items-center justify-center text-accent-foreground text-xs font-bold flex-shrink-0 mt-0.5">
@@ -231,26 +317,6 @@ const Index = () => {
           </div>
         </div>
       </section>
-
-      {/* ===== BEDROOM LIFESTYLE BANNER ===== */}
-      <ScrollReveal direction="none">
-        <section className="relative min-h-[400px] md:min-h-[500px] flex items-center overflow-hidden">
-          <img src={lifestyleBedroom} alt="Serene bedroom" className="absolute inset-0 w-full h-full object-cover" />
-          <div className="absolute inset-0 bg-gradient-to-l from-foreground/75 via-foreground/40 to-transparent" />
-          <div className="relative z-10 container-wide px-4 md:px-8 lg:px-16 flex justify-end">
-            <div className="max-w-lg text-right">
-              <span className="text-accent text-xs font-bold uppercase tracking-widest mb-3 inline-block">Bedroom Collection</span>
-              <h2 className="text-3xl md:text-5xl font-heading font-black text-primary-foreground uppercase leading-tight mb-4">
-                Sleep in<br />Pure Comfort
-              </h2>
-              <p className="text-primary-foreground/75 mb-8 leading-relaxed">
-                Platform beds, nightstands, and dressers — all crafted from natural oak for a sanctuary of calm.
-              </p>
-              <Link to="/products?category=Bedroom" className="btn-primary">Shop Bedroom <ArrowRight size={16} /></Link>
-            </div>
-          </div>
-        </section>
-      </ScrollReveal>
 
       {/* ===== VIDEO / BRAND STORY ===== */}
       <section className="section-padding bg-secondary">
@@ -303,11 +369,6 @@ const Index = () => {
               </ScrollReveal>
             ))}
           </div>
-          <ScrollReveal>
-            <div className="text-center mt-8">
-              <Link to="/testimonials" className="btn-outline text-xs">Read More Reviews <ArrowRight size={14} /></Link>
-            </div>
-          </ScrollReveal>
         </div>
       </section>
 
@@ -319,7 +380,7 @@ const Index = () => {
               <Instagram size={24} className="text-accent" />
               <h2 className="section-title">Follow Us on Instagram</h2>
             </div>
-            <p className="section-subtitle">@feelgoodindustries — Daily inspiration for your home</p>
+            <p className="section-subtitle">@feelgoodindustries — Daily inspiration for your home & office</p>
             <div className="section-divider" />
           </ScrollReveal>
           <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3">
@@ -351,7 +412,7 @@ const Index = () => {
             {[
               { value: "500+", label: "Unique Designs" },
               { value: "12+", label: "Years of Craft" },
-              { value: "10K+", label: "Happy Homes" },
+              { value: "10K+", label: "Happy Homes & Offices" },
               { value: "100%", label: "Sustainable" },
             ].map((s, i) => (
               <ScrollReveal key={s.label} delay={i * 100}>
@@ -375,7 +436,7 @@ const Index = () => {
                 Get Exclusive Offers
               </h2>
               <p className="text-muted-foreground text-sm mb-8 max-w-lg mx-auto">
-                Join 15,000+ design enthusiasts. Get early access to new collections, special discounts, and interior design tips.
+                Join 15,000+ design enthusiasts. Get early access to new collections, interior design tips, and special discounts.
               </p>
               <div className="flex flex-col sm:flex-row gap-3 max-w-md mx-auto">
                 <input
@@ -402,7 +463,7 @@ const Index = () => {
                 Ready to Transform Your Space?
               </h2>
               <p className="text-primary-foreground/70 mb-8 max-w-lg mx-auto">
-                Whether you're furnishing a new home or refreshing a room, our design consultants are here to help.
+                Whether you need premium furniture, a modular kitchen, or a complete office setup — our experts are here to help.
               </p>
               <div className="flex flex-wrap justify-center gap-4">
                 <Link to="/contact" className="btn-primary">Get Free Consultation <ArrowRight size={16} /></Link>
