@@ -4,14 +4,14 @@ import { ScrollReveal } from "@/hooks/useScrollAnimation";
 import { products, categories } from "@/data/products";
 import { residentialCategories } from "@/data/residential";
 import { commercialCategories } from "@/data/commercial";
-import heroImg from "@/assets/hero-main.jpg";
-import lifestyleDining from "@/assets/lifestyle-dining.jpg";
-import lifestyleBedroom from "@/assets/lifestyle-bedroom.jpg";
-import craftsmanshipImg from "@/assets/craftsmanship-detail.jpg";
-import collectionLiving from "@/assets/collection-living.jpg";
-import collectionOffice from "@/assets/collection-office.jpg";
-import collectionBedroom from "@/assets/collection-bedroom.jpg";
-import collectionDining from "@/assets/collection-dining.jpg";
+import heroImg from "@/assets/hero-main.jpg?format=webp";
+import lifestyleDining from "@/assets/lifestyle-dining.jpg?format=webp";
+import lifestyleBedroom from "@/assets/lifestyle-bedroom.jpg?format=webp";
+import craftsmanshipImg from "@/assets/craftsmanship-detail.jpg?format=webp";
+import collectionLiving from "@/assets/collection-living.jpg?format=webp";
+import collectionOffice from "@/assets/collection-office.jpg?format=webp";
+import collectionBedroom from "@/assets/collection-bedroom.jpg?format=webp";
+import collectionDining from "@/assets/collection-dining.jpg?format=webp";
 import { ArrowRight, Star, Quote, Instagram, Play, Send, Sparkles, Home, Building2 } from "lucide-react";
 
 const testimonials = [

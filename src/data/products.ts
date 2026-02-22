@@ -1,12 +1,12 @@
-import productSofa from "@/assets/product-sofa.jpg";
-import productDiningTable from "@/assets/product-dining-table.jpg";
-import productDesk from "@/assets/product-desk.jpg";
-import productBookshelf from "@/assets/product-bookshelf.jpg";
-import productArmchair from "@/assets/product-armchair.jpg";
-import livingImg from "@/assets/collection-living.jpg";
-import bedroomImg from "@/assets/collection-bedroom.jpg";
-import diningImg from "@/assets/collection-dining.jpg";
-import officeImg from "@/assets/collection-office.jpg";
+import productSofa from "@/assets/product-sofa.jpg?format=webp";
+import productDiningTable from "@/assets/product-dining-table.jpg?format=webp";
+import productDesk from "@/assets/product-desk.jpg?format=webp";
+import productBookshelf from "@/assets/product-bookshelf.jpg?format=webp";
+import productArmchair from "@/assets/product-armchair.jpg?format=webp";
+import livingImg from "@/assets/collection-living.jpg?format=webp";
+import bedroomImg from "@/assets/collection-bedroom.jpg?format=webp";
+import diningImg from "@/assets/collection-dining.jpg?format=webp";
+import officeImg from "@/assets/collection-office.jpg?format=webp";
 
 export interface Product {
   id: string;

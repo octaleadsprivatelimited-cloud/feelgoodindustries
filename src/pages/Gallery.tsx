@@ -1,15 +1,15 @@
 import Layout from "@/components/Layout";
 import { ScrollReveal } from "@/hooks/useScrollAnimation";
-import heroImg from "@/assets/hero-main.jpg";
-import diningImg from "@/assets/collection-dining.jpg";
-import bedroomImg from "@/assets/collection-bedroom.jpg";
-import officeImg from "@/assets/collection-office.jpg";
-import livingImg from "@/assets/collection-living.jpg";
-import lifestyleDining from "@/assets/lifestyle-dining.jpg";
-import lifestyleBedroom from "@/assets/lifestyle-bedroom.jpg";
-import craftsmanshipImg from "@/assets/craftsmanship-detail.jpg";
-import productSofa from "@/assets/product-sofa.jpg";
-import productArmchair from "@/assets/product-armchair.jpg";
+import heroImg from "@/assets/hero-main.jpg?format=webp";
+import diningImg from "@/assets/collection-dining.jpg?format=webp";
+import bedroomImg from "@/assets/collection-bedroom.jpg?format=webp";
+import officeImg from "@/assets/collection-office.jpg?format=webp";
+import livingImg from "@/assets/collection-living.jpg?format=webp";
+import lifestyleDining from "@/assets/lifestyle-dining.jpg?format=webp";
+import lifestyleBedroom from "@/assets/lifestyle-bedroom.jpg?format=webp";
+import craftsmanshipImg from "@/assets/craftsmanship-detail.jpg?format=webp";
+import productSofa from "@/assets/product-sofa.jpg?format=webp";
+import productArmchair from "@/assets/product-armchair.jpg?format=webp";
 
 const galleryImages = [
   { src: heroImg, alt: "Scandinavian living room" },
