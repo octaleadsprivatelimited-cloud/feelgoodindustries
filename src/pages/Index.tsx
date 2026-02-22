@@ -35,27 +35,66 @@ const Index = () => {
   return (
     <Layout>
       {/* ===== HERO BANNER ===== */}
-      <section className="relative min-h-[500px] md:min-h-[600px] lg:min-h-[80vh] flex items-center overflow-hidden bg-secondary">
+      <section className="relative min-h-[520px] md:min-h-[620px] lg:min-h-[85vh] flex items-center overflow-hidden bg-primary">
         <img src={heroImg} alt="Premium furniture & interior design by Feel Good Industries" className="absolute inset-0 w-full h-full object-cover" />
-        <div className="absolute inset-0 bg-gradient-to-r from-foreground/80 via-foreground/50 to-transparent" />
-        <div className="relative z-10 container-wide px-4 md:px-8 lg:px-16">
-          <div className="max-w-xl">
-            <span className="inline-block bg-accent text-accent-foreground text-xs font-bold uppercase tracking-widest px-4 py-1.5 rounded-full mb-5 animate-fade-up">
-              Furniture & Interior Solutions
-            </span>
-            <h1 className="text-4xl md:text-5xl lg:text-6xl font-heading font-black text-primary-foreground uppercase leading-[1.05] mb-5 animate-fade-up">
-              Premium Furniture<br />
-              <span className="text-accent">& Interior Design</span>
+        <div className="absolute inset-0 bg-gradient-to-r from-primary/90 via-primary/70 to-primary/30" />
+        <div className="absolute inset-0 bg-gradient-to-t from-primary/60 via-transparent to-transparent" />
+        
+        {/* Decorative accent line */}
+        <div className="absolute left-0 top-0 bottom-0 w-1.5 bg-accent hidden lg:block" />
+        
+        <div className="relative z-10 container-wide px-4 md:px-8 lg:px-16 py-12">
+          <div className="max-w-2xl">
+            {/* Badge */}
+            <div className="flex items-center gap-3 mb-6 animate-fade-up">
+              <div className="h-px w-10 bg-accent" />
+              <span className="text-accent text-xs font-bold uppercase tracking-[0.2em]">
+                Since 2010 • Bengaluru
+              </span>
+            </div>
+
+            {/* Headline */}
+            <h1 className="font-heading font-black text-primary-foreground uppercase leading-[0.95] mb-6 animate-fade-up">
+              <span className="block text-4xl md:text-5xl lg:text-7xl">Crafting</span>
+              <span className="block text-4xl md:text-5xl lg:text-7xl mt-1">Beautiful</span>
+              <span className="block text-4xl md:text-5xl lg:text-7xl mt-1 text-accent">Living Spaces</span>
             </h1>
-            <p className="text-base md:text-lg text-primary-foreground/80 mb-8 animate-fade-up-delay leading-relaxed max-w-md">
-              From handcrafted furniture to complete residential & commercial interiors — we design, build, and deliver spaces that inspire.
+
+            {/* Subtitle */}
+            <p className="text-base md:text-lg text-primary-foreground/75 mb-8 animate-fade-up-delay leading-relaxed max-w-lg border-l-2 border-accent/40 pl-4">
+              Premium furniture & complete interior solutions for homes and offices. Designed to inspire, built to last.
             </p>
+
+            {/* CTAs */}
             <div className="flex flex-wrap gap-4 animate-fade-up-delay-2">
-              <Link to="/products" className="btn-primary">Explore Furniture <ArrowRight size={16} /></Link>
-              <Link to="/residential" className="btn-white">Residential Interiors</Link>
+              <Link to="/products" className="btn-primary group">
+                Explore Furniture 
+                <ArrowRight size={16} className="group-hover:translate-x-1 transition-transform" />
+              </Link>
+              <Link to="/residential" className="btn-white group">
+                Interior Solutions
+                <ArrowRight size={16} className="opacity-0 -ml-4 group-hover:opacity-100 group-hover:ml-0 transition-all" />
+              </Link>
+            </div>
+
+            {/* Trust indicators */}
+            <div className="flex flex-wrap items-center gap-6 mt-10 animate-fade-up-delay-2">
+              {[
+                { value: "500+", label: "Projects" },
+                { value: "10yr", label: "Warranty" },
+                { value: "4.9★", label: "Rating" },
+              ].map((stat) => (
+                <div key={stat.label} className="flex items-center gap-2">
+                  <span className="text-xl md:text-2xl font-heading font-black text-accent">{stat.value}</span>
+                  <span className="text-xs text-primary-foreground/60 uppercase tracking-wider">{stat.label}</span>
+                </div>
+              ))}
             </div>
           </div>
         </div>
+
+        {/* Bottom accent bar */}
+        <div className="absolute bottom-0 left-0 right-0 h-1 bg-gradient-to-r from-accent via-accent/50 to-transparent" />
       </section>
 
       {/* ===== TRENDING STRIP ===== */}
