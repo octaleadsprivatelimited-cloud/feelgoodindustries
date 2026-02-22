@@ -30,7 +30,7 @@ const instagramPosts = [
 ];
 
 const Index = () => {
-  const featuredProducts = products.filter((p) => p.status === "active").slice(0, 6);
+  const featuredProducts = products.filter((p) => p.status === "active").slice(0, 4);
 
   return (
     <Layout>
@@ -226,7 +226,7 @@ const Index = () => {
             <p className="section-subtitle">Handpicked favourites loved by thousands of happy homeowners across India.</p>
             <div className="section-divider" />
           </ScrollReveal>
-          <div className="grid grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-6">
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-6">
             {featuredProducts.map((product, i) => (
               <ScrollReveal key={product.id} delay={i * 80}>
                 <Link to={`/products/${product.id}`} className="product-card">
