@@ -51,7 +51,7 @@ const Index = () => {
               </h1>
 
               {/* Trust indicators */}
-              <div className="flex flex-wrap items-center gap-4 md:gap-6 mt-4 md:mt-8 lg:mt-12 animate-fade-up-delay">
+              <div className="hidden md:flex flex-wrap items-center gap-4 md:gap-6 mt-4 md:mt-8 lg:mt-12 animate-fade-up-delay">
                 {[
                   { value: "500+", label: "Projects Delivered" },
                   { value: "10yr", label: "Warranty" },
