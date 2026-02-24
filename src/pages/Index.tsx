@@ -477,33 +477,6 @@ const Index = () => {
         </div>
       </section>
 
-      {/* ===== NEWSLETTER ===== */}
-      <section className="section-padding">
-        <div className="container-wide">
-          <ScrollReveal>
-            <div className="bg-secondary rounded-2xl px-6 py-12 md:px-12 md:py-16 text-center border border-border">
-              <Send size={32} className="text-accent mx-auto mb-4" />
-              <h2 className="text-2xl md:text-3xl font-heading font-bold text-foreground uppercase mb-3">
-                Get Exclusive Offers
-              </h2>
-              <p className="text-muted-foreground text-sm mb-8 max-w-lg mx-auto">
-                Join 15,000+ design enthusiasts. Get early access to new collections, interior design tips, and special discounts.
-              </p>
-              <div className="flex flex-col sm:flex-row gap-3 max-w-md mx-auto">
-                <input
-                  type="email"
-                  placeholder="Enter your email address"
-                  className="flex-1 px-4 py-3 rounded-md text-sm bg-background text-foreground border border-border focus:outline-none focus:border-accent transition-colors"
-                />
-                <button className="btn-primary text-xs whitespace-nowrap">
-                  Subscribe <ArrowRight size={14} />
-                </button>
-              </div>
-              <p className="text-[10px] text-muted-foreground mt-3">No spam, unsubscribe anytime.</p>
-            </div>
-          </ScrollReveal>
-        </div>
-      </section>
 
       {/* ===== FINAL CTA ===== */}
       <section className="section-padding bg-secondary">
