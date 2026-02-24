@@ -35,7 +35,7 @@ const Index = () => {
   return (
     <Layout>
       {/* ===== HERO BANNER ===== */}
-      <section className="relative min-h-[100svh] flex items-end md:items-center overflow-hidden bg-primary">
+      <section className="relative min-h-[100svh] flex items-start md:items-center overflow-hidden bg-primary">
         <img src={heroImg} alt="Premium furniture & interior design by Feel Good Industries" className="absolute inset-0 w-full h-full object-cover" />
         <div className="absolute inset-0 bg-foreground/40 md:bg-foreground/40" />
         {/* Extra bottom gradient on mobile for form readability */}
