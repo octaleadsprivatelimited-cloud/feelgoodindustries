@@ -35,63 +35,78 @@ const Index = () => {
   return (
     <Layout>
       {/* ===== HERO BANNER ===== */}
-      <section className="relative min-h-[100svh] flex items-start md:items-center overflow-hidden bg-primary">
+      <section className="relative min-h-[100svh] flex items-center overflow-hidden bg-primary">
         <img src={heroImg} alt="Premium furniture & interior design by Feel Good Industries" className="absolute inset-0 w-full h-full object-cover" />
         <div className="absolute inset-0 bg-foreground/40 md:bg-foreground/40" />
-        {/* Extra bottom gradient on mobile for form readability */}
-        <div className="absolute inset-0 bg-gradient-to-t from-foreground/70 via-foreground/20 to-transparent md:hidden" />
+        {/* Extra bottom gradient on mobile for readability */}
+        <div className="absolute inset-0 bg-gradient-to-t from-foreground/70 via-foreground/30 to-transparent md:hidden" />
         
-        <div className="relative z-10 container-wide w-full px-4 md:px-8 lg:px-16 pt-56 md:pt-24 pb-6 md:py-24">
-          <div className="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6 lg:gap-16">
+        <div className="relative z-10 container-wide w-full px-4 md:px-8 lg:px-16 pt-20 md:pt-24 pb-6 md:py-24">
+          {/* Mobile — Centered CTA layout */}
+          <div className="flex flex-col items-center text-center md:hidden animate-fade-up">
+            <h1 className="font-heading font-black text-accent leading-[1.05] mb-1">
+              <span className="block text-4xl italic">Elegant Spaces</span>
+            </h1>
+            <p className="text-lg font-heading font-bold italic text-primary-foreground mb-3">Transform Your Home With Style</p>
+            <p className="text-primary-foreground/80 text-sm leading-relaxed mb-5 max-w-xs">
+              We bring beauty, functionality, and personality to every corner of your home. Let us design your dream space today.
+            </p>
+            <Link to="/contact" className="inline-flex items-center gap-2 bg-accent text-accent-foreground font-bold text-base px-8 py-3.5 rounded-full shadow-lg hover:opacity-90 transition-opacity">
+              Get Started <ArrowRight size={18} />
+            </Link>
+          </div>
+
+          {/* Desktop — Original split layout */}
+          <div className="hidden md:flex flex-row items-center justify-between gap-16">
             {/* Left — Headline */}
             <div className="max-w-xl animate-fade-up">
-              <h1 className="font-heading font-black text-primary-foreground leading-[1.05] mb-2 md:mb-4">
-                <span className="block text-3xl md:text-6xl lg:text-[5.5rem] italic">Interiors you'll love.</span>
-                <span className="block text-2xl md:text-5xl lg:text-6xl mt-1 md:mt-2 font-medium opacity-80">Without the stress!</span>
+              <h1 className="font-heading font-black text-primary-foreground leading-[1.05] mb-4">
+                <span className="block text-6xl lg:text-[5.5rem] italic">Interiors you'll love.</span>
+                <span className="block text-5xl lg:text-6xl mt-2 font-medium opacity-80">Without the stress!</span>
               </h1>
 
               {/* Trust indicators */}
-              <div className="hidden md:flex flex-wrap items-center gap-4 md:gap-6 mt-4 md:mt-8 lg:mt-12 animate-fade-up-delay">
+              <div className="flex flex-wrap items-center gap-6 mt-8 lg:mt-12 animate-fade-up-delay">
                 {[
                   { value: "500+", label: "Projects Delivered" },
                   { value: "10yr", label: "Warranty" },
                   { value: "4.9★", label: "Google Rating" },
                 ].map((stat) => (
-                  <div key={stat.label} className="flex items-center gap-1.5 md:gap-2">
-                    <span className="text-lg md:text-3xl font-heading font-black text-accent">{stat.value}</span>
-                    <span className="text-[9px] md:text-xs text-primary-foreground/70 uppercase tracking-wider leading-tight">{stat.label}</span>
+                  <div key={stat.label} className="flex items-center gap-2">
+                    <span className="text-3xl font-heading font-black text-accent">{stat.value}</span>
+                    <span className="text-xs text-primary-foreground/70 uppercase tracking-wider leading-tight">{stat.label}</span>
                   </div>
                 ))}
               </div>
             </div>
 
             {/* Right — Consultation Card */}
-            <div className="w-full lg:w-[380px] shrink-0 animate-fade-up-delay">
-              <div className="bg-background rounded-xl md:rounded-2xl p-4 md:p-8 shadow-2xl">
-                <h2 className="font-heading font-bold text-foreground text-base md:text-2xl mb-0.5 md:mb-1">Book Free Consultation</h2>
-                <p className="text-muted-foreground text-[10px] md:text-xs mb-3 md:mb-6">Get a personalised design plan for your home</p>
+            <div className="w-[380px] shrink-0 animate-fade-up-delay">
+              <div className="bg-background rounded-2xl p-8 shadow-2xl">
+                <h2 className="font-heading font-bold text-foreground text-2xl mb-1">Book Free Consultation</h2>
+                <p className="text-muted-foreground text-xs mb-6">Get a personalised design plan for your home</p>
                 <form
                   onSubmit={(e) => {
                     e.preventDefault();
                     window.location.href = "/contact";
                   }}
-                  className="flex flex-col gap-2.5 md:gap-4"
+                  className="flex flex-col gap-4"
                 >
                   <input
                     type="text"
                     placeholder="Enter your name"
-                    className="w-full border border-border rounded-lg px-3 md:px-4 py-2.5 md:py-3 text-sm bg-background text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-accent/50"
+                    className="w-full border border-border rounded-lg px-4 py-3 text-sm bg-background text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-accent/50"
                   />
                   <input
                     type="tel"
                     placeholder="Enter your mobile number"
-                    className="w-full border border-border rounded-lg px-3 md:px-4 py-2.5 md:py-3 text-sm bg-background text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-accent/50"
+                    className="w-full border border-border rounded-lg px-4 py-3 text-sm bg-background text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-accent/50"
                   />
-                  <button type="submit" className="btn-primary w-full justify-center text-sm md:text-base py-3 md:py-4">
+                  <button type="submit" className="btn-primary w-full justify-center text-base py-4">
                     Submit <Send size={16} />
                   </button>
                 </form>
-                <p className="text-[9px] md:text-[10px] text-muted-foreground mt-2.5 md:mt-4 text-center leading-relaxed">
+                <p className="text-[10px] text-muted-foreground mt-4 text-center leading-relaxed">
                   By submitting, you agree to our privacy policy and terms of use.
                 </p>
               </div>
