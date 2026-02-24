@@ -87,19 +87,8 @@ const Index = () => {
                     placeholder="Enter your mobile number"
                     className="w-full border border-border rounded-lg px-3 md:px-4 py-2.5 md:py-3 text-sm bg-background text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-accent/50"
                   />
-                  <select
-                    className="w-full border border-border rounded-lg px-3 md:px-4 py-2.5 md:py-3 text-sm bg-background text-foreground focus:outline-none focus:ring-2 focus:ring-accent/50"
-                    defaultValue=""
-                  >
-                    <option value="" disabled>Select your city</option>
-                    <option>Bengaluru</option>
-                    <option>Mumbai</option>
-                    <option>Delhi</option>
-                    <option>Hyderabad</option>
-                    <option>Chennai</option>
-                  </select>
                   <button type="submit" className="btn-primary w-full justify-center text-sm md:text-base py-3 md:py-4">
-                    Book Free Design Session <ArrowRight size={16} />
+                    Submit <Send size={16} />
                   </button>
                 </form>
                 <p className="text-[9px] md:text-[10px] text-muted-foreground mt-2.5 md:mt-4 text-center leading-relaxed">
