@@ -35,66 +35,78 @@ const Index = () => {
   return (
     <Layout>
       {/* ===== HERO BANNER ===== */}
-      <section className="relative min-h-[520px] md:min-h-[620px] lg:min-h-[85vh] flex items-center overflow-hidden bg-primary">
+      <section className="relative min-h-[100vh] flex items-center overflow-hidden bg-primary">
         <img src={heroImg} alt="Premium furniture & interior design by Feel Good Industries" className="absolute inset-0 w-full h-full object-cover" />
-        <div className="absolute inset-0 bg-gradient-to-r from-primary/90 via-primary/70 to-primary/30" />
-        <div className="absolute inset-0 bg-gradient-to-t from-primary/60 via-transparent to-transparent" />
+        <div className="absolute inset-0 bg-foreground/40" />
         
-        {/* Decorative accent line */}
-        <div className="absolute left-0 top-0 bottom-0 w-1.5 bg-accent hidden lg:block" />
-        
-        <div className="relative z-10 container-wide px-4 md:px-8 lg:px-16 py-12">
-          <div className="max-w-2xl">
-            {/* Badge */}
-            <div className="flex items-center gap-3 mb-6 animate-fade-up">
-              <div className="h-px w-10 bg-accent" />
-              <span className="text-accent text-xs font-bold uppercase tracking-[0.2em]">
-                Since 2010 • Bengaluru
-              </span>
+        <div className="relative z-10 container-wide w-full px-4 md:px-8 lg:px-16 py-20 md:py-24">
+          <div className="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-10 lg:gap-16">
+            {/* Left — Headline */}
+            <div className="max-w-xl animate-fade-up">
+              <h1 className="font-heading font-black text-primary-foreground leading-[1.05] mb-4">
+                <span className="block text-4xl md:text-6xl lg:text-[5.5rem] italic">Interiors you'll love.</span>
+                <span className="block text-3xl md:text-5xl lg:text-6xl mt-2 font-medium opacity-80">Without the stress!</span>
+              </h1>
+
+              {/* Trust indicators — visible on mobile below headline */}
+              <div className="flex flex-wrap items-center gap-6 mt-8 lg:mt-12 animate-fade-up-delay">
+                {[
+                  { value: "500+", label: "Projects Delivered" },
+                  { value: "10yr", label: "Warranty" },
+                  { value: "4.9★", label: "Google Rating" },
+                ].map((stat) => (
+                  <div key={stat.label} className="flex items-center gap-2">
+                    <span className="text-2xl md:text-3xl font-heading font-black text-accent">{stat.value}</span>
+                    <span className="text-[10px] md:text-xs text-primary-foreground/70 uppercase tracking-wider leading-tight">{stat.label}</span>
+                  </div>
+                ))}
+              </div>
             </div>
 
-            {/* Headline */}
-            <h1 className="font-heading font-black text-primary-foreground uppercase leading-[0.95] mb-6 animate-fade-up">
-              <span className="block text-4xl md:text-5xl lg:text-7xl">Crafting</span>
-              <span className="block text-4xl md:text-5xl lg:text-7xl mt-1">Beautiful</span>
-              <span className="block text-4xl md:text-5xl lg:text-7xl mt-1 text-accent">Living Spaces</span>
-            </h1>
-
-            {/* Subtitle */}
-            <p className="text-base md:text-lg text-primary-foreground/75 mb-8 animate-fade-up-delay leading-relaxed max-w-lg border-l-2 border-accent/40 pl-4">
-              Premium furniture & complete interior solutions for homes and offices. Designed to inspire, built to last.
-            </p>
-
-            {/* CTAs */}
-            <div className="flex flex-wrap gap-4 animate-fade-up-delay-2">
-              <Link to="/products" className="btn-primary group">
-                Explore Furniture 
-                <ArrowRight size={16} className="group-hover:translate-x-1 transition-transform" />
-              </Link>
-              <Link to="/residential" className="btn-white group">
-                Interior Solutions
-                <ArrowRight size={16} className="opacity-0 -ml-4 group-hover:opacity-100 group-hover:ml-0 transition-all" />
-              </Link>
-            </div>
-
-            {/* Trust indicators */}
-            <div className="flex flex-wrap items-center gap-6 mt-10 animate-fade-up-delay-2">
-              {[
-                { value: "500+", label: "Projects" },
-                { value: "10yr", label: "Warranty" },
-                { value: "4.9★", label: "Rating" },
-              ].map((stat) => (
-                <div key={stat.label} className="flex items-center gap-2">
-                  <span className="text-xl md:text-2xl font-heading font-black text-accent">{stat.value}</span>
-                  <span className="text-xs text-primary-foreground/60 uppercase tracking-wider">{stat.label}</span>
-                </div>
-              ))}
+            {/* Right — Consultation Card */}
+            <div className="w-full lg:w-[380px] shrink-0 animate-fade-up-delay">
+              <div className="bg-background rounded-2xl p-6 md:p-8 shadow-2xl">
+                <h2 className="font-heading font-bold text-foreground text-xl md:text-2xl mb-1">Book Free Consultation</h2>
+                <p className="text-muted-foreground text-xs mb-6">Get a personalised design plan for your home</p>
+                <form
+                  onSubmit={(e) => {
+                    e.preventDefault();
+                    window.location.href = "/contact";
+                  }}
+                  className="flex flex-col gap-4"
+                >
+                  <input
+                    type="text"
+                    placeholder="Enter your name"
+                    className="w-full border border-border rounded-lg px-4 py-3 text-sm bg-background text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-accent/50"
+                  />
+                  <input
+                    type="tel"
+                    placeholder="Enter your mobile number"
+                    className="w-full border border-border rounded-lg px-4 py-3 text-sm bg-background text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-accent/50"
+                  />
+                  <select
+                    className="w-full border border-border rounded-lg px-4 py-3 text-sm bg-background text-foreground focus:outline-none focus:ring-2 focus:ring-accent/50"
+                    defaultValue=""
+                  >
+                    <option value="" disabled>Select your city</option>
+                    <option>Bengaluru</option>
+                    <option>Mumbai</option>
+                    <option>Delhi</option>
+                    <option>Hyderabad</option>
+                    <option>Chennai</option>
+                  </select>
+                  <button type="submit" className="btn-primary w-full justify-center text-base py-4">
+                    Book Free Design Session <ArrowRight size={18} />
+                  </button>
+                </form>
+                <p className="text-[10px] text-muted-foreground mt-4 text-center leading-relaxed">
+                  By submitting, you agree to our privacy policy and terms of use.
+                </p>
+              </div>
             </div>
           </div>
         </div>
-
-        {/* Bottom accent bar */}
-        <div className="absolute bottom-0 left-0 right-0 h-1 bg-gradient-to-r from-accent via-accent/50 to-transparent" />
       </section>
 
       {/* ===== TRENDING STRIP ===== */}
