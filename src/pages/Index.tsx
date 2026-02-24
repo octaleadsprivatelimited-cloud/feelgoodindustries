@@ -41,7 +41,7 @@ const Index = () => {
         {/* Extra bottom gradient on mobile for form readability */}
         <div className="absolute inset-0 bg-gradient-to-t from-foreground/70 via-foreground/20 to-transparent md:hidden" />
         
-        <div className="relative z-10 container-wide w-full px-4 md:px-8 lg:px-16 pt-40 md:pt-24 pb-6 md:py-24">
+        <div className="relative z-10 container-wide w-full px-4 md:px-8 lg:px-16 pt-48 md:pt-24 pb-6 md:py-24">
           <div className="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6 lg:gap-16">
             {/* Left — Headline */}
             <div className="max-w-xl animate-fade-up">
