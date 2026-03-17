@@ -60,7 +60,7 @@ const Index = () => {
                   </Link>
                 </div>
 
-                <div className="hidden md:block">
+                <div className="hidden md:block max-w-[36rem] rounded-[1.75rem] border border-primary-foreground/20 bg-foreground/18 backdrop-blur-sm px-6 py-7 lg:px-8 lg:py-8 shadow-2xl">
                   <h1 className="font-heading font-extrabold text-primary-foreground leading-[0.88] tracking-[-0.045em] drop-shadow-[0_10px_28px_hsl(var(--foreground)/0.35)]">
                     <span className="block text-[4.5rem] lg:text-[5.4rem] not-italic">Interiors you'll love.</span>
                     <span className="block text-[3rem] lg:text-[3.8rem] mt-5 font-semibold text-primary-foreground/92 not-italic tracking-[-0.035em]">Without the stress!</span>
