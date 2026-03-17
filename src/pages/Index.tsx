@@ -61,8 +61,8 @@ const Index = () => {
 
                 <div className="hidden md:block">
                   <h1 className="font-heading font-extrabold text-primary-foreground leading-[0.88] tracking-[-0.045em] drop-shadow-[0_10px_28px_hsl(var(--foreground)/0.35)]">
-                    <span className="block text-[5.25rem] lg:text-[6.35rem] not-italic">Interiors you'll love.</span>
-                    <span className="block text-[3.5rem] lg:text-[4.4rem] mt-5 font-semibold text-primary-foreground/92 not-italic tracking-[-0.035em]">Without the stress!</span>
+                    <span className="block text-[4.5rem] lg:text-[5.4rem] not-italic">Interiors you'll love.</span>
+                    <span className="block text-[3rem] lg:text-[3.8rem] mt-5 font-semibold text-primary-foreground/92 not-italic tracking-[-0.035em]">Without the stress!</span>
                   </h1>
 
                   <div className="mt-10 inline-flex flex-wrap items-center gap-x-10 gap-y-3 rounded-full bg-foreground/25 px-6 py-4 backdrop-blur-sm border border-primary-foreground/10 shadow-xl animate-fade-up-delay">
