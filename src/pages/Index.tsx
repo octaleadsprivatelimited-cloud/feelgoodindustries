@@ -32,7 +32,20 @@ const instagramPosts = [
 ];
 
 const Index = () => {
-  const featuredProducts = products.filter((p) => p.status === "active").slice(0, 4);
+  const [featuredProducts, setFeaturedProducts] = useState<any[]>([]);
+
+  useEffect(() => {
+    const fetchProducts = async () => {
+      const { data } = await supabase
+        .from("products")
+        .select("*")
+        .eq("status", "active")
+        .order("sort_order")
+        .limit(4);
+      setFeaturedProducts(data ?? []);
+    };
+    fetchProducts();
+  }, []);
 
   return (
     <Layout>
