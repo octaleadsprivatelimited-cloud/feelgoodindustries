@@ -170,7 +170,7 @@ const Layout = ({ children }: { children: React.ReactNode }) => {
       <div className="bg-primary text-primary-foreground overflow-hidden">
         <div className="flex items-center justify-center h-10 text-xs md:text-sm font-medium tracking-wide gap-2">
           <Phone size={14} />
-          <a href="tel:+919999999999" className="hover:text-accent transition-colors">+91 99999 99999</a>
+          <a href="tel:+919916147031" className="hover:text-accent transition-colors">+91 99161 47031</a>
           <span className="mx-2 opacity-30">|</span>
           <MapPin size={14} className="hidden sm:inline" />
           <span className="hidden sm:inline">Bengaluru, India</span>
@@ -210,7 +210,7 @@ const Layout = ({ children }: { children: React.ReactNode }) => {
           </ul>
 
           <div className="hidden lg:flex items-center gap-4">
-            <a href="tel:+919000000000" className="flex items-center gap-2 text-sm font-medium text-muted-foreground hover:text-accent transition-colors">
+            <a href="tel:+919916147031" className="flex items-center gap-2 text-sm font-medium text-muted-foreground hover:text-accent transition-colors">
               <Phone size={16} />
               <span>Call Us</span>
             </a>
@@ -395,7 +395,7 @@ const Layout = ({ children }: { children: React.ReactNode }) => {
                 </div>
                 <div className="flex gap-3">
                   <Phone size={16} className="flex-shrink-0 mt-0.5" />
-                  <p>+91 90000 00000</p>
+                  <p>+91 99161 47031</p>
                 </div>
                 <p className="text-xs opacity-60 mt-2">GST: 29AAGFF7784AIZB</p>
               </div>

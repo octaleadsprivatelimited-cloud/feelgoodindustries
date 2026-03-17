@@ -82,7 +82,7 @@ const Contact = () => {
                 <h2 className="font-heading font-bold text-foreground text-xl uppercase mb-6">Get In Touch</h2>
                 {[
                   { icon: MapPin, title: "Visit Us", lines: ["No.6/467, Srigandhika Kavalu", "Near Markandeshwara Temple", "Hegganahalli, Bengaluru – 560091"] },
-                  { icon: Phone, title: "Call Us", lines: ["+91 90000 00000"] },
+                  { icon: Phone, title: "Call Us", lines: ["+91 99161 47031"] },
                   { icon: Mail, title: "Email Us", lines: ["info@feelgoodindustries.com"] },
                   { icon: Clock, title: "Business Hours", lines: ["Mon – Sat: 10:00 AM – 7:00 PM", "Sunday: By Appointment"] },
                 ].map((item) => (
