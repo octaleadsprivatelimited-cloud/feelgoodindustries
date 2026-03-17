@@ -17,7 +17,7 @@ const faqSections = [
       { q: "How long does delivery take?", a: "Standard delivery takes 7-14 business days across India. For metro cities (Mumbai, Delhi, Bengaluru, Chennai, Hyderabad, Kolkata), we offer express delivery within 5-7 days. Custom orders may take 3-4 weeks." },
       { q: "Is delivery free?", a: "Yes! We offer free delivery across India on all orders. Our white-glove delivery service includes professional handling, placement in your room of choice, and basic assembly at no extra charge." },
       { q: "Do you deliver to my city?", a: "We deliver to all major cities and towns across India. For remote locations, delivery may take an additional 3-5 days. Contact us to confirm delivery availability and timeline for your area." },
-      { q: "Can I track my order?", a: "Absolutely! Once your order ships, you'll receive an SMS and email with a tracking link. You can also check order status by contacting our support team at +91 90000 00000." },
+      { q: "Can I track my order?", a: "Absolutely! Once your order ships, you'll receive an SMS and email with a tracking link. You can also check order status by contacting our support team at +91 99161 47031." },
     ],
   },
   {
