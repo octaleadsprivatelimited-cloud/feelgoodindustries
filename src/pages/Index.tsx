@@ -35,14 +35,14 @@ const Index = () => {
   return (
     <Layout>
       {/* ===== HERO BANNER ===== */}
-      <section className="relative min-h-[100svh] md:min-h-[100svh] flex items-center overflow-hidden bg-primary">
+      <section className="relative min-h-[72svh] md:min-h-[100svh] flex items-center overflow-hidden bg-primary">
         <img src={heroImg} alt="Premium furniture & interior design by Feel Good Industries" className="absolute inset-0 w-full h-full object-cover" />
         <div className="absolute inset-0 bg-foreground/40 md:bg-foreground/40" />
         {/* Extra bottom gradient on mobile for readability */}
         <div className="absolute inset-0 bg-gradient-to-t from-foreground/75 via-foreground/35 to-transparent md:hidden" />
         
         <div className="relative z-10 container-wide w-full px-4 md:px-8 lg:px-16 pt-20 md:pt-24 pb-6 md:pb-12">
-          <div className="grid min-h-[78svh] md:min-h-[calc(100svh-9rem)] grid-rows-[1fr_auto] md:grid-cols-[minmax(0,1fr)_380px] md:grid-rows-1 gap-4 md:gap-12 items-end md:items-center">
+          <div className="grid min-h-[50svh] md:min-h-[calc(100svh-9rem)] grid-rows-[1fr_auto] md:grid-cols-[minmax(0,1fr)_380px] md:grid-rows-1 gap-4 md:gap-12 items-end md:items-center">
             {/* Copy block */}
             <div className="flex items-end md:items-center h-full">
               <div className="max-w-[34rem] animate-fade-up">
