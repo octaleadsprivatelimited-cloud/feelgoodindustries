@@ -49,27 +49,32 @@ const Index = () => {
               <div className="max-w-[34rem] animate-fade-up">
                 <div className="md:hidden max-w-[16.75rem] ml-0 mr-auto mb-2 -translate-y-6">
                   <motion.h1
-                    className="font-heading font-extrabold text-accent leading-[0.92] mb-3 tracking-[-0.04em] drop-shadow-[0_10px_24px_hsl(var(--foreground)/0.35)]"
-                    initial={{ opacity: 0, y: 24 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+                    className="font-heading font-extrabold text-primary-foreground leading-[0.92] mb-3 tracking-[-0.04em] drop-shadow-[0_10px_24px_hsl(var(--foreground)/0.35)]"
+                    initial="hidden"
+                    animate="show"
+                    variants={{
+                      hidden: { opacity: 0 },
+                      show: {
+                        opacity: 1,
+                        transition: {
+                          staggerChildren: 0.12,
+                        },
+                      },
+                    }}
                   >
-                    <motion.span
-                      className="block text-[2.1rem] not-italic"
-                      initial={{ opacity: 0, y: 18 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      transition={{ duration: 0.65, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
-                    >
-                      Elegant
-                    </motion.span>
-                    <motion.span
-                      className="block text-[2.1rem] not-italic"
-                      initial={{ opacity: 0, y: 18 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      transition={{ duration: 0.65, delay: 0.16, ease: [0.22, 1, 0.36, 1] }}
-                    >
-                      Spaces
-                    </motion.span>
+                    {['Elegant', 'Spaces'].map((word) => (
+                      <motion.span
+                        key={word}
+                        className="block text-[2.1rem] not-italic"
+                        variants={{
+                          hidden: { opacity: 0, y: 22, filter: 'blur(6px)' },
+                          show: { opacity: 1, y: 0, filter: 'blur(0px)' },
+                        }}
+                        transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+                      >
+                        {word}
+                      </motion.span>
+                    ))}
                   </motion.h1>
                   <p className="text-[0.76rem] font-heading font-semibold not-italic text-primary-foreground/95 mb-3 tracking-[0.12em] uppercase leading-snug">Transform Your Home With Style</p>
                   <p className="text-primary-foreground text-[0.92rem] leading-6 mb-4 max-w-[16.5rem] border border-primary-foreground/25 bg-foreground/18 backdrop-blur-sm rounded-xl px-3 py-2">
