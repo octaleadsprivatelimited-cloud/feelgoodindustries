@@ -170,7 +170,7 @@ const Layout = ({ children }: { children: React.ReactNode }) => {
       <div className="bg-primary text-primary-foreground overflow-hidden">
         <div className="flex items-center justify-center h-10 text-xs md:text-sm font-medium tracking-wide gap-2">
           <Phone size={14} />
-          <a href="tel:+919999999999" className="hover:text-accent transition-colors">+91 99999 99999</a>
+          <a href="tel:+919916147031" className="hover:text-accent transition-colors">+91 99161 47031</a>
           <span className="mx-2 opacity-30">|</span>
           <MapPin size={14} className="hidden sm:inline" />
           <span className="hidden sm:inline">Bengaluru, India</span>

@@ -2,7 +2,7 @@ import { MessageCircle } from "lucide-react";
 import { useLocation } from "react-router-dom";
 import { products } from "@/data/products";
 
-const WHATSAPP_NUMBER = "919999999999"; // Replace with actual number
+const WHATSAPP_NUMBER = "919916147031";
 
 const WhatsAppButton = () => {
   const location = useLocation();
