@@ -1,4 +1,5 @@
 import Layout from "@/components/Layout";
+import SEOHead from "@/components/SEOHead";
 import { ScrollReveal } from "@/hooks/useScrollAnimation";
 import heroImg from "@/assets/hero-main.jpg?format=webp";
 import diningImg from "@/assets/collection-dining.jpg?format=webp";
@@ -27,6 +28,12 @@ const galleryImages = [
 const Gallery = () => {
   return (
     <Layout>
+      <SEOHead
+        title="Gallery | Feel Good Industries"
+        description="Browse our gallery of executive chairs, commercial interiors, residential projects, and workspace solutions by Feel Good Industries."
+        keywords="furniture gallery, interior design gallery, office chair showcase, Feel Good Industries"
+        canonical="https://feelgoodindustries.in/gallery"
+      />
       {/* Header */}
       <section className="relative min-h-[300px] md:min-h-[380px] flex items-center overflow-hidden">
         <img src={livingImg} alt="Gallery of our work" className="absolute inset-0 w-full h-full object-cover" />

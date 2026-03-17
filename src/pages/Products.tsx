@@ -1,6 +1,7 @@
 import { useMemo } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import Layout from "@/components/Layout";
+import SEOHead from "@/components/SEOHead";
 import { ScrollReveal } from "@/hooks/useScrollAnimation";
 import { products, categories } from "@/data/products";
 import { ArrowRight } from "lucide-react";
@@ -19,6 +20,12 @@ const Products = () => {
 
   return (
     <Layout>
+      <SEOHead
+        title="Executive & Task Chairs | Feel Good Industries"
+        description="Explore high back, medium back, visitor, low back, premium, and training chairs from Feel Good Industries. Ergonomic office seating for every workspace."
+        keywords="executive chairs, task chairs, high back chairs, medium back chairs, visitor chairs, training chairs, office seating, Feel Good Industries"
+        canonical="https://feelgoodindustries.in/products"
+      />
       {/* Header */}
       <section className="relative min-h-[300px] md:min-h-[380px] flex items-center overflow-hidden">
         <img src={heroImg} alt="Our furniture products" className="absolute inset-0 w-full h-full object-cover" />

@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import Layout from "@/components/Layout";
+import SEOHead from "@/components/SEOHead";
 import { ScrollReveal } from "@/hooks/useScrollAnimation";
 import { commercialCategories } from "@/data/commercial";
 import { ArrowRight, Building2, CheckCircle2 } from "lucide-react";
@@ -8,6 +9,12 @@ import heroImg from "@/assets/commercial-workstations.jpg?format=webp";
 const CommercialInteriors = () => {
   return (
     <Layout>
+      <SEOHead
+        title="Commercial Interiors | Feel Good Industries"
+        description="Workstations, ergonomic chairs, demountable partitions, and office interior solutions for modern business environments by Feel Good Industries."
+        keywords="commercial interiors, workstations, office chairs, demountable partitions, ergonomic products, Feel Good Industries"
+        canonical="https://feelgoodindustries.in/commercial"
+      />
       {/* Header */}
       <section className="relative min-h-[350px] md:min-h-[420px] flex items-center overflow-hidden">
         <img src={heroImg} alt="Commercial interiors" className="absolute inset-0 w-full h-full object-cover" />

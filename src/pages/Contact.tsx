@@ -1,5 +1,6 @@
 import { useState } from "react";
 import Layout from "@/components/Layout";
+import SEOHead from "@/components/SEOHead";
 import { ScrollReveal } from "@/hooks/useScrollAnimation";
 import { MapPin, Mail, Phone, Clock } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
@@ -22,6 +23,12 @@ const Contact = () => {
 
   return (
     <Layout>
+      <SEOHead
+        title="Contact Us | Feel Good Industries"
+        description="Get in touch with Feel Good Industries for executive chairs, office seating, commercial interiors, and free design consultations across India."
+        keywords="contact Feel Good Industries, office furniture enquiry, interior design consultation, Bengaluru"
+        canonical="https://feelgoodindustries.in/contact"
+      />
       {/* Header */}
       <section className="relative min-h-[300px] md:min-h-[380px] flex items-center overflow-hidden">
         <img src={heroImg} alt="Contact us" className="absolute inset-0 w-full h-full object-cover" />

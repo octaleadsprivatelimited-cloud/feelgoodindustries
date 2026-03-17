@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import Layout from "@/components/Layout";
+import SEOHead from "@/components/SEOHead";
 import { ScrollReveal } from "@/hooks/useScrollAnimation";
 import { residentialCategories } from "@/data/residential";
 import { ArrowRight, Home, CheckCircle2 } from "lucide-react";
@@ -8,6 +9,12 @@ import heroImg from "@/assets/residential-kitchen.jpg?format=webp";
 const ResidentialInteriors = () => {
   return (
     <Layout>
+      <SEOHead
+        title="Residential Interiors | Feel Good Industries"
+        description="Transform your home with modular kitchens, wardrobes, beds, premium sofas, and turnkey interior solutions from Feel Good Industries."
+        keywords="residential interiors, modular kitchen, wardrobes, bedroom interiors, turnkey home interiors, Feel Good Industries"
+        canonical="https://feelgoodindustries.in/residential"
+      />
       {/* Header */}
       <section className="relative min-h-[350px] md:min-h-[420px] flex items-center overflow-hidden">
         <img src={heroImg} alt="Residential interiors" className="absolute inset-0 w-full h-full object-cover" />
