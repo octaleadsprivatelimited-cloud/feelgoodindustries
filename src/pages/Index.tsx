@@ -44,10 +44,10 @@ const Index = () => {
         <div className="relative z-10 container-wide w-full px-4 md:px-8 lg:px-16 pt-20 md:pt-24 pb-6 md:py-24">
           {/* Mobile — Centered CTA layout */}
           <div className="flex flex-col items-center text-center md:hidden animate-fade-up">
-            <h1 className="font-heading font-black text-accent leading-[1.05] mb-1">
-              <span className="block text-4xl italic">Elegant Spaces</span>
+            <h1 className="font-heading font-extrabold text-accent leading-[1.02] mb-1 tracking-tight">
+              <span className="block text-4xl not-italic">Elegant Spaces</span>
             </h1>
-            <p className="text-lg font-heading font-bold italic text-primary-foreground mb-3">Transform Your Home With Style</p>
+            <p className="text-lg font-heading font-semibold not-italic text-primary-foreground mb-3 tracking-wide">Transform Your Home With Style</p>
             <p className="text-primary-foreground/80 text-sm leading-relaxed mb-5 max-w-xs">
               We bring beauty, functionality, and personality to every corner of your home. Let us design your dream space today.
             </p>
@@ -60,9 +60,9 @@ const Index = () => {
           <div className="hidden md:flex flex-row items-center justify-between gap-16">
             {/* Left — Headline */}
             <div className="max-w-xl animate-fade-up">
-              <h1 className="font-heading font-black text-primary-foreground leading-[1.05] mb-4">
-                <span className="block text-6xl lg:text-[5.5rem] italic">Interiors you'll love.</span>
-                <span className="block text-5xl lg:text-6xl mt-2 font-medium opacity-80">Without the stress!</span>
+              <h1 className="font-heading font-extrabold text-primary-foreground leading-[0.98] mb-4 tracking-tight">
+                <span className="block text-6xl lg:text-[5.5rem] not-italic">Interiors you'll love.</span>
+                <span className="block text-5xl lg:text-6xl mt-2 font-semibold opacity-80 not-italic">Without the stress!</span>
               </h1>
 
               {/* Trust indicators */}
