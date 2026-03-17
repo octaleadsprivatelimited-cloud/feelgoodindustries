@@ -1,4 +1,5 @@
 import Layout from "@/components/Layout";
+import SEOHead from "@/components/SEOHead";
 import { ScrollReveal } from "@/hooks/useScrollAnimation";
 import heroImg from "@/assets/hero-main.jpg?format=webp";
 import diningImg from "@/assets/collection-dining.jpg?format=webp";
