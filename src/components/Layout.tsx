@@ -210,7 +210,7 @@ const Layout = ({ children }: { children: React.ReactNode }) => {
           </ul>
 
           <div className="hidden lg:flex items-center gap-4">
-            <a href="tel:+919000000000" className="flex items-center gap-2 text-sm font-medium text-muted-foreground hover:text-accent transition-colors">
+            <a href="tel:+919916147031" className="flex items-center gap-2 text-sm font-medium text-muted-foreground hover:text-accent transition-colors">
               <Phone size={16} />
               <span>Call Us</span>
             </a>
