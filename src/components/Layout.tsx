@@ -360,6 +360,11 @@ const Layout = ({ children }: { children: React.ReactNode }) => {
                     </Link>
                   </li>
                 ))}
+                <li>
+                  <a href="/sitemap.xml" target="_blank" rel="noreferrer" className="text-sm opacity-75 hover:opacity-100 hover:text-accent transition-all">
+                    Sitemap
+                  </a>
+                </li>
               </ul>
             </FooterCollapsible>
 
