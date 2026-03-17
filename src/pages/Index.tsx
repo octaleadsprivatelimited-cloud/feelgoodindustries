@@ -311,7 +311,7 @@ const Index = () => {
               <ScrollReveal key={product.id} delay={i * 80}>
                 <Link to={`/products/${product.id}`} className="product-card">
                   <div className="relative aspect-square bg-muted image-reveal">
-                    <img src={product.image} alt={product.name} className="w-full h-full object-cover" loading="lazy" />
+                    <img src={product.image_url || "/placeholder.svg"} alt={product.name} className="w-full h-full object-cover" loading="lazy" />
                     {product.tag && (
                       <span className="absolute top-2 left-2 sm:top-3 sm:left-3 bg-accent text-accent-foreground text-[8px] sm:text-[10px] font-bold uppercase tracking-wider px-2 sm:px-3 py-0.5 sm:py-1 rounded-full">
                         {product.tag}
