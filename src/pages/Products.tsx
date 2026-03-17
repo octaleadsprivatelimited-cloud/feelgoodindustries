@@ -1,20 +1,53 @@
-import { useMemo } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import Layout from "@/components/Layout";
 import SEOHead from "@/components/SEOHead";
 import { ScrollReveal } from "@/hooks/useScrollAnimation";
-import { products, categories } from "@/data/products";
+import { supabase } from "@/integrations/supabase/client";
 import { ArrowRight } from "lucide-react";
 import heroImg from "@/assets/product-sofa.jpg?format=webp";
+
+interface Product {
+  id: string;
+  name: string;
+  description: string | null;
+  category: string;
+  image_url: string | null;
+  status: string;
+  tag: string | null;
+}
+
+interface Category {
+  id: string;
+  name: string;
+  slug: string;
+  image_url: string | null;
+}
 
 const Products = () => {
   const [searchParams, setSearchParams] = useSearchParams();
   const activeCategory = searchParams.get("category") || "All";
+  const [products, setProducts] = useState<Product[]>([]);
+  const [categories, setCategories] = useState<Category[]>([]);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    const fetch = async () => {
+      const [prodRes, catRes] = await Promise.all([
+        supabase.from("products").select("*").eq("status", "active").order("sort_order"),
+        supabase.from("categories").select("*").order("sort_order"),
+      ]);
+      setProducts(prodRes.data ?? []);
+      setCategories(catRes.data ?? []);
+      setLoading(false);
+    };
+    fetch();
+  }, []);
 
   const filtered = useMemo(() => {
-    if (activeCategory === "All") return products.filter((p) => p.status === "active");
-    return products.filter((p) => p.status === "active" && p.category === activeCategory);
-  }, [activeCategory]);
+    if (activeCategory === "All") return products;
+    return products.filter((p) => p.category === activeCategory);
+  }, [activeCategory, products]);
 
   const allCategories = ["All", ...categories.map((c) => c.name)];
 
@@ -62,32 +95,38 @@ const Products = () => {
       {/* Product Grid */}
       <section className="section-padding">
         <div className="container-wide">
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
-            {filtered.map((product, i) => (
-              <ScrollReveal key={product.id} delay={i * 60}>
-                <Link to={`/products/${product.id}`} className="product-card block">
-                  <div className="relative aspect-square bg-muted image-reveal">
-                    <img src={product.image} alt={product.name} className="w-full h-full object-cover" loading="lazy" />
-                    {product.tag && (
-                      <span className="absolute top-3 left-3 bg-accent text-accent-foreground text-[10px] font-bold uppercase tracking-wider px-3 py-1 rounded-full">
-                        {product.tag}
-                      </span>
-                    )}
-                  </div>
-                  <div className="p-4">
-                    <p className="text-[10px] font-bold uppercase tracking-widest text-accent mb-1">{product.category}</p>
-                    <h3 className="font-heading font-bold text-foreground text-sm mb-1">{product.name}</h3>
-                    <p className="text-xs text-muted-foreground line-clamp-2 mb-3">{product.description}</p>
-                    <span className="inline-flex items-center gap-1 text-xs font-bold text-accent uppercase tracking-wider">
-                      View Details <ArrowRight size={12} />
-                    </span>
-                  </div>
-                </Link>
-              </ScrollReveal>
-            ))}
-          </div>
-          {filtered.length === 0 && (
-            <p className="text-center text-muted-foreground py-20">No products found in this category.</p>
+          {loading ? (
+            <p className="text-center text-muted-foreground py-20">Loading products...</p>
+          ) : (
+            <>
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
+                {filtered.map((product, i) => (
+                  <ScrollReveal key={product.id} delay={i * 60}>
+                    <Link to={`/products/${product.id}`} className="product-card block">
+                      <div className="relative aspect-square bg-muted image-reveal">
+                        <img src={product.image_url || "/placeholder.svg"} alt={product.name} className="w-full h-full object-cover" loading="lazy" />
+                        {product.tag && (
+                          <span className="absolute top-3 left-3 bg-accent text-accent-foreground text-[10px] font-bold uppercase tracking-wider px-3 py-1 rounded-full">
+                            {product.tag}
+                          </span>
+                        )}
+                      </div>
+                      <div className="p-4">
+                        <p className="text-[10px] font-bold uppercase tracking-widest text-accent mb-1">{product.category}</p>
+                        <h3 className="font-heading font-bold text-foreground text-sm mb-1">{product.name}</h3>
+                        <p className="text-xs text-muted-foreground line-clamp-2 mb-3">{product.description}</p>
+                        <span className="inline-flex items-center gap-1 text-xs font-bold text-accent uppercase tracking-wider">
+                          View Details <ArrowRight size={12} />
+                        </span>
+                      </div>
+                    </Link>
+                  </ScrollReveal>
+                ))}
+              </div>
+              {filtered.length === 0 && (
+                <p className="text-center text-muted-foreground py-20">No products found in this category.</p>
+              )}
+            </>
           )}
         </div>
       </section>

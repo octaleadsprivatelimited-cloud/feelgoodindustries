@@ -1,8 +1,9 @@
+import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import Layout from "@/components/Layout";
 import { ScrollReveal } from "@/hooks/useScrollAnimation";
-import { products, categories } from "@/data/products";
+import { supabase } from "@/integrations/supabase/client";
 import { residentialCategories } from "@/data/residential";
 import { commercialCategories } from "@/data/commercial";
 import heroImg from "@/assets/hero-main.jpg?format=webp";
@@ -31,7 +32,20 @@ const instagramPosts = [
 ];
 
 const Index = () => {
-  const featuredProducts = products.filter((p) => p.status === "active").slice(0, 4);
+  const [featuredProducts, setFeaturedProducts] = useState<any[]>([]);
+  const [categories, setCategories] = useState<any[]>([]);
+
+  useEffect(() => {
+    const fetchData = async () => {
+      const [prodRes, catRes] = await Promise.all([
+        supabase.from("products").select("*").eq("status", "active").order("sort_order").limit(4),
+        supabase.from("categories").select("*").order("sort_order"),
+      ]);
+      setFeaturedProducts(prodRes.data ?? []);
+      setCategories(catRes.data ?? []);
+    };
+    fetchData();
+  }, []);
 
   return (
     <Layout>
@@ -272,7 +286,7 @@ const Index = () => {
               <ScrollReveal key={cat.id} delay={i * 100}>
                 <Link to={`/products?category=${encodeURIComponent(cat.name)}`} className="category-circle">
                   <div className="category-circle-img">
-                    <img src={cat.image} alt={cat.name} className="w-full h-full object-cover" />
+                    <img src={cat.image_url || "/placeholder.svg"} alt={cat.name} className="w-full h-full object-cover" />
                   </div>
                   <span className="text-sm md:text-base font-bold text-foreground group-hover:text-accent transition-colors uppercase tracking-wide">
                     {cat.name}
@@ -297,7 +311,7 @@ const Index = () => {
               <ScrollReveal key={product.id} delay={i * 80}>
                 <Link to={`/products/${product.id}`} className="product-card">
                   <div className="relative aspect-square bg-muted image-reveal">
-                    <img src={product.image} alt={product.name} className="w-full h-full object-cover" loading="lazy" />
+                    <img src={product.image_url || "/placeholder.svg"} alt={product.name} className="w-full h-full object-cover" loading="lazy" />
                     {product.tag && (
                       <span className="absolute top-2 left-2 sm:top-3 sm:left-3 bg-accent text-accent-foreground text-[8px] sm:text-[10px] font-bold uppercase tracking-wider px-2 sm:px-3 py-0.5 sm:py-1 rounded-full">
                         {product.tag}
