@@ -2,6 +2,7 @@ import { Link, useLocation } from "react-router-dom";
 import { useState, useRef, useEffect } from "react";
 import { Menu, X, Phone, MapPin, Truck, ShieldCheck, RotateCcw, Award, ChevronDown, ChevronRight } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
+import footerBg from "@/assets/footer-bg.jpg";
 import WhatsAppButton from "./WhatsAppButton";
 
 const navLinks = [
