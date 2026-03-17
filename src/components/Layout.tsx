@@ -395,7 +395,7 @@ const Layout = ({ children }: { children: React.ReactNode }) => {
                 </div>
                 <div className="flex gap-3">
                   <Phone size={16} className="flex-shrink-0 mt-0.5" />
-                  <p>+91 90000 00000</p>
+                  <p>+91 99161 47031</p>
                 </div>
                 <p className="text-xs opacity-60 mt-2">GST: 29AAGFF7784AIZB</p>
               </div>

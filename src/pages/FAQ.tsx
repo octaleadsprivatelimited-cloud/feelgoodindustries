@@ -113,8 +113,8 @@ const FAQ = () => {
                 <Link to="/contact" className="btn-primary text-xs">
                   Contact Us <ArrowRight size={14} />
                 </Link>
-                <a href="tel:+919000000000" className="btn-white text-xs">
-                  Call +91 90000 00000
+                <a href="tel:+919916147031" className="btn-white text-xs">
+                  Call +91 99161 47031
                 </a>
               </div>
             </div>
