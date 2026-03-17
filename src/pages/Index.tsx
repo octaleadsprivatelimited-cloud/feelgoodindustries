@@ -46,16 +46,16 @@ const Index = () => {
             {/* Copy block */}
             <div className="flex items-end md:items-center h-full">
               <div className="max-w-[34rem] animate-fade-up">
-                <div className="md:hidden max-w-[20rem] rounded-[1.5rem] bg-foreground/32 backdrop-blur-sm px-5 py-5 border border-primary-foreground/10 text-center shadow-2xl mx-auto -translate-y-8">
-                  <h1 className="font-heading font-extrabold text-accent leading-[0.96] mb-3 tracking-[-0.03em]">
-                    <span className="block text-[2.4rem] not-italic">Elegant</span>
-                    <span className="block text-[2.4rem] not-italic">Spaces</span>
+                <div className="md:hidden max-w-[19rem] rounded-[1.5rem] bg-foreground/32 backdrop-blur-sm px-5 py-4 border border-primary-foreground/10 text-center shadow-2xl mx-auto -translate-y-14">
+                  <h1 className="font-heading font-extrabold text-accent leading-[0.94] mb-2 tracking-[-0.03em]">
+                    <span className="block text-[2.25rem] not-italic">Elegant</span>
+                    <span className="block text-[2.25rem] not-italic">Spaces</span>
                   </h1>
-                  <p className="text-[0.95rem] font-heading font-semibold not-italic text-primary-foreground/95 mb-2 tracking-[0.1em] uppercase leading-snug">Transform Your Home With Style</p>
-                  <p className="text-primary-foreground/82 text-[0.95rem] leading-7 mb-4 max-w-[17rem] mx-auto">
+                  <p className="text-[0.9rem] font-heading font-semibold not-italic text-primary-foreground/95 mb-2 tracking-[0.1em] uppercase leading-snug">Transform Your Home With Style</p>
+                  <p className="text-primary-foreground/82 text-[0.9rem] leading-6 mb-3 max-w-[16rem] mx-auto">
                     We bring beauty, functionality, and personality to every corner of your home. Let us design your dream space today.
                   </p>
-                  <Link to="/contact" className="inline-flex items-center gap-2 bg-accent text-accent-foreground font-bold text-sm px-7 py-3 rounded-full shadow-lg hover:opacity-90 transition-opacity">
+                  <Link to="/contact" className="inline-flex items-center gap-2 bg-accent text-accent-foreground font-bold text-sm px-6 py-2.5 rounded-full shadow-lg hover:opacity-90 transition-opacity">
                     Get Started <ArrowRight size={16} />
                   </Link>
                 </div>
