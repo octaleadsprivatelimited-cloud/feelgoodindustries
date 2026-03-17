@@ -47,11 +47,11 @@ const Index = () => {
             <div className="flex items-end md:items-center h-full">
               <div className="max-w-[34rem] animate-fade-up">
                 <div className="md:hidden rounded-[1.75rem] bg-foreground/30 backdrop-blur-sm px-5 py-6 border border-primary-foreground/10 text-center shadow-2xl">
-                  <h1 className="font-heading font-extrabold text-accent leading-[1.02] mb-1 tracking-tight">
-                    <span className="block text-4xl not-italic">Elegant Spaces</span>
+                  <h1 className="font-heading font-extrabold text-accent leading-[0.98] mb-2 tracking-[-0.03em]">
+                    <span className="block text-[2.85rem] not-italic">Elegant Spaces</span>
                   </h1>
-                  <p className="text-lg font-heading font-semibold not-italic text-primary-foreground mb-3 tracking-wide">Transform Your Home With Style</p>
-                  <p className="text-primary-foreground/80 text-sm leading-relaxed mb-5 max-w-xs mx-auto">
+                  <p className="text-[1.05rem] font-heading font-semibold not-italic text-primary-foreground/95 mb-3 tracking-[0.12em] uppercase">Transform Your Home With Style</p>
+                  <p className="text-primary-foreground/80 text-sm leading-relaxed mb-6 max-w-xs mx-auto">
                     We bring beauty, functionality, and personality to every corner of your home. Let us design your dream space today.
                   </p>
                   <Link to="/contact" className="inline-flex items-center gap-2 bg-accent text-accent-foreground font-bold text-base px-8 py-3.5 rounded-full shadow-lg hover:opacity-90 transition-opacity">
@@ -60,12 +60,12 @@ const Index = () => {
                 </div>
 
                 <div className="hidden md:block">
-                  <h1 className="font-heading font-extrabold text-primary-foreground leading-[0.92] tracking-tight drop-shadow-[0_10px_28px_hsl(var(--foreground)/0.35)]">
-                    <span className="block text-6xl lg:text-[5.75rem] not-italic">Interiors you'll love.</span>
-                    <span className="block text-4xl lg:text-[4.5rem] mt-3 font-semibold text-primary-foreground/92 not-italic">Without the stress!</span>
+                  <h1 className="font-heading font-extrabold text-primary-foreground leading-[0.88] tracking-[-0.045em] drop-shadow-[0_10px_28px_hsl(var(--foreground)/0.35)]">
+                    <span className="block text-[5.25rem] lg:text-[6.35rem] not-italic">Interiors you'll love.</span>
+                    <span className="block text-[3.5rem] lg:text-[4.4rem] mt-5 font-semibold text-primary-foreground/92 not-italic tracking-[-0.035em]">Without the stress!</span>
                   </h1>
 
-                  <div className="mt-8 inline-flex flex-wrap items-center gap-x-8 gap-y-3 rounded-full bg-foreground/25 px-6 py-4 backdrop-blur-sm border border-primary-foreground/10 shadow-xl animate-fade-up-delay">
+                  <div className="mt-10 inline-flex flex-wrap items-center gap-x-10 gap-y-3 rounded-full bg-foreground/25 px-6 py-4 backdrop-blur-sm border border-primary-foreground/10 shadow-xl animate-fade-up-delay">
                     {[
                       { value: "500+", label: "Projects Delivered" },
                       { value: "10yr", label: "Warranty" },
@@ -73,7 +73,7 @@ const Index = () => {
                     ].map((stat) => (
                       <div key={stat.label} className="flex items-center gap-2">
                         <span className="text-3xl font-heading font-black text-accent">{stat.value}</span>
-                        <span className="text-xs text-primary-foreground/75 uppercase tracking-wider leading-tight">{stat.label}</span>
+                        <span className="text-xs text-primary-foreground/75 uppercase tracking-[0.18em] leading-tight">{stat.label}</span>
                       </div>
                     ))}
                   </div>
