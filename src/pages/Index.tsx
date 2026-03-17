@@ -35,24 +35,24 @@ const Index = () => {
   return (
     <Layout>
       {/* ===== HERO BANNER ===== */}
-      <section className="relative min-h-[72svh] md:min-h-[100svh] flex items-center overflow-hidden bg-primary">
+      <section className="relative min-h-[64svh] md:min-h-[100svh] flex items-center overflow-hidden bg-primary">
         <img src={heroImg} alt="Premium furniture & interior design by Feel Good Industries" className="absolute inset-0 w-full h-full object-cover" />
         <div className="absolute inset-0 bg-foreground/40 md:bg-foreground/40" />
         {/* Extra bottom gradient on mobile for readability */}
-        <div className="absolute inset-0 bg-gradient-to-t from-foreground/75 via-foreground/35 to-transparent md:hidden" />
+        <div className="absolute inset-0 bg-gradient-to-t from-foreground/80 via-foreground/45 to-transparent md:hidden" />
         
         <div className="relative z-10 container-wide w-full px-4 md:px-8 lg:px-16 pt-20 md:pt-24 pb-6 md:pb-12">
-          <div className="grid min-h-[50svh] md:min-h-[calc(100svh-9rem)] grid-rows-[1fr_auto] md:grid-cols-[minmax(0,1fr)_380px] md:grid-rows-1 gap-4 md:gap-12 items-end md:items-center">
+          <div className="grid min-h-[44svh] md:min-h-[calc(100svh-9rem)] grid-rows-[1fr_auto] md:grid-cols-[minmax(0,1fr)_380px] md:grid-rows-1 gap-4 md:gap-12 items-end md:items-center">
             {/* Copy block */}
             <div className="flex items-end md:items-center h-full">
               <div className="max-w-[34rem] animate-fade-up">
-                <div className="md:hidden max-w-[18rem] rounded-[1.25rem] bg-foreground/38 backdrop-blur-md px-4 py-3 border border-primary-foreground/10 text-center shadow-2xl mx-auto -translate-y-20">
-                  <h1 className="font-heading font-extrabold text-accent leading-[0.96] mb-2 tracking-[-0.03em]">
-                    <span className="block text-[1.95rem] not-italic">Elegant</span>
-                    <span className="block text-[1.95rem] not-italic">Spaces</span>
+                <div className="md:hidden max-w-[16.75rem] ml-0 mr-auto mb-2 -translate-y-6">
+                  <h1 className="font-heading font-extrabold text-accent leading-[0.92] mb-3 tracking-[-0.04em] drop-shadow-[0_10px_24px_hsl(var(--foreground)/0.35)]">
+                    <span className="block text-[2.1rem] not-italic">Elegant</span>
+                    <span className="block text-[2.1rem] not-italic">Spaces</span>
                   </h1>
-                  <p className="text-[0.78rem] font-heading font-semibold not-italic text-primary-foreground/95 mb-2 tracking-[0.08em] uppercase leading-snug">Transform Your Home With Style</p>
-                  <p className="text-primary-foreground/88 text-[0.86rem] leading-5 mb-3 max-w-[15rem] mx-auto">
+                  <p className="text-[0.76rem] font-heading font-semibold not-italic text-primary-foreground/95 mb-3 tracking-[0.12em] uppercase leading-snug">Transform Your Home With Style</p>
+                  <p className="text-primary-foreground/88 text-[0.92rem] leading-6 mb-4 max-w-[16.5rem]">
                     We bring beauty, functionality, and personality to every corner of your home. Let us design your dream space today.
                   </p>
                   <Link to="/contact" className="inline-flex items-center gap-2 bg-accent text-accent-foreground font-bold text-sm px-5 py-2.5 rounded-full shadow-lg hover:opacity-90 transition-opacity">
