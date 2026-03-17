@@ -286,7 +286,7 @@ const Index = () => {
               <ScrollReveal key={cat.id} delay={i * 100}>
                 <Link to={`/products?category=${encodeURIComponent(cat.name)}`} className="category-circle">
                   <div className="category-circle-img">
-                    <img src={cat.image} alt={cat.name} className="w-full h-full object-cover" />
+                    <img src={cat.image_url || "/placeholder.svg"} alt={cat.name} className="w-full h-full object-cover" />
                   </div>
                   <span className="text-sm md:text-base font-bold text-foreground group-hover:text-accent transition-colors uppercase tracking-wide">
                     {cat.name}
