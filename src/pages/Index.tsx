@@ -264,7 +264,7 @@ const Index = () => {
       <section className="section-padding">
         <div className="container-wide">
           <ScrollReveal>
-            <h2 className="section-title">Shop Furniture by Category</h2>
+            <h2 className="section-title">Shop Chairs by Category</h2>
             <div className="section-divider" />
           </ScrollReveal>
           <div className="grid grid-cols-2 md:grid-cols-4 gap-6 md:gap-8">
