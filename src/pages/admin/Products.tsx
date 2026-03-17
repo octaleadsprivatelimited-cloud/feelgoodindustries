@@ -18,13 +18,20 @@ type Product = Tables<"products">;
 const emptyProduct = {
   name: "",
   description: "",
-  category: "Living Room",
+  category: "High Back Chairs",
   image_url: "",
   status: "active",
   tag: "",
 };
 
-const categories = ["Living Room", "Bedroom", "Dining", "Office"];
+const categories = [
+  "High Back Chairs",
+  "Medium Back Chairs",
+  "Visitor Chairs",
+  "Low Back Chairs",
+  "Premium / Special Chairs",
+  "Training Chairs",
+];
 
 const AdminProducts = () => {
   const [products, setProducts] = useState<Product[]>([]);
