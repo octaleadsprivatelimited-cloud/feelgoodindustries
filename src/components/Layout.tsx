@@ -169,15 +169,15 @@ const Layout = ({ children }: { children: React.ReactNode }) => {
       {/* Announcement Bar */}
       <div className="bg-primary text-primary-foreground overflow-hidden">
         <div className="flex items-center justify-center h-10 text-xs md:text-sm font-medium tracking-wide gap-2">
-          <Truck size={14} />
-          <span>Free Delivery Across India</span>
-          <span className="mx-3 opacity-30">|</span>
-          <ShieldCheck size={14} />
-          <span>10-Year Warranty</span>
-          <span className="mx-3 opacity-30 hidden sm:inline">|</span>
-          <span className="hidden sm:inline-flex items-center gap-1">
-            <RotateCcw size={14} />
-            <span>15-Day Easy Returns</span>
+          <Phone size={14} />
+          <a href="tel:+919999999999" className="hover:text-accent transition-colors">+91 99999 99999</a>
+          <span className="mx-2 opacity-30">|</span>
+          <MapPin size={14} className="hidden sm:inline" />
+          <span className="hidden sm:inline">Bengaluru, India</span>
+          <span className="mx-2 opacity-30 hidden sm:inline">|</span>
+          <span className="hidden md:inline-flex items-center gap-1">
+            <span>✉</span>
+            <a href="mailto:info@feelgoodindustries.in" className="hover:text-accent transition-colors">info@feelgoodindustries.in</a>
           </span>
         </div>
       </div>
