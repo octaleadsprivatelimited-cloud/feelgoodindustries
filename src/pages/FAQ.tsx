@@ -33,7 +33,7 @@ const faqSections = [
     title: "Warranty & Returns",
     faqs: [
       { q: "What does the 10-year warranty cover?", a: "Our warranty covers manufacturing defects in materials and workmanship, structural issues (joints, frames), mechanism failures (in adjustable pieces), and finish peeling or flaking under normal use. It does not cover normal wear, misuse, or accidental damage." },
-      { q: "How do I initiate a return?", a: "You can return any product within 15 days of delivery. Simply contact us at support@feelgood.com or call +91 90000 00000. We'll arrange a free pickup and process your refund within 7-10 business days." },
+      { q: "How do I initiate a return?", a: "You can return any product within 15 days of delivery. Simply contact us at support@feelgood.com or call +91 99161 47031. We'll arrange a free pickup and process your refund within 7-10 business days." },
       { q: "Can I exchange a product?", a: "Yes! Exchanges are free within 15 days. If the replacement is of higher value, you'll pay the difference. If lower, we'll refund the difference to your original payment method." },
     ],
   },
