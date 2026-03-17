@@ -33,18 +33,18 @@ const instagramPosts = [
 
 const Index = () => {
   const [featuredProducts, setFeaturedProducts] = useState<any[]>([]);
+  const [categories, setCategories] = useState<any[]>([]);
 
   useEffect(() => {
-    const fetchProducts = async () => {
-      const { data } = await supabase
-        .from("products")
-        .select("*")
-        .eq("status", "active")
-        .order("sort_order")
-        .limit(4);
-      setFeaturedProducts(data ?? []);
+    const fetchData = async () => {
+      const [prodRes, catRes] = await Promise.all([
+        supabase.from("products").select("*").eq("status", "active").order("sort_order").limit(4),
+        supabase.from("categories").select("*").order("sort_order"),
+      ]);
+      setFeaturedProducts(prodRes.data ?? []);
+      setCategories(catRes.data ?? []);
     };
-    fetchProducts();
+    fetchData();
   }, []);
 
   return (
