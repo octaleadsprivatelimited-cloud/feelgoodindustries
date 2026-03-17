@@ -1,8 +1,9 @@
+import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import Layout from "@/components/Layout";
 import { ScrollReveal } from "@/hooks/useScrollAnimation";
-import { products, categories } from "@/data/products";
+import { supabase } from "@/integrations/supabase/client";
 import { residentialCategories } from "@/data/residential";
 import { commercialCategories } from "@/data/commercial";
 import heroImg from "@/assets/hero-main.jpg?format=webp";
