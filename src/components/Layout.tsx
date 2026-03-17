@@ -2,6 +2,7 @@ import { Link, useLocation } from "react-router-dom";
 import { useState, useRef, useEffect } from "react";
 import { Menu, X, Phone, MapPin, Truck, ShieldCheck, RotateCcw, Award, ChevronDown, ChevronRight } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
+import footerBg from "@/assets/footer-bg.jpg";
 import WhatsAppButton from "./WhatsAppButton";
 
 const navLinks = [
@@ -322,7 +323,9 @@ const Layout = ({ children }: { children: React.ReactNode }) => {
       </section>
 
       {/* Footer */}
-      <footer className="bg-primary text-primary-foreground relative overflow-hidden">
+      <footer className="bg-primary text-primary-foreground relative overflow-hidden" style={{ backgroundImage: `url(${footerBg})`, backgroundSize: 'cover', backgroundPosition: 'center' }}>
+        {/* Dark overlay for readability */}
+        <div className="absolute inset-0 bg-primary/90" />
         {/* Decorative background pattern */}
         <div className="absolute inset-0 opacity-[0.03]">
           <div className="absolute top-0 right-0 w-96 h-96 rounded-full bg-accent translate-x-1/3 -translate-y-1/3" />
