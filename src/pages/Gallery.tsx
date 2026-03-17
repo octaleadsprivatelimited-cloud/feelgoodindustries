@@ -1,31 +1,35 @@
+import { useEffect, useState } from "react";
 import Layout from "@/components/Layout";
 import SEOHead from "@/components/SEOHead";
 import { ScrollReveal } from "@/hooks/useScrollAnimation";
-import heroImg from "@/assets/hero-main.jpg?format=webp";
-import diningImg from "@/assets/collection-dining.jpg?format=webp";
-import bedroomImg from "@/assets/collection-bedroom.jpg?format=webp";
-import officeImg from "@/assets/collection-office.jpg?format=webp";
+import { supabase } from "@/integrations/supabase/client";
 import livingImg from "@/assets/collection-living.jpg?format=webp";
-import lifestyleDining from "@/assets/lifestyle-dining.jpg?format=webp";
-import lifestyleBedroom from "@/assets/lifestyle-bedroom.jpg?format=webp";
-import craftsmanshipImg from "@/assets/craftsmanship-detail.jpg?format=webp";
-import productSofa from "@/assets/product-sofa.jpg?format=webp";
-import productArmchair from "@/assets/product-armchair.jpg?format=webp";
 
-const galleryImages = [
-  { src: heroImg, alt: "Scandinavian living room" },
-  { src: productSofa, alt: "Nordisk sofa product shot" },
-  { src: diningImg, alt: "Dining collection" },
-  { src: lifestyleDining, alt: "Lifestyle dining room" },
-  { src: bedroomImg, alt: "Bedroom design" },
-  { src: productArmchair, alt: "Vila armchair" },
-  { src: officeImg, alt: "Home office workspace" },
-  { src: craftsmanshipImg, alt: "Craftsmanship detail" },
-  { src: livingImg, alt: "Showroom display" },
-  { src: lifestyleBedroom, alt: "Serene bedroom" },
-];
+interface GalleryImage {
+  id: string;
+  title: string | null;
+  description: string | null;
+  image_url: string;
+  category: string | null;
+}
 
 const Gallery = () => {
+  const [images, setImages] = useState<GalleryImage[]>([]);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    const fetchImages = async () => {
+      const { data } = await supabase
+        .from("gallery_images")
+        .select("*")
+        .eq("is_visible", true)
+        .order("sort_order");
+      setImages(data ?? []);
+      setLoading(false);
+    };
+    fetchImages();
+  }, []);
+
   return (
     <Layout>
       <SEOHead
@@ -49,15 +53,27 @@ const Gallery = () => {
       {/* Gallery Grid */}
       <section className="section-padding">
         <div className="container-wide">
-          <div className="columns-1 sm:columns-2 lg:columns-3 gap-4 space-y-4">
-            {galleryImages.map((img, i) => (
-              <ScrollReveal key={i} delay={i * 60}>
-                <div className="image-reveal break-inside-avoid rounded-lg overflow-hidden border border-border">
-                  <img src={img.src} alt={img.alt} className="w-full object-cover" loading="lazy" />
-                </div>
-              </ScrollReveal>
-            ))}
-          </div>
+          {loading ? (
+            <p className="text-center text-muted-foreground py-16">Loading gallery...</p>
+          ) : images.length === 0 ? (
+            <p className="text-center text-muted-foreground py-16">No gallery images yet. Check back soon!</p>
+          ) : (
+            <div className="columns-1 sm:columns-2 lg:columns-3 gap-4 space-y-4">
+              {images.map((img, i) => (
+                <ScrollReveal key={img.id} delay={i * 60}>
+                  <div className="image-reveal break-inside-avoid rounded-lg overflow-hidden border border-border">
+                    <img src={img.image_url} alt={img.title || "Gallery image"} className="w-full object-cover" loading="lazy" />
+                    {img.title && (
+                      <div className="p-3">
+                        <p className="text-sm font-medium text-foreground">{img.title}</p>
+                        {img.description && <p className="text-xs text-muted-foreground mt-1">{img.description}</p>}
+                      </div>
+                    )}
+                  </div>
+                </ScrollReveal>
+              ))}
+            </div>
+          )}
         </div>
       </section>
     </Layout>

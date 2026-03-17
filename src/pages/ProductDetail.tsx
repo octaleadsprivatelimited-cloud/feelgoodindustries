@@ -1,12 +1,55 @@
+import { useEffect, useState } from "react";
 import { useParams, Link } from "react-router-dom";
 import Layout from "@/components/Layout";
 import { ScrollReveal } from "@/hooks/useScrollAnimation";
-import { products } from "@/data/products";
+import { supabase } from "@/integrations/supabase/client";
 import { ArrowLeft, ArrowRight, ShieldCheck, Truck, RotateCcw } from "lucide-react";
+
+interface Product {
+  id: string;
+  name: string;
+  description: string | null;
+  category: string;
+  image_url: string | null;
+  status: string;
+  tag: string | null;
+}
 
 const ProductDetail = () => {
   const { id } = useParams();
-  const product = products.find((p) => p.id === id);
+  const [product, setProduct] = useState<Product | null>(null);
+  const [related, setRelated] = useState<Product[]>([]);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    const fetchProduct = async () => {
+      if (!id) return;
+      const { data } = await supabase.from("products").select("*").eq("id", id).single();
+      setProduct(data);
+      if (data) {
+        const { data: rel } = await supabase
+          .from("products")
+          .select("*")
+          .eq("category", data.category)
+          .eq("status", "active")
+          .neq("id", data.id)
+          .limit(3);
+        setRelated(rel ?? []);
+      }
+      setLoading(false);
+    };
+    fetchProduct();
+  }, [id]);
+
+  if (loading) {
+    return (
+      <Layout>
+        <section className="section-padding text-center py-32">
+          <p className="text-muted-foreground">Loading...</p>
+        </section>
+      </Layout>
+    );
+  }
 
   if (!product) {
     return (
@@ -18,8 +61,6 @@ const ProductDetail = () => {
       </Layout>
     );
   }
-
-  const relatedProducts = products.filter((p) => p.category === product.category && p.id !== product.id).slice(0, 3);
 
   return (
     <Layout>
@@ -39,7 +80,7 @@ const ProductDetail = () => {
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-14">
             <ScrollReveal direction="left">
               <div className="aspect-square rounded-lg overflow-hidden bg-secondary">
-                <img src={product.image} alt={product.name} className="w-full h-full object-cover" />
+                <img src={product.image_url || "/placeholder.svg"} alt={product.name} className="w-full h-full object-cover" />
               </div>
             </ScrollReveal>
 
@@ -77,18 +118,18 @@ const ProductDetail = () => {
             </ScrollReveal>
           </div>
 
-          {relatedProducts.length > 0 && (
+          {related.length > 0 && (
             <div className="mt-16 md:mt-24">
               <ScrollReveal>
                 <h2 className="section-title text-xl md:text-2xl">You May Also Like</h2>
                 <div className="section-divider" />
               </ScrollReveal>
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-                {relatedProducts.map((rp, i) => (
+                {related.map((rp, i) => (
                   <ScrollReveal key={rp.id} delay={i * 100}>
                     <Link to={`/products/${rp.id}`} className="product-card block">
                       <div className="aspect-square bg-muted image-reveal">
-                        <img src={rp.image} alt={rp.name} className="w-full h-full object-cover" loading="lazy" />
+                        <img src={rp.image_url || "/placeholder.svg"} alt={rp.name} className="w-full h-full object-cover" loading="lazy" />
                       </div>
                       <div className="p-4">
                         <p className="text-[10px] font-bold uppercase tracking-widest text-accent mb-1">{rp.category}</p>
