@@ -42,11 +42,11 @@ const Index = () => {
         <div className="absolute inset-0 bg-gradient-to-t from-foreground/70 via-foreground/30 to-transparent md:hidden" />
         
         <div className="relative z-10 container-wide w-full px-4 md:px-8 lg:px-16 pt-20 md:pt-24 pb-6 md:pb-12">
-          <div className="grid min-h-[calc(100svh-7rem)] md:min-h-[calc(100svh-9rem)] grid-rows-[1fr_auto] md:grid-cols-[minmax(0,1.15fr)_380px] md:grid-rows-1 gap-6 md:gap-10 items-end md:items-center">
+          <div className="grid min-h-[calc(100svh-7rem)] md:min-h-[calc(100svh-9rem)] grid-rows-[1fr_auto] md:grid-cols-[minmax(0,1fr)_380px] md:grid-rows-1 gap-6 md:gap-12 items-end md:items-center">
             {/* Copy block */}
             <div className="flex items-end md:items-center h-full">
-              <div className="max-w-xl animate-fade-up rounded-[2rem] border border-primary-foreground/15 bg-background/10 backdrop-blur-sm p-6 md:p-8 lg:p-10 shadow-2xl">
-                <div className="md:hidden text-center">
+              <div className="max-w-[34rem] animate-fade-up">
+                <div className="md:hidden rounded-[1.75rem] bg-foreground/30 backdrop-blur-sm px-5 py-6 border border-primary-foreground/10 text-center shadow-2xl">
                   <h1 className="font-heading font-extrabold text-accent leading-[1.02] mb-1 tracking-tight">
                     <span className="block text-4xl not-italic">Elegant Spaces</span>
                   </h1>
@@ -60,12 +60,12 @@ const Index = () => {
                 </div>
 
                 <div className="hidden md:block">
-                  <h1 className="font-heading font-extrabold text-primary-foreground leading-[0.98] mb-4 tracking-tight">
-                    <span className="block text-6xl lg:text-[5.5rem] not-italic">Interiors you'll love.</span>
-                    <span className="block text-5xl lg:text-6xl mt-2 font-semibold opacity-80 not-italic">Without the stress!</span>
+                  <h1 className="font-heading font-extrabold text-primary-foreground leading-[0.92] tracking-tight drop-shadow-[0_10px_28px_hsl(var(--foreground)/0.35)]">
+                    <span className="block text-6xl lg:text-[5.75rem] not-italic">Interiors you'll love.</span>
+                    <span className="block text-4xl lg:text-[4.5rem] mt-3 font-semibold text-primary-foreground/92 not-italic">Without the stress!</span>
                   </h1>
 
-                  <div className="flex flex-wrap items-center gap-6 mt-8 lg:mt-10 animate-fade-up-delay">
+                  <div className="mt-8 inline-flex flex-wrap items-center gap-x-8 gap-y-3 rounded-full bg-foreground/25 px-6 py-4 backdrop-blur-sm border border-primary-foreground/10 shadow-xl animate-fade-up-delay">
                     {[
                       { value: "500+", label: "Projects Delivered" },
                       { value: "10yr", label: "Warranty" },
@@ -73,7 +73,7 @@ const Index = () => {
                     ].map((stat) => (
                       <div key={stat.label} className="flex items-center gap-2">
                         <span className="text-3xl font-heading font-black text-accent">{stat.value}</span>
-                        <span className="text-xs text-primary-foreground/70 uppercase tracking-wider leading-tight">{stat.label}</span>
+                        <span className="text-xs text-primary-foreground/75 uppercase tracking-wider leading-tight">{stat.label}</span>
                       </div>
                     ))}
                   </div>
@@ -83,8 +83,8 @@ const Index = () => {
 
             {/* Consultation Card */}
             <div className="hidden md:flex w-full justify-end animate-fade-up-delay">
-              <div className="w-[380px] shrink-0">
-                <div className="bg-background rounded-[2rem] p-8 shadow-2xl border border-border/50">
+              <div className="w-[380px] shrink-0 translate-y-6 lg:translate-y-8">
+                <div className="bg-background/95 backdrop-blur-md rounded-[2rem] p-8 shadow-2xl border border-primary-foreground/10">
                   <h2 className="font-heading font-bold text-foreground text-2xl mb-1">Book Free Consultation</h2>
                   <p className="text-muted-foreground text-xs mb-6">Get a personalised design plan for your home</p>
                   <form
