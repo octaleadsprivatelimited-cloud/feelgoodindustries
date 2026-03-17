@@ -82,13 +82,13 @@ const Index = () => {
 
                 <div className="hidden md:block max-w-[36rem] rounded-[1.75rem] border border-primary-foreground/20 bg-foreground/18 backdrop-blur-sm px-6 py-7 lg:px-8 lg:py-8 shadow-2xl">
                   <motion.h1
-                    className="font-heading font-extrabold text-primary-foreground leading-[0.88] tracking-[-0.045em] drop-shadow-[0_10px_28px_hsl(var(--foreground)/0.35)]"
+                    className="font-heading font-extrabold text-primary-foreground leading-[1.02] tracking-[-0.02em] drop-shadow-[0_10px_28px_hsl(var(--foreground)/0.35)]"
                     initial={{ opacity: 0, y: 28 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
                   >
                     <motion.span
-                      className="block text-[4.5rem] lg:text-[5.4rem] not-italic"
+                      className="block text-2xl lg:text-3xl not-italic"
                       initial={{ opacity: 0, y: 20 }}
                       animate={{ opacity: 1, y: 0 }}
                       transition={{ duration: 0.7, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
@@ -96,7 +96,7 @@ const Index = () => {
                       Interiors you'll love.
                     </motion.span>
                     <motion.span
-                      className="block text-[3rem] lg:text-[3.8rem] mt-5 font-semibold text-primary-foreground/92 not-italic tracking-[-0.035em]"
+                      className="block text-xl lg:text-2xl mt-2 font-semibold text-primary-foreground/92 not-italic tracking-[-0.015em]"
                       initial={{ opacity: 0, y: 20 }}
                       animate={{ opacity: 1, y: 0 }}
                       transition={{ duration: 0.7, delay: 0.18, ease: [0.22, 1, 0.36, 1] }}
