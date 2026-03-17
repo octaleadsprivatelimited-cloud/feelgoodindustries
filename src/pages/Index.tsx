@@ -136,39 +136,39 @@ const Index = () => {
         </div>
       </section>
 
-      {/* ===== TWO PILLARS: FURNITURE + INTERIORS ===== */}
+      {/* ===== WHAT WE DO ===== */}
       <section className="section-padding">
         <div className="container-wide">
           <ScrollReveal>
             <h2 className="section-title">What We Do</h2>
-            <p className="section-subtitle">Two core services, one seamless experience — premium furniture & complete interior solutions.</p>
+            <p className="section-subtitle">Two specialized interior verticals tailored for homes and workspaces.</p>
             <div className="section-divider" />
           </ScrollReveal>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             <ScrollReveal delay={0}>
-              <Link to="/products" className="relative aspect-[4/3] rounded-xl overflow-hidden group block">
-                <img src={collectionLiving} alt="Furniture collection" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+              <Link to="/residential" className="relative aspect-[4/3] rounded-xl overflow-hidden group block">
+                <img src={lifestyleBedroom} alt="Residential interiors" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
                 <div className="absolute inset-0 bg-gradient-to-t from-foreground/80 via-foreground/30 to-transparent" />
                 <div className="absolute bottom-6 left-6 right-6">
-                  <span className="text-accent text-xs font-bold uppercase tracking-widest mb-2 block">50% of our work</span>
-                  <h3 className="text-2xl md:text-3xl font-heading font-black text-primary-foreground uppercase mb-2">Premium Furniture</h3>
-                  <p className="text-primary-foreground/70 text-sm mb-4">Handcrafted sofas, beds, dining sets, desks & more — designed for comfort and durability.</p>
+                  <span className="text-accent text-xs font-bold uppercase tracking-widest mb-2 block">Homes designed with care</span>
+                  <h3 className="text-2xl md:text-3xl font-heading font-black text-primary-foreground uppercase mb-2">Residential Interiors</h3>
+                  <p className="text-primary-foreground/70 text-sm mb-4">Modular kitchens, wardrobes, bedrooms, premium sofas, and turnkey home interiors crafted around your lifestyle.</p>
                   <span className="inline-flex items-center gap-1 text-sm font-bold text-accent uppercase tracking-wider">
-                    Shop Now <ArrowRight size={14} />
+                    Explore Residential <ArrowRight size={14} />
                   </span>
                 </div>
               </Link>
             </ScrollReveal>
             <ScrollReveal delay={100}>
-              <Link to="/residential" className="relative aspect-[4/3] rounded-xl overflow-hidden group block">
-                <img src={lifestyleBedroom} alt="Interior design" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+              <Link to="/commercial" className="relative aspect-[4/3] rounded-xl overflow-hidden group block">
+                <img src={collectionOffice} alt="Commercial interiors" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
                 <div className="absolute inset-0 bg-gradient-to-t from-foreground/80 via-foreground/30 to-transparent" />
                 <div className="absolute bottom-6 left-6 right-6">
-                  <span className="text-accent text-xs font-bold uppercase tracking-widest mb-2 block">50% of our work</span>
-                  <h3 className="text-2xl md:text-3xl font-heading font-black text-primary-foreground uppercase mb-2">Interior Design</h3>
-                  <p className="text-primary-foreground/70 text-sm mb-4">Complete residential & commercial interiors — kitchen, wardrobes, offices & turnkey solutions.</p>
+                  <span className="text-accent text-xs font-bold uppercase tracking-widest mb-2 block">Workspaces built to perform</span>
+                  <h3 className="text-2xl md:text-3xl font-heading font-black text-primary-foreground uppercase mb-2">Commercial Interiors</h3>
+                  <p className="text-primary-foreground/70 text-sm mb-4">Workstations, chairs, demountable partitions, and ergonomic office solutions for modern business environments.</p>
                   <span className="inline-flex items-center gap-1 text-sm font-bold text-accent uppercase tracking-wider">
-                    Explore Interiors <ArrowRight size={14} />
+                    Explore Commercial <ArrowRight size={14} />
                   </span>
                 </div>
               </Link>
