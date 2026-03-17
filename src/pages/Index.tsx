@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import { motion } from "framer-motion";
 import Layout from "@/components/Layout";
 import { ScrollReveal } from "@/hooks/useScrollAnimation";
 import { products, categories } from "@/data/products";
@@ -47,10 +48,29 @@ const Index = () => {
             <div className="flex items-end md:items-center h-full">
               <div className="max-w-[34rem] animate-fade-up">
                 <div className="md:hidden max-w-[16.75rem] ml-0 mr-auto mb-2 -translate-y-6">
-                  <h1 className="font-heading font-extrabold text-accent leading-[0.92] mb-3 tracking-[-0.04em] drop-shadow-[0_10px_24px_hsl(var(--foreground)/0.35)]">
-                    <span className="block text-[2.1rem] not-italic">Elegant</span>
-                    <span className="block text-[2.1rem] not-italic">Spaces</span>
-                  </h1>
+                  <motion.h1
+                    className="font-heading font-extrabold text-accent leading-[0.92] mb-3 tracking-[-0.04em] drop-shadow-[0_10px_24px_hsl(var(--foreground)/0.35)]"
+                    initial={{ opacity: 0, y: 24 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+                  >
+                    <motion.span
+                      className="block text-[2.1rem] not-italic"
+                      initial={{ opacity: 0, y: 18 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      transition={{ duration: 0.65, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
+                    >
+                      Elegant
+                    </motion.span>
+                    <motion.span
+                      className="block text-[2.1rem] not-italic"
+                      initial={{ opacity: 0, y: 18 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      transition={{ duration: 0.65, delay: 0.16, ease: [0.22, 1, 0.36, 1] }}
+                    >
+                      Spaces
+                    </motion.span>
+                  </motion.h1>
                   <p className="text-[0.76rem] font-heading font-semibold not-italic text-primary-foreground/95 mb-3 tracking-[0.12em] uppercase leading-snug">Transform Your Home With Style</p>
                   <p className="text-primary-foreground text-[0.92rem] leading-6 mb-4 max-w-[16.5rem] border border-primary-foreground/25 bg-foreground/18 backdrop-blur-sm rounded-xl px-3 py-2">
                     We bring beauty, functionality, and personality to every corner of your home. Let us design your dream space today.
@@ -61,10 +81,29 @@ const Index = () => {
                 </div>
 
                 <div className="hidden md:block max-w-[36rem] rounded-[1.75rem] border border-primary-foreground/20 bg-foreground/18 backdrop-blur-sm px-6 py-7 lg:px-8 lg:py-8 shadow-2xl">
-                  <h1 className="font-heading font-extrabold text-primary-foreground leading-[0.88] tracking-[-0.045em] drop-shadow-[0_10px_28px_hsl(var(--foreground)/0.35)]">
-                    <span className="block text-[4.5rem] lg:text-[5.4rem] not-italic">Interiors you'll love.</span>
-                    <span className="block text-[3rem] lg:text-[3.8rem] mt-5 font-semibold text-primary-foreground/92 not-italic tracking-[-0.035em]">Without the stress!</span>
-                  </h1>
+                  <motion.h1
+                    className="font-heading font-extrabold text-primary-foreground leading-[0.88] tracking-[-0.045em] drop-shadow-[0_10px_28px_hsl(var(--foreground)/0.35)]"
+                    initial={{ opacity: 0, y: 28 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
+                  >
+                    <motion.span
+                      className="block text-[4.5rem] lg:text-[5.4rem] not-italic"
+                      initial={{ opacity: 0, y: 20 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      transition={{ duration: 0.7, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
+                    >
+                      Interiors you'll love.
+                    </motion.span>
+                    <motion.span
+                      className="block text-[3rem] lg:text-[3.8rem] mt-5 font-semibold text-primary-foreground/92 not-italic tracking-[-0.035em]"
+                      initial={{ opacity: 0, y: 20 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      transition={{ duration: 0.7, delay: 0.18, ease: [0.22, 1, 0.36, 1] }}
+                    >
+                      Without the stress!
+                    </motion.span>
+                  </motion.h1>
 
                   <div className="mt-10 inline-flex flex-wrap items-center gap-x-10 gap-y-3 rounded-full bg-foreground/25 px-6 py-4 backdrop-blur-sm border border-primary-foreground/10 shadow-xl animate-fade-up-delay">
                     {[
