@@ -52,7 +52,7 @@ const Index = () => {
                     <span className="block text-[2.1rem] not-italic">Spaces</span>
                   </h1>
                   <p className="text-[0.76rem] font-heading font-semibold not-italic text-primary-foreground/95 mb-3 tracking-[0.12em] uppercase leading-snug">Transform Your Home With Style</p>
-                  <p className="text-primary-foreground text-[0.92rem] leading-6 mb-4 max-w-[16.5rem]">
+                  <p className="text-primary-foreground text-[0.92rem] leading-6 mb-4 max-w-[16.5rem] border border-primary-foreground/25 bg-foreground/18 backdrop-blur-sm rounded-xl px-3 py-2">
                     We bring beauty, functionality, and personality to every corner of your home. Let us design your dream space today.
                   </p>
                   <Link to="/contact" className="inline-flex items-center gap-2 bg-accent text-accent-foreground font-bold text-sm px-5 py-2.5 rounded-full shadow-lg hover:opacity-90 transition-opacity">
