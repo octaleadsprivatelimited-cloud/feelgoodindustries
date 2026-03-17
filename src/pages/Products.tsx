@@ -1,6 +1,7 @@
 import { useMemo } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import Layout from "@/components/Layout";
+import SEOHead from "@/components/SEOHead";
 import { ScrollReveal } from "@/hooks/useScrollAnimation";
 import { products, categories } from "@/data/products";
 import { ArrowRight } from "lucide-react";
