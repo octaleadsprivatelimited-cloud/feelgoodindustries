@@ -1,23 +1,24 @@
 <?xml version="1.0" encoding="UTF-8"?>
+<?xml-stylesheet type="text/xsl" href="/sitemap-browser.xsl"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://feelgoodindustries.in/</loc></url>
-  <url><loc>https://feelgoodindustries.in/about</loc></url>
-  <url><loc>https://feelgoodindustries.in/products</loc></url>
-  <url><loc>https://feelgoodindustries.in/interiors</loc></url>
-  <url><loc>https://feelgoodindustries.in/residential</loc></url>
-  <url><loc>https://feelgoodindustries.in/commercial</loc></url>
-  <url><loc>https://feelgoodindustries.in/gallery</loc></url>
-  <url><loc>https://feelgoodindustries.in/testimonials</loc></url>
-  <url><loc>https://feelgoodindustries.in/blog</loc></url>
-  <url><loc>https://feelgoodindustries.in/faq</loc></url>
-  <url><loc>https://feelgoodindustries.in/contact</loc></url>
-  <url><loc>https://feelgoodindustries.in/residential/kitchen</loc></url>
-  <url><loc>https://feelgoodindustries.in/residential/wardrobes</loc></url>
-  <url><loc>https://feelgoodindustries.in/residential/beds</loc></url>
-  <url><loc>https://feelgoodindustries.in/residential/premium-sofa</loc></url>
-  <url><loc>https://feelgoodindustries.in/residential/turnkey-interiors</loc></url>
-  <url><loc>https://feelgoodindustries.in/commercial/workstations</loc></url>
-  <url><loc>https://feelgoodindustries.in/commercial/chairs</loc></url>
-  <url><loc>https://feelgoodindustries.in/commercial/demountable-partitions</loc></url>
-  <url><loc>https://feelgoodindustries.in/commercial/ergonomic-products</loc></url>
+  <url><loc>https://feelgoodindustries.in/</loc><lastmod>2026-04-03</lastmod></url>
+  <url><loc>https://feelgoodindustries.in/about</loc><lastmod>2026-04-03</lastmod></url>
+  <url><loc>https://feelgoodindustries.in/products</loc><lastmod>2026-04-03</lastmod></url>
+  <url><loc>https://feelgoodindustries.in/interiors</loc><lastmod>2026-04-03</lastmod></url>
+  <url><loc>https://feelgoodindustries.in/residential</loc><lastmod>2026-04-03</lastmod></url>
+  <url><loc>https://feelgoodindustries.in/commercial</loc><lastmod>2026-04-03</lastmod></url>
+  <url><loc>https://feelgoodindustries.in/gallery</loc><lastmod>2026-04-03</lastmod></url>
+  <url><loc>https://feelgoodindustries.in/testimonials</loc><lastmod>2026-04-03</lastmod></url>
+  <url><loc>https://feelgoodindustries.in/blog</loc><lastmod>2026-04-03</lastmod></url>
+  <url><loc>https://feelgoodindustries.in/faq</loc><lastmod>2026-04-03</lastmod></url>
+  <url><loc>https://feelgoodindustries.in/contact</loc><lastmod>2026-04-03</lastmod></url>
+  <url><loc>https://feelgoodindustries.in/residential/kitchen</loc><lastmod>2026-04-03</lastmod></url>
+  <url><loc>https://feelgoodindustries.in/residential/wardrobes</loc><lastmod>2026-04-03</lastmod></url>
+  <url><loc>https://feelgoodindustries.in/residential/beds</loc><lastmod>2026-04-03</lastmod></url>
+  <url><loc>https://feelgoodindustries.in/residential/premium-sofa</loc><lastmod>2026-04-03</lastmod></url>
+  <url><loc>https://feelgoodindustries.in/residential/turnkey-interiors</loc><lastmod>2026-04-03</lastmod></url>
+  <url><loc>https://feelgoodindustries.in/commercial/workstations</loc><lastmod>2026-04-03</lastmod></url>
+  <url><loc>https://feelgoodindustries.in/commercial/chairs</loc><lastmod>2026-04-03</lastmod></url>
+  <url><loc>https://feelgoodindustries.in/commercial/demountable-partitions</loc><lastmod>2026-04-03</lastmod></url>
+  <url><loc>https://feelgoodindustries.in/commercial/ergonomic-products</loc><lastmod>2026-04-03</lastmod></url>
 </urlset>

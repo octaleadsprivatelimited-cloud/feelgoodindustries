@@ -1,6 +1,8 @@
 import { useEffect, useState } from "react";
 import { useParams, Link } from "react-router-dom";
 import Layout from "@/components/Layout";
+import SEOHead from "@/components/SEOHead";
+import { truncateMeta, SITE } from "@/lib/seo";
 import { ScrollReveal } from "@/hooks/useScrollAnimation";
 import { commercialCategories } from "@/data/commercial";
 import { supabase } from "@/integrations/supabase/client";
@@ -32,6 +34,11 @@ const CommercialSubPage = () => {
   if (!cat) {
     return (
       <Layout>
+        <SEOHead
+          title="Category not found | Feel Good Industries"
+          description="This commercial category could not be found. Explore workstations, chairs, partitions, and ergonomic products."
+          noIndex
+        />
         <div className="section-padding text-center">
           <h1 className="text-2xl font-heading font-bold mb-4">Category Not Found</h1>
           <Link to="/commercial" className="btn-primary">Back to Commercial Interiors</Link>
@@ -41,9 +48,16 @@ const CommercialSubPage = () => {
   }
 
   const otherCategories = commercialCategories.filter((c) => c.slug !== category);
+  const metaDesc = truncateMeta(cat.description);
 
   return (
     <Layout>
+      <SEOHead
+        title={`${cat.name} | Commercial Interiors | Feel Good Industries`}
+        description={metaDesc}
+        keywords={`${cat.name}, commercial interiors, office furniture, workspaces, Feel Good Industries`}
+        canonical={`${SITE}/commercial/${cat.slug}`}
+      />
       {/* Hero */}
       <section className="relative min-h-[400px] md:min-h-[500px] flex items-end overflow-hidden">
         <img src={cat.image} alt={cat.name} className="absolute inset-0 w-full h-full object-cover" />

@@ -1,0 +1,17 @@
+{
+  "name": "Feel Good Industries",
+  "short_name": "Feel Good",
+  "description": "Executive chairs, commercial interiors, and workspace solutions.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#17294a",
+  "theme_color": "#17294a",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

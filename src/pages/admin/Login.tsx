@@ -6,6 +6,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { useToast } from "@/hooks/use-toast";
+import SEOHead from "@/components/SEOHead";
 
 const AdminLogin = () => {
   const [email, setEmail] = useState("");
@@ -42,6 +43,12 @@ const AdminLogin = () => {
 
   return (
     <div className="min-h-screen flex items-center justify-center bg-muted px-4">
+      <SEOHead
+        title="Admin Login | Feel Good Industries"
+        description="Administrator sign-in for Feel Good Industries content and catalog management."
+        keywords="admin"
+        noIndex
+      />
       <Card className="w-full max-w-md">
         <CardHeader className="text-center">
           <CardTitle className="font-heading text-2xl font-extrabold uppercase">

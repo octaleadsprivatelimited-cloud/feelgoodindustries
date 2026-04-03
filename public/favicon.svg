@@ -1,6 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128" fill="none">
-  <rect width="128" height="128" rx="28" fill="hsl(220 60% 18%)"/>
-  <text x="20" y="58" fill="white" font-family="Outfit, Arial, sans-serif" font-size="30" font-weight="800">FG</text>
-  <circle cx="93" cy="40" r="7" fill="hsl(25 95% 53%)"/>
-  <text x="20" y="90" fill="hsl(25 95% 53%)" font-family="DM Sans, Arial, sans-serif" font-size="14" font-weight="700">IND.</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" fill="none" aria-hidden="true">
+  <rect width="512" height="512" rx="96" fill="hsl(220 60% 18%)"/>
+  <circle cx="420" cy="112" r="44" fill="hsl(25 95% 53%)"/>
+  <text x="256" y="228" text-anchor="middle" fill="white" font-family="Outfit, Arial, sans-serif" font-size="72" font-weight="800" letter-spacing="-2">FEEL GOOD</text>
+  <text x="256" y="312" text-anchor="middle" fill="hsl(25 95% 53%)" font-family="Outfit, Arial, sans-serif" font-size="28" font-weight="700" letter-spacing="14">INDUSTRIES</text>
+  <text x="256" y="380" text-anchor="middle" fill="rgba(255,255,255,0.72)" font-family="DM Sans, Arial, sans-serif" font-size="22" font-weight="500">Chairs &amp; interiors</text>
 </svg>

@@ -1,6 +1,8 @@
 import { useEffect, useState } from "react";
 import { useParams, Link } from "react-router-dom";
 import Layout from "@/components/Layout";
+import SEOHead from "@/components/SEOHead";
+import { absoluteImageUrl, truncateMeta, SITE } from "@/lib/seo";
 import { ScrollReveal } from "@/hooks/useScrollAnimation";
 import { supabase } from "@/integrations/supabase/client";
 import { ArrowLeft, ArrowRight, MapPin, Clock, Ruler, IndianRupee, User } from "lucide-react";
@@ -42,6 +44,12 @@ const InteriorDetail = () => {
   if (loading) {
     return (
       <Layout>
+        <SEOHead
+          title="Interior Project | Feel Good Industries"
+          description="Loading interior design project — residential and commercial spaces by Feel Good Industries."
+          keywords="interior design, Feel Good Industries, portfolio"
+          canonical={`${SITE}/interiors`}
+        />
         <div className="section-padding text-center">
           <p className="text-muted-foreground">Loading project...</p>
         </div>
@@ -52,6 +60,11 @@ const InteriorDetail = () => {
   if (!project) {
     return (
       <Layout>
+        <SEOHead
+          title="Project not found | Feel Good Industries"
+          description="This interior project could not be found. Explore our design portfolio."
+          noIndex
+        />
         <div className="section-padding text-center">
           <h1 className="text-2xl font-heading font-bold mb-4">Project Not Found</h1>
           <Link to="/interiors" className="btn-primary">Back to Interiors</Link>
@@ -68,8 +81,19 @@ const InteriorDetail = () => {
     { icon: User, label: "Client", value: project.client_name },
   ].filter((d) => d.value);
 
+  const metaDesc = project.description
+    ? truncateMeta(project.description)
+    : `${project.title} — ${project.service_type} interior design by Feel Good Industries.`;
+
   return (
     <Layout>
+      <SEOHead
+        title={`${project.title} | Interiors | Feel Good Industries`}
+        description={metaDesc}
+        keywords={`${project.title}, ${project.category}, ${project.service_type}, interior design, Feel Good Industries`}
+        canonical={`${SITE}/interiors/${project.slug}`}
+        ogImage={absoluteImageUrl(project.image_url)}
+      />
       {/* Hero */}
       <section className="relative min-h-[400px] md:min-h-[500px] flex items-end overflow-hidden">
         {project.image_url ? (

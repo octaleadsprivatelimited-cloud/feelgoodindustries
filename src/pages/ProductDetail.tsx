@@ -1,6 +1,8 @@
 import { useEffect, useState } from "react";
 import { useParams, Link } from "react-router-dom";
 import Layout from "@/components/Layout";
+import SEOHead from "@/components/SEOHead";
+import { absoluteImageUrl, truncateMeta, SITE } from "@/lib/seo";
 import { ScrollReveal } from "@/hooks/useScrollAnimation";
 import { supabase } from "@/integrations/supabase/client";
 import { ArrowLeft, ArrowRight, ShieldCheck, Truck, RotateCcw } from "lucide-react";
@@ -44,6 +46,12 @@ const ProductDetail = () => {
   if (loading) {
     return (
       <Layout>
+        <SEOHead
+          title="Product | Feel Good Industries"
+          description="Loading product details — executive and task chairs, office seating from Feel Good Industries."
+          keywords="office chairs, Feel Good Industries, products"
+          canonical={`${SITE}/products`}
+        />
         <section className="section-padding text-center py-32">
           <p className="text-muted-foreground">Loading...</p>
         </section>
@@ -54,6 +62,11 @@ const ProductDetail = () => {
   if (!product) {
     return (
       <Layout>
+        <SEOHead
+          title="Product not found | Feel Good Industries"
+          description="This product could not be found. Browse our executive chairs and office seating."
+          noIndex
+        />
         <section className="section-padding text-center py-32">
           <h1 className="text-2xl font-heading font-bold text-foreground">Product not found</h1>
           <Link to="/products" className="text-accent mt-4 inline-block text-sm font-semibold">← Back to Products</Link>
@@ -62,8 +75,19 @@ const ProductDetail = () => {
     );
   }
 
+  const metaDesc = product.description
+    ? truncateMeta(product.description)
+    : `${product.name} — ${product.category} seating from Feel Good Industries. Premium office chairs and furniture across India.`;
+
   return (
     <Layout>
+      <SEOHead
+        title={`${product.name} | Feel Good Industries`}
+        description={metaDesc}
+        keywords={`${product.name}, ${product.category}, executive chairs, office furniture, task chairs, Feel Good Industries`}
+        canonical={`${SITE}/products/${product.id}`}
+        ogImage={absoluteImageUrl(product.image_url)}
+      />
       {/* Breadcrumb */}
       <div className="bg-secondary py-3">
         <div className="container-wide px-4 md:px-8 lg:px-16 flex items-center gap-2 text-xs text-muted-foreground">

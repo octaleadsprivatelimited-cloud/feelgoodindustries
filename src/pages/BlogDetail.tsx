@@ -1,6 +1,8 @@
 import { useEffect, useState } from "react";
 import { useParams, Link } from "react-router-dom";
 import Layout from "@/components/Layout";
+import SEOHead from "@/components/SEOHead";
+import { absoluteImageUrl, truncateMeta, SITE } from "@/lib/seo";
 import { ScrollReveal } from "@/hooks/useScrollAnimation";
 import { supabase } from "@/integrations/supabase/client";
 import { ArrowLeft, Calendar, Clock, User } from "lucide-react";
@@ -48,6 +50,12 @@ const BlogDetail = () => {
   if (loading) {
     return (
       <Layout>
+        <SEOHead
+          title="Blog Article | Feel Good Industries"
+          description="Loading article — design tips and inspiration from Feel Good Industries."
+          keywords="blog, interior design, Feel Good Industries"
+          canonical={`${SITE}/blog`}
+        />
         <section className="section-padding text-center py-32">
           <p className="text-muted-foreground">Loading article...</p>
         </section>
@@ -58,6 +66,11 @@ const BlogDetail = () => {
   if (!post) {
     return (
       <Layout>
+        <SEOHead
+          title="Article not found | Feel Good Industries"
+          description="This blog article could not be found. Browse design tips and news on our blog."
+          noIndex
+        />
         <section className="section-padding text-center py-32">
           <h1 className="text-2xl font-heading font-bold text-foreground">Article not found</h1>
           <Link to="/blog" className="text-accent mt-4 inline-block text-sm font-semibold">← Back to Blog</Link>
@@ -66,8 +79,17 @@ const BlogDetail = () => {
     );
   }
 
+  const metaDesc = truncateMeta(post.excerpt || post.content.slice(0, 240));
+
   return (
     <Layout>
+      <SEOHead
+        title={`${post.title} | Blog | Feel Good Industries`}
+        description={metaDesc}
+        keywords={`${post.category}, interior design, furniture, blog, Feel Good Industries`}
+        canonical={`${SITE}/blog/${post.slug}`}
+        ogImage={absoluteImageUrl(post.image_url)}
+      />
       {/* Hero */}
       <section className="relative min-h-[300px] md:min-h-[420px] flex items-end overflow-hidden">
         <img src={post.image_url || heroImg} alt={post.title} className="absolute inset-0 w-full h-full object-cover" />

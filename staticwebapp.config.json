@@ -1,0 +1,6 @@
+{
+  "navigationFallback": {
+    "rewrite": "/index.html",
+    "exclude": ["/assets/*", "/favicon.svg", "/site-logo.svg", "/site.webmanifest", "/sitemap-browser.xsl", "/placeholder.svg", "/robots.txt", "/sitemap.xml"]
+  }
+}

@@ -1,6 +1,8 @@
 import { useEffect, useState } from "react";
 import { useParams, Link } from "react-router-dom";
 import Layout from "@/components/Layout";
+import SEOHead from "@/components/SEOHead";
+import { truncateMeta, SITE } from "@/lib/seo";
 import { ScrollReveal } from "@/hooks/useScrollAnimation";
 import { residentialCategories } from "@/data/residential";
 import { supabase } from "@/integrations/supabase/client";
@@ -33,6 +35,11 @@ const ResidentialSubPage = () => {
   if (!cat) {
     return (
       <Layout>
+        <SEOHead
+          title="Category not found | Feel Good Industries"
+          description="This residential category could not be found. Explore modular kitchens, wardrobes, beds, and turnkey interiors."
+          noIndex
+        />
         <div className="section-padding text-center">
           <h1 className="text-2xl font-heading font-bold mb-4">Category Not Found</h1>
           <Link to="/residential" className="btn-primary">Back to Residential Interiors</Link>
@@ -42,9 +49,16 @@ const ResidentialSubPage = () => {
   }
 
   const otherCategories = residentialCategories.filter((c) => c.slug !== category);
+  const metaDesc = truncateMeta(cat.description);
 
   return (
     <Layout>
+      <SEOHead
+        title={`${cat.name} | Residential Interiors | Feel Good Industries`}
+        description={metaDesc}
+        keywords={`${cat.name}, residential interiors, modular ${cat.name.toLowerCase()}, home interiors, Feel Good Industries`}
+        canonical={`${SITE}/residential/${cat.slug}`}
+      />
       {/* Hero */}
       <section className="relative min-h-[400px] md:min-h-[500px] flex items-end overflow-hidden">
         <img src={cat.image} alt={cat.name} className="absolute inset-0 w-full h-full object-cover" />

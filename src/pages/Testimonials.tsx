@@ -1,4 +1,5 @@
 import Layout from "@/components/Layout";
+import SEOHead from "@/components/SEOHead";
 import { ScrollReveal } from "@/hooks/useScrollAnimation";
 import { Star, Quote, ThumbsUp, Award, Users } from "lucide-react";
 import heroImg from "@/assets/lifestyle-dining.jpg?format=webp";
@@ -25,6 +26,12 @@ const stats = [
 const Testimonials = () => {
   return (
     <Layout>
+      <SEOHead
+        title="Customer Testimonials | Feel Good Industries"
+        description="Read reviews from homeowners across India — sofas, dining tables, beds, and office furniture from Feel Good Industries. Ratings, stories, and product highlights."
+        keywords="Feel Good Industries reviews, customer testimonials, furniture reviews India, sofa reviews, office chair reviews"
+        canonical="https://feelgoodindustries.in/testimonials"
+      />
       {/* Hero */}
       <section className="relative min-h-[300px] md:min-h-[380px] flex items-center overflow-hidden">
         <img src={heroImg} alt="Customer testimonials" className="absolute inset-0 w-full h-full object-cover" />

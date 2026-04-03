@@ -1,7 +1,8 @@
 import { Link, useLocation } from "react-router-dom";
 import { useAuth } from "@/hooks/useAuth";
 import { LayoutDashboard, Package, Image, FileText, Home, LogOut, Menu, X } from "lucide-react";
-import { useState } from "react";
+import { useMemo, useState } from "react";
+import SEOHead from "@/components/SEOHead";
 
 const links = [
   { to: "/admin", label: "Dashboard", icon: LayoutDashboard },
@@ -16,8 +17,24 @@ const AdminLayout = ({ children }: { children: React.ReactNode }) => {
   const location = useLocation();
   const [sidebarOpen, setSidebarOpen] = useState(false);
 
+  const adminSegment = useMemo(() => {
+    const p = location.pathname;
+    if (p === "/admin" || p === "/admin/") return "Dashboard";
+    if (p.startsWith("/admin/products")) return "Products";
+    if (p.startsWith("/admin/interiors")) return "Interiors";
+    if (p.startsWith("/admin/gallery")) return "Gallery";
+    if (p.startsWith("/admin/blog")) return "Blog";
+    return "Admin";
+  }, [location.pathname]);
+
   return (
     <div className="min-h-screen flex bg-muted">
+      <SEOHead
+        title={`${adminSegment} | Admin | Feel Good Industries`}
+        description="Feel Good Industries admin — manage products, interior projects, gallery images, and blog posts."
+        keywords="admin"
+        noIndex
+      />
       {/* Sidebar */}
       <aside
         className={`fixed inset-y-0 left-0 z-50 w-64 bg-primary text-primary-foreground transform transition-transform lg:translate-x-0 lg:static ${

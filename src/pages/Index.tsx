@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import Layout from "@/components/Layout";
+import SEOHead from "@/components/SEOHead";
 import { ScrollReveal } from "@/hooks/useScrollAnimation";
 import { supabase } from "@/integrations/supabase/client";
 import { residentialCategories } from "@/data/residential";
@@ -49,6 +50,12 @@ const Index = () => {
 
   return (
     <Layout>
+      <SEOHead
+        title="Feel Good Industries | Executive Chairs & Interiors"
+        description="Feel Good Industries delivers executive chairs, task seating, visitor chairs, training chairs, and commercial interior solutions across India."
+        keywords="Feel Good Industries, executive chairs, task chairs, visitor chairs, training chairs, office chairs, commercial interiors, ergonomic chairs, Bengaluru furniture, home interiors"
+        canonical="https://feelgoodindustries.in/"
+      />
       {/* ===== HERO BANNER ===== */}
       <section className="relative min-h-[64svh] md:min-h-[100svh] flex items-center overflow-hidden bg-primary">
         <img src={heroImg} alt="Premium furniture & interior design by Feel Good Industries" className="absolute inset-0 w-full h-full object-cover" />

@@ -1,6 +1,7 @@
 import { useEffect, useState, useMemo } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import Layout from "@/components/Layout";
+import SEOHead from "@/components/SEOHead";
 import { ScrollReveal } from "@/hooks/useScrollAnimation";
 import { supabase } from "@/integrations/supabase/client";
 import { ArrowRight, MapPin, Clock, Ruler, Home, Building2, Hotel, Store } from "lucide-react";
@@ -49,6 +50,12 @@ const Interiors = () => {
 
   return (
     <Layout>
+      <SEOHead
+        title="Interior Design Services | Feel Good Industries"
+        description="Residential, commercial, hospitality, and retail interior design from concept to completion. Portfolio, full home interiors, room makeovers, and commercial spaces across India."
+        keywords="interior design India, commercial interiors, residential interiors, home interiors, interior design Bengaluru, Feel Good Industries"
+        canonical="https://feelgoodindustries.in/interiors"
+      />
       {/* Header */}
       <section className="bg-primary py-12 md:py-20">
         <div className="container-wide px-4 md:px-8 lg:px-16 text-center">

@@ -1,0 +1,14 @@
+{
+  "rewrites": [{ "source": "/(.*)", "destination": "/index.html" }],
+  "headers": [
+    {
+      "source": "/sitemap.xml",
+      "headers": [
+        {
+          "key": "Link",
+          "value": "</favicon.svg?v=5>; rel=icon; type=image/svg+xml"
+        }
+      ]
+    }
+  ]
+}

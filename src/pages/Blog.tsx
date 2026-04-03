@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import Layout from "@/components/Layout";
+import SEOHead from "@/components/SEOHead";
 import { ScrollReveal } from "@/hooks/useScrollAnimation";
 import { ArrowRight, Calendar, Clock, User } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
@@ -47,6 +48,12 @@ const Blog = () => {
 
   return (
     <Layout>
+      <SEOHead
+        title="Blog | Design Tips & Inspiration | Feel Good Industries"
+        description="Expert articles on interior design, furniture care, office ergonomics, and creating beautiful living and workspaces — from Feel Good Industries."
+        keywords="interior design blog, furniture tips, home decor, office design, Feel Good Industries blog"
+        canonical="https://feelgoodindustries.in/blog"
+      />
       {/* Hero */}
       <section className="relative min-h-[300px] md:min-h-[380px] flex items-center overflow-hidden">
         <img src={heroImg} alt="Design inspiration blog" className="absolute inset-0 w-full h-full object-cover" />

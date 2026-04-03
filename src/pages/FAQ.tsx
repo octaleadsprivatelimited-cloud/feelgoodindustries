@@ -1,4 +1,5 @@
 import Layout from "@/components/Layout";
+import SEOHead from "@/components/SEOHead";
 import { ScrollReveal } from "@/hooks/useScrollAnimation";
 import { Link } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
@@ -50,6 +51,12 @@ const faqSections = [
 const FAQ = () => {
   return (
     <Layout>
+      <SEOHead
+        title="FAQ | Feel Good Industries"
+        description="Answers about delivery, warranty, returns, payments, product quality, and design consultations for Feel Good Industries furniture and interiors."
+        keywords="furniture FAQ, delivery India, warranty, returns, payments, Feel Good Industries help"
+        canonical="https://feelgoodindustries.in/faq"
+      />
       {/* Hero */}
       <section className="relative min-h-[300px] md:min-h-[380px] flex items-center overflow-hidden">
         <img src={heroImg} alt="Frequently asked questions" className="absolute inset-0 w-full h-full object-cover" />

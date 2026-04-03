@@ -1,4 +1,5 @@
 import Layout from "@/components/Layout";
+import SEOHead from "@/components/SEOHead";
 import { ScrollReveal } from "@/hooks/useScrollAnimation";
 import craftsmanshipImg from "@/assets/craftsmanship-detail.jpg?format=webp";
 import lifestyleDining from "@/assets/lifestyle-dining.jpg?format=webp";
@@ -8,6 +9,12 @@ import { Target, Eye, Heart } from "lucide-react";
 const About = () => {
   return (
     <Layout>
+      <SEOHead
+        title="About Us | Feel Good Industries"
+        description="Learn about Feel Good Industries — Nordic-inspired design, Indian craftsmanship, and sustainable furniture since 2014. Our vision, mission, and values."
+        keywords="about Feel Good Industries, furniture company India, sustainable furniture, Nordic design, Bengaluru furniture manufacturer"
+        canonical="https://feelgoodindustries.in/about"
+      />
       {/* Hero */}
       <section className="relative min-h-[350px] md:min-h-[450px] flex items-center overflow-hidden">
         <img src={heroImg} alt="About Feel Good Industries" className="absolute inset-0 w-full h-full object-cover" />
