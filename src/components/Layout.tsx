@@ -178,7 +178,7 @@ const Layout = ({ children }: { children: React.ReactNode }) => {
           <span className="mx-2 opacity-30 hidden sm:inline">|</span>
           <span className="hidden md:inline-flex items-center gap-1">
             <span>✉</span>
-            <a href="mailto:info@feelgoodindustries.in" className="hover:text-accent transition-colors">info@feelgoodindustries.in</a>
+            <a href="mailto:sales@feelgoodindustries.in" className="hover:text-accent transition-colors">sales@feelgoodindustries.in</a>
           </span>
         </div>
       </div>
@@ -186,8 +186,8 @@ const Layout = ({ children }: { children: React.ReactNode }) => {
       {/* Navbar */}
       <header className="sticky top-0 z-50 bg-background border-b shadow-sm">
         <nav className="container-wide flex items-center justify-between h-16 px-4 md:px-8 lg:px-16">
-          <Link to="/" className="font-heading text-lg md:text-xl font-extrabold tracking-tight text-foreground uppercase">
-            Feel Good<span className="text-accent">.</span>
+          <Link to="/" className="flex items-center">
+            <img src="/logo.jpg" alt="Feel Good Industries" className="h-10 md:h-12 w-auto object-contain rounded" />
           </Link>
 
           {/* Desktop nav */}
@@ -394,11 +394,14 @@ const Layout = ({ children }: { children: React.ReactNode }) => {
               <div className="space-y-3 text-sm opacity-75">
                 <div className="flex gap-3">
                   <MapPin size={16} className="flex-shrink-0 mt-0.5" />
-                  <p>No.6/467, Srigandhika Kavalu, Near Markandeshwara Temple, Hegganahalli, Bengaluru – 560091</p>
+                  <p>Doddanna Industrial Estate, Peenya 2nd Stage, Bengaluru – 560091</p>
                 </div>
                 <div className="flex gap-3">
                   <Phone size={16} className="flex-shrink-0 mt-0.5" />
-                  <p>+91 99161 47031</p>
+                  <div>
+                    <p>+91 76187 17131</p>
+                    <p>+91 99161 47031</p>
+                  </div>
                 </div>
                 <p className="text-xs opacity-60 mt-2">GST: 29AAGFF7784AIZB</p>
               </div>

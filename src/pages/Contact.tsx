@@ -81,9 +81,9 @@ const Contact = () => {
               <div className="space-y-6">
                 <h2 className="font-heading font-bold text-foreground text-xl uppercase mb-6">Get In Touch</h2>
                 {[
-                  { icon: MapPin, title: "Visit Us", lines: ["No.6/467, Srigandhika Kavalu", "Near Markandeshwara Temple", "Hegganahalli, Bengaluru – 560091"] },
-                  { icon: Phone, title: "Call Us", lines: ["+91 99161 47031"] },
-                  { icon: Mail, title: "Email Us", lines: ["info@feelgoodindustries.com"] },
+                  { icon: MapPin, title: "Visit Us", lines: ["Doddanna Industrial Estate", "Peenya 2nd Stage", "Bengaluru – 560091"] },
+                  { icon: Phone, title: "Call Us", lines: ["+91 76187 17131", "+91 99161 47031"] },
+                  { icon: Mail, title: "Email Us", lines: ["sales@feelgoodindustries.in", "kiran@feelgoodindustries.in"] },
                   { icon: Clock, title: "Business Hours", lines: ["Mon – Sat: 10:00 AM – 7:00 PM", "Sunday: By Appointment"] },
                 ].map((item) => (
                   <div key={item.title} className="flex gap-4 p-4 bg-secondary rounded-lg">

@@ -92,6 +92,74 @@ const CommercialSubPage = () => {
             </div>
           </ScrollReveal>
 
+          {cat.slug === "chairs" && (
+            <ScrollReveal>
+              <div className="mb-12 space-y-6">
+                <h2 className="font-heading font-bold text-foreground text-xl uppercase">Seating Collection</h2>
+                <div className="grid grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-6">
+                  {[
+                    {
+                      title: "Executive Chairs",
+                      desc: "Infinity CX, Solace CX, Elite CX, Comfi HB, Ease HB",
+                      image: cat.image,
+                    },
+                    {
+                      title: "Task Chairs",
+                      desc: "Y Mesh, Solace CX, ESD Lab MB, Relax MB, T Mesh, Ease HB, Comfi MB, One MB",
+                      image: cat.image,
+                    },
+                    {
+                      title: "Visitor Chairs",
+                      desc: "Four leg and Cantilever base options",
+                      image: cat.image,
+                    },
+                    {
+                      title: "Cafe Chairs",
+                      desc: "Plastic shell with Powder coat & SS metal legs",
+                      image: cat.image,
+                    },
+                    {
+                      title: "High Stools",
+                      desc: "Cafe & Task high stools with Foot Ring/rest",
+                      image: cat.image,
+                    },
+                    {
+                      title: "Training Chairs",
+                      desc: "With/without writing tablet, 'S' Base, Four Leg & folding",
+                      image: cat.image,
+                    },
+                    {
+                      title: "Lounge & Waiting Area",
+                      desc: "2-seater & 3-seater, powder-coated, optional hand rest & cushions",
+                      image: cat.image,
+                    },
+                  ].map((item) => (
+                    <div
+                      key={item.title}
+                      className="group relative aspect-[4/3] rounded-xl overflow-hidden block border border-border shadow-sm"
+                    >
+                      <img
+                        src={item.image}
+                        alt={item.title}
+                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                        loading="lazy"
+                      />
+                      <div className="absolute inset-0 bg-gradient-to-t from-foreground/85 via-foreground/40 to-transparent" />
+                      <div className="absolute bottom-2.5 left-2.5 right-2.5 sm:bottom-5 sm:left-5 sm:right-5">
+                        <h3 className="text-xs sm:text-base lg:text-lg font-heading font-black text-primary-foreground uppercase mb-1 leading-tight">
+                          {item.title}
+                        </h3>
+                        <p className="hidden sm:block text-primary-foreground/80 text-xs line-clamp-2">
+                          {item.desc}
+                        </p>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </ScrollReveal>
+          )}
+
           <ScrollReveal>
             <h2 className="font-heading font-bold text-foreground text-xl uppercase mb-6">Our Process</h2>
             <div className="space-y-4 mb-12">

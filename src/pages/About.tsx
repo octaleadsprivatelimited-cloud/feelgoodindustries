@@ -43,13 +43,13 @@ const About = () => {
             <ScrollReveal direction="right">
               <div className="space-y-4 text-muted-foreground leading-relaxed text-sm">
                 <p className="text-base text-foreground font-semibold">
-                  Feel Good Industries was born from a simple belief: beautifully designed furniture should be accessible, sustainable, and built to last.
+                  We are a 5+ year modular furniture manufacturing industry with a track record of 600+ successfully delivered commercial projects across office spaces, colleges, retail, hospitality, F&amp;B, and more.
                 </p>
                 <p>
-                  Founded by <strong className="text-foreground">Kiran</strong> in Bengaluru, our journey began with a passion for Scandinavian design and Indian craftsmanship. We blend Nordic minimalist elegance with the rich artisanal traditions of India.
+                  Founded by <strong className="text-foreground">Kiran</strong> in Bengaluru, we offer integrated interior solutions — from manufacturing of modular furniture, lab furniture, chairs &amp; lounge furniture, smart desks, storages &amp; pedestals, and accessories, to execution of turnkey interior works.
                 </p>
                 <p>
-                  Every piece is thoughtfully designed, responsibly sourced, and carefully crafted. We work with local artisans and sustainable materials to create furniture that transforms spaces.
+                  Our scope of work includes supply &amp; installation of flooring, demountable partitions, and dedicated after-sale services for all products we supply.
                 </p>
               </div>
             </ScrollReveal>
