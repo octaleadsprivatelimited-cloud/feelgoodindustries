@@ -1,6 +1,6 @@
 import { useEffect } from "react";
 
-const DEFAULT_OG_IMAGE = "https://feelgoodindustries.in/site-logo.svg";
+const DEFAULT_OG_IMAGE = "https://feelgoodindustries.in/logo.png";
 
 export interface SEOHeadProps {
   title: string;
