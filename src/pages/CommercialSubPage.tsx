@@ -59,13 +59,10 @@ const CommercialSubPage = () => {
         canonical={`${SITE}/commercial/${cat.slug}`}
       />
       {/* Hero */}
-      <section className="relative min-h-[400px] md:min-h-[500px] flex items-end overflow-hidden">
+      <section className="relative min-h-[260px] md:min-h-[340px] flex items-center overflow-hidden">
         <img src={cat.image} alt={cat.name} className="absolute inset-0 w-full h-full object-cover" />
-        <div className="absolute inset-0 bg-gradient-to-t from-foreground/80 via-foreground/40 to-foreground/10" />
-        <div className="relative z-10 container-wide px-4 md:px-8 lg:px-16 pb-10 md:pb-14">
-          <Link to="/commercial" className="inline-flex items-center gap-2 text-primary-foreground/70 hover:text-accent text-sm mb-4 transition-colors">
-            <ArrowLeft size={14} /> Commercial Interiors
-          </Link>
+        <div className="absolute inset-0 bg-foreground/60" />
+        <div className="relative z-10 container-wide px-4 md:px-8 lg:px-16 text-center">
           <span className="block text-accent text-xs font-bold uppercase tracking-widest mb-2">{cat.tagline}</span>
           <h1 className="text-3xl md:text-5xl font-heading font-black text-primary-foreground uppercase leading-tight">
             {cat.name}
@@ -73,24 +70,42 @@ const CommercialSubPage = () => {
         </div>
       </section>
 
-      {/* Description */}
+      {/* Description, Key Features & Process */}
       <section className="section-padding">
-        <div className="container-wide max-w-4xl">
-          <ScrollReveal>
-            <p className="text-lg text-muted-foreground leading-relaxed mb-10">{cat.description}</p>
-          </ScrollReveal>
+        <div className="container-wide space-y-14">
+          {/* Split Overview + Key Features */}
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+            <ScrollReveal direction="left" className="lg:col-span-5">
+              <span className="inline-block px-3 py-1 rounded-full bg-accent/10 text-accent text-xs font-bold uppercase tracking-widest mb-4">
+                Overview
+              </span>
+              <h2 className="text-2xl md:text-3xl font-heading font-black text-foreground uppercase mb-4 leading-tight">
+                Engineered for {cat.name}
+              </h2>
+              <p className="text-sm sm:text-base text-muted-foreground leading-relaxed">
+                {cat.description}
+              </p>
+            </ScrollReveal>
 
-          <ScrollReveal>
-            <h2 className="font-heading font-bold text-foreground text-xl uppercase mb-6">Key Features</h2>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-12">
-              {cat.features.map((f) => (
-                <div key={f} className="flex items-start gap-3 p-4 bg-secondary rounded-lg border border-border">
-                  <CheckCircle2 size={16} className="text-accent flex-shrink-0 mt-0.5" />
-                  <span className="text-sm text-foreground">{f}</span>
+            <ScrollReveal direction="right" className="lg:col-span-7">
+              <div className="bg-secondary rounded-2xl p-6 md:p-8 border border-border">
+                <h3 className="font-heading font-extrabold text-foreground text-lg uppercase mb-5">
+                  Key Features
+                </h3>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  {cat.features.map((f) => (
+                    <div
+                      key={f}
+                      className="flex items-start gap-3 p-3.5 bg-background rounded-xl border border-border"
+                    >
+                      <CheckCircle2 size={16} className="text-accent flex-shrink-0 mt-0.5" />
+                      <span className="text-xs sm:text-sm font-medium text-foreground">{f}</span>
+                    </div>
+                  ))}
                 </div>
-              ))}
-            </div>
-          </ScrollReveal>
+              </div>
+            </ScrollReveal>
+          </div>
 
           {cat.slug === "chairs" && (
             <ScrollReveal>
@@ -160,17 +175,32 @@ const CommercialSubPage = () => {
             </ScrollReveal>
           )}
 
+          {/* 4-Step Horizontal Process */}
           <ScrollReveal>
-            <h2 className="font-heading font-bold text-foreground text-xl uppercase mb-6">Our Process</h2>
-            <div className="space-y-4 mb-12">
+            <div className="mb-6">
+              <span className="text-accent text-xs font-bold uppercase tracking-widest mb-2 inline-block">
+                How It Works
+              </span>
+              <h2 className="font-heading font-black text-foreground text-2xl uppercase">
+                Our Process
+              </h2>
+            </div>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
               {cat.process.map((p, i) => (
-                <div key={i} className="flex gap-4 p-5 bg-background rounded-lg border border-border">
-                  <div className="w-8 h-8 rounded-full bg-accent flex items-center justify-center text-accent-foreground text-xs font-bold flex-shrink-0">
-                    {i + 1}
-                  </div>
+                <div
+                  key={i}
+                  className="bg-background rounded-2xl p-6 border border-border shadow-sm hover:border-accent transition-colors flex flex-col justify-between"
+                >
                   <div>
-                    <h3 className="font-heading font-bold text-foreground text-sm mb-1">{p.step}</h3>
-                    <p className="text-xs text-muted-foreground leading-relaxed">{p.desc}</p>
+                    <span className="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-accent/10 text-accent font-heading font-black text-sm mb-4">
+                      0{i + 1}
+                    </span>
+                    <h3 className="font-heading font-extrabold text-foreground text-base mb-2">
+                      {p.step}
+                    </h3>
+                    <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
+                      {p.desc}
+                    </p>
                   </div>
                 </div>
               ))}
@@ -241,15 +271,29 @@ const CommercialSubPage = () => {
 
       {/* CTA */}
       <section className="section-padding bg-secondary">
-        <div className="container-wide text-center">
+        <div className="container-wide">
           <ScrollReveal>
-            <h2 className="text-2xl md:text-3xl font-heading font-bold text-foreground uppercase mb-4">
-              Need {cat.name} for Your Office?
-            </h2>
-            <p className="text-muted-foreground text-sm mb-8 max-w-md mx-auto">
-              Get a free site assessment and customized quote for your requirements.
-            </p>
-            <Link to="/contact" className="btn-primary">Get Free Quote <ArrowRight size={16} /></Link>
+            <div className="bg-primary text-primary-foreground rounded-2xl px-6 py-10 md:px-12 md:py-14 border border-primary-foreground/10 shadow-xl grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+              <div className="lg:col-span-7 text-left">
+                <span className="text-accent text-xs font-bold uppercase tracking-widest mb-2 inline-block">
+                  Commercial Enquiry
+                </span>
+                <h2 className="text-2xl md:text-4xl font-heading font-black uppercase mb-3 leading-tight">
+                  Need {cat.name} for Your Office?
+                </h2>
+                <p className="text-primary-foreground/75 text-sm md:text-base max-w-xl leading-relaxed">
+                  Get a free site assessment, 3D layout planning, and a customized quote for your {cat.name.toLowerCase()} requirements.
+                </p>
+              </div>
+              <div className="lg:col-span-5 flex flex-col sm:flex-row lg:flex-col xl:flex-row items-start sm:items-center lg:items-end justify-end gap-3">
+                <Link to="/contact" className="btn-primary w-full sm:w-auto justify-center">
+                  Get Free Quote <ArrowRight size={16} />
+                </Link>
+                <Link to="/commercial" className="btn-white w-full sm:w-auto justify-center">
+                  All Commercial
+                </Link>
+              </div>
+            </div>
           </ScrollReveal>
         </div>
       </section>

@@ -45,22 +45,35 @@ const CommercialInteriors = () => {
             <p className="section-subtitle">Explore our range of commercial interior products and services.</p>
             <div className="section-divider" />
           </ScrollReveal>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div className="grid grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-6">
             {commercialCategories.map((cat, i) => (
-              <ScrollReveal key={cat.slug} delay={i * 100}>
-                <Link to={`/commercial/${cat.slug}`} className="product-card block group">
-                  <div className="relative aspect-[16/9] bg-muted overflow-hidden image-reveal">
-                    <img src={cat.image} alt={cat.name} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy" />
-                    <div className="absolute inset-0 bg-gradient-to-t from-foreground/60 to-transparent" />
-                    <div className="absolute bottom-4 left-4 right-4">
-                      <h3 className="font-heading font-black text-primary-foreground text-lg uppercase">{cat.name}</h3>
-                      <p className="text-primary-foreground/70 text-xs">{cat.tagline}</p>
-                    </div>
+              <ScrollReveal key={cat.slug} delay={i * 80}>
+                <Link
+                  to={`/commercial/${cat.slug}`}
+                  className="group bg-background rounded-xl overflow-hidden border border-border shadow-sm hover:border-accent hover:shadow-md transition-all flex flex-col h-full"
+                >
+                  <div className="aspect-[4/3] overflow-hidden bg-muted">
+                    <img
+                      src={cat.image}
+                      alt={cat.name}
+                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                      loading="lazy"
+                    />
                   </div>
-                  <div className="p-4">
-                    <p className="text-xs text-muted-foreground line-clamp-2 mb-3">{cat.description}</p>
-                    <span className="inline-flex items-center gap-1 text-xs font-bold text-accent uppercase tracking-wider">
-                      Explore {cat.name} <ArrowRight size={12} />
+                  <div className="p-2.5 sm:p-5 flex-1 flex flex-col justify-between">
+                    <div>
+                      <span className="hidden sm:inline-block text-accent text-[10px] font-bold uppercase tracking-widest mb-1">
+                        {cat.tagline}
+                      </span>
+                      <h3 className="font-heading font-extrabold text-foreground text-[11px] sm:text-base uppercase mb-1 leading-tight group-hover:text-accent transition-colors">
+                        {cat.name}
+                      </h3>
+                      <p className="hidden sm:block text-xs text-muted-foreground leading-relaxed line-clamp-2 mb-3">
+                        {cat.description}
+                      </p>
+                    </div>
+                    <span className="inline-flex items-center gap-1 text-[10px] sm:text-xs font-bold text-accent uppercase tracking-wider mt-1">
+                      Explore <ArrowRight size={12} />
                     </span>
                   </div>
                 </Link>

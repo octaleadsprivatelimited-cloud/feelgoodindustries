@@ -187,7 +187,7 @@ const Layout = ({ children }: { children: React.ReactNode }) => {
       <header className="sticky top-0 z-50 bg-background border-b shadow-sm">
         <nav className="container-wide flex items-center justify-between h-16 px-4 md:px-8 lg:px-16">
           <Link to="/" className="flex items-center">
-            <img src="/logo.jpg" alt="Feel Good Industries" className="h-10 md:h-12 w-auto object-contain rounded" />
+            <img src="/logo.png" alt="Feel Good Industries" className="h-10 md:h-12 w-auto object-contain" />
           </Link>
 
           {/* Desktop nav */}
@@ -301,20 +301,27 @@ const Layout = ({ children }: { children: React.ReactNode }) => {
       <WhatsAppButton />
 
       {/* Trust Strip */}
-      <section className="bg-secondary border-t">
-        <div className="container-wide px-4 md:px-8 lg:px-16 py-8">
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
+      <section className="bg-background border-t border-border">
+        <div className="container-wide px-4 md:px-8 lg:px-16 py-8 md:py-10">
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5">
             {[
               { icon: Truck, label: "Free Delivery", sub: "Pan India" },
               { icon: ShieldCheck, label: "10-Year Warranty", sub: "On All Products" },
               { icon: RotateCcw, label: "Easy Returns", sub: "15-Day Policy" },
               { icon: Award, label: "Premium Quality", sub: "Handcrafted" },
             ].map((item) => (
-              <div key={item.label} className="trust-badge">
-                <item.icon size={28} className="text-accent" />
+              <div
+                key={item.label}
+                className="flex items-center gap-3.5 p-4 sm:p-5 rounded-2xl bg-secondary border border-border hover:border-accent transition-colors"
+              >
+                <div className="w-11 h-11 rounded-full bg-accent/10 text-accent flex items-center justify-center shrink-0">
+                  <item.icon size={22} />
+                </div>
                 <div>
-                  <p className="text-sm font-bold text-foreground">{item.label}</p>
-                  <p className="text-xs text-muted-foreground">{item.sub}</p>
+                  <p className="text-xs sm:text-sm font-heading font-extrabold text-foreground uppercase tracking-wide">
+                    {item.label}
+                  </p>
+                  <p className="text-[11px] sm:text-xs text-muted-foreground mt-0.5">{item.sub}</p>
                 </div>
               </div>
             ))}
@@ -338,36 +345,26 @@ const Layout = ({ children }: { children: React.ReactNode }) => {
         <div className="relative z-10 container-wide px-4 md:px-8 lg:px-16 py-12 md:py-16">
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
             <div>
-              <h3 className="font-heading text-xl font-extrabold uppercase mb-4">
-                Feel Good<span className="text-accent">.</span>
-              </h3>
+              <Link to="/" className="inline-block bg-white/95 px-3 py-1.5 rounded-lg mb-4">
+                <img src="/logo.png" alt="Feel Good Industries" className="h-10 w-auto object-contain" />
+              </Link>
               <p className="text-sm opacity-75 leading-relaxed mb-4">
                 Premium handcrafted furniture & complete interior design solutions. Making every space feel extraordinary.
               </p>
-              <div className="flex gap-3">
-                {["facebook", "instagram", "twitter"].map((s) => (
-                  <span key={s} className="w-9 h-9 rounded-full bg-primary-foreground/10 flex items-center justify-center text-xs uppercase font-bold hover:bg-accent transition-colors cursor-pointer">
-                    {s[0].toUpperCase()}
-                  </span>
-                ))}
-              </div>
             </div>
 
             {/* Quick Links - collapsible on mobile */}
             <FooterCollapsible title="Quick Links">
               <ul className="space-y-2.5">
-                {navLinks.map((link) => (
-                  <li key={link.to}>
-                    <Link to={link.to} className="text-sm opacity-75 hover:opacity-100 hover:text-accent transition-all">
-                      {link.label}
-                    </Link>
-                  </li>
-                ))}
-                <li>
-                  <a href="/sitemap.xml" target="_blank" rel="noreferrer" className="text-sm opacity-75 hover:opacity-100 hover:text-accent transition-all">
-                    Sitemap
-                  </a>
-                </li>
+                {navLinks
+                  .filter((link) => link.to !== "/")
+                  .map((link) => (
+                    <li key={link.to}>
+                      <Link to={link.to} className="text-sm opacity-75 hover:opacity-100 hover:text-accent transition-all">
+                        {link.label}
+                      </Link>
+                    </li>
+                  ))}
               </ul>
             </FooterCollapsible>
 
@@ -407,9 +404,10 @@ const Layout = ({ children }: { children: React.ReactNode }) => {
               </div>
             </div>
           </div>
-          <div className="mt-10 pt-6 border-t border-primary-foreground/10 text-center space-y-1">
-            <p className="text-xs opacity-40">© {new Date().getFullYear()} Feel Good Industries. All rights reserved.</p>
-            <p className="text-xs opacity-40">Developed by <a href="https://www.octaleads.com" target="_blank" rel="noopener noreferrer" className="hover:text-accent hover:opacity-100 transition-all underline underline-offset-2">Octaleads Pvt Ltd</a></p>
+          <div className="mt-4 pt-3 border-t border-primary-foreground/10 flex flex-col md:flex-row items-center justify-center md:gap-4 gap-1 text-center">
+            <p className="text-xs opacity-75">© {new Date().getFullYear()} Feel Good Industries. All rights reserved.</p>
+            <span className="hidden md:inline text-xs opacity-40">•</span>
+            <p className="text-xs opacity-75">Developed by <a href="https://www.octaleads.com" target="_blank" rel="noopener noreferrer" className="hover:text-accent hover:opacity-100 transition-all underline underline-offset-2">Octaleads Pvt Ltd</a></p>
           </div>
         </div>
       </footer>

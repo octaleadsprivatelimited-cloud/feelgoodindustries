@@ -45,7 +45,7 @@ const ResidentialInteriors = () => {
             <p className="section-subtitle">Choose a service to explore our work and design process.</p>
             <div className="section-divider" />
           </ScrollReveal>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div className="grid grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-6">
             {residentialCategories.map((cat, i) => (
               <ScrollReveal key={cat.slug} delay={i * 100}>
                 <Link
@@ -113,19 +113,34 @@ const ResidentialInteriors = () => {
       </section>
 
       {/* CTA */}
-      <section className="section-padding">
+      <section className="section-padding bg-secondary">
         <div className="container-wide">
           <ScrollReveal>
-            <div className="bg-primary rounded-2xl px-6 py-12 md:px-12 md:py-16 text-center">
-              <h2 className="text-2xl md:text-4xl font-heading font-black text-primary-foreground uppercase mb-4">
-                Ready to Design Your Dream Home?
-              </h2>
-              <p className="text-primary-foreground/70 mb-8 max-w-lg mx-auto">
-                Get a free design consultation. Our experts will visit your home and create a customized plan.
-              </p>
-              <div className="flex flex-wrap justify-center gap-4">
-                <Link to="/contact" className="btn-primary">Get Free Consultation <ArrowRight size={16} /></Link>
-                <Link to="/interiors" className="btn-white">View All Interiors</Link>
+            <div className="rounded-2xl overflow-hidden border border-border shadow-xl grid grid-cols-1 lg:grid-cols-12">
+              <div className="lg:col-span-7 bg-background p-7 md:p-12 flex flex-col justify-center">
+                <span className="inline-block px-3 py-1 rounded-full bg-accent/10 text-accent text-xs font-bold uppercase tracking-widest mb-4 self-start">
+                  Residential Consultation
+                </span>
+                <h2 className="text-2xl md:text-4xl font-heading font-black text-foreground uppercase mb-3 leading-tight">
+                  Ready to Design Your Dream Home?
+                </h2>
+                <p className="text-muted-foreground text-sm md:text-base max-w-xl leading-relaxed">
+                  Get a free design consultation. Our experts will visit your home and create a customized plan tailored to your space and budget.
+                </p>
+              </div>
+              <div className="lg:col-span-5 bg-primary text-primary-foreground p-7 md:p-12 flex flex-col justify-center gap-4">
+                <p className="text-xs font-bold uppercase tracking-widest text-accent">
+                  Start Your Project
+                </p>
+                <p className="text-sm text-primary-foreground/80 leading-relaxed mb-2">
+                  Modular kitchens, wardrobes, beds, and turnkey home interiors.
+                </p>
+                <Link to="/contact" className="btn-primary w-full justify-center">
+                  Get Free Consultation <ArrowRight size={16} />
+                </Link>
+                <Link to="/interiors" className="btn-white w-full justify-center">
+                  View All Interiors
+                </Link>
               </div>
             </div>
           </ScrollReveal>

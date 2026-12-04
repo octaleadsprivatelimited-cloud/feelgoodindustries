@@ -42,13 +42,16 @@ const Gallery = () => {
         canonical="https://feelgoodindustries.in/gallery"
       />
       {/* Header */}
-      <section className="relative min-h-[300px] md:min-h-[380px] flex items-center overflow-hidden">
-        <img src={livingImg} alt="Gallery of our work" className="absolute inset-0 w-full h-full object-cover" />
-        <div className="absolute inset-0 bg-primary/70" />
-        <div className="relative z-10 container-wide px-4 md:px-8 lg:px-16 text-center">
-          <h1 className="text-3xl md:text-5xl font-heading font-black text-primary-foreground uppercase">Gallery</h1>
-          <p className="text-primary-foreground/70 mt-3 max-w-lg mx-auto text-sm">
-            A glimpse into our showroom, projects, and the spaces we've helped transform.
+      <section className="bg-primary text-primary-foreground py-10 md:py-14">
+        <div className="container-wide px-4 md:px-8 lg:px-16 text-center">
+          <span className="inline-block px-3.5 py-1 rounded-full bg-primary-foreground/10 border border-primary-foreground/15 text-accent text-xs font-bold uppercase tracking-widest mb-3">
+            600+ Commercial Projects
+          </span>
+          <h1 className="text-3xl md:text-5xl font-heading font-black uppercase leading-tight mb-3">
+            Project Gallery
+          </h1>
+          <p className="text-primary-foreground/75 max-w-xl mx-auto text-sm">
+            Explore our completed modular furniture, workstations, lab furniture, and turnkey commercial interior installations across India.
           </p>
         </div>
       </section>
@@ -149,15 +152,19 @@ const Gallery = () => {
             ];
             const filtered = selectedClient === "All" ? projects : projects.filter((p) => p.client === selectedClient);
 
+            const allImages = projects.flatMap((p) =>
+              p.images.map((src) => ({ src, client: p.client }))
+            );
+
             return (
               <>
-                {/* Client Filter Pills */}
-                <div className="flex flex-wrap justify-center gap-2 mb-10">
+                {/* Wrapping Client Filter Pills (no scroll issue) */}
+                <div className="flex flex-wrap justify-center gap-2 mb-8">
                   {["All", ...projects.map((p) => p.client)].map((name) => (
                     <button
                       key={name}
                       onClick={() => setSelectedClient(name)}
-                      className={`px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider transition-colors border ${
+                      className={`px-3.5 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider transition-colors border ${
                         selectedClient === name
                           ? "bg-accent text-accent-foreground border-accent"
                           : "bg-background text-foreground border-border hover:border-accent"
@@ -168,38 +175,64 @@ const Gallery = () => {
                   ))}
                 </div>
 
-                {/* Project Grids */}
-                <div className="space-y-12">
-                  {filtered.map((project) => (
-                    <div key={project.client} className="bg-background rounded-2xl p-5 md:p-7 border border-border shadow-sm space-y-5">
-                      <div className="flex items-center justify-between border-b border-border pb-3">
-                        <h3 className="font-heading font-extrabold text-lg md:text-xl uppercase tracking-wider text-foreground">
-                          {project.client}
-                        </h3>
-                        <span className="text-xs font-bold text-accent uppercase tracking-widest bg-accent/10 px-3 py-1 rounded-full">
-                          {project.images.length} Photos
-                        </span>
+                {/* All: unified grid without titles; Filtered: client section with title */}
+                {selectedClient === "All" ? (
+                  <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4">
+                    {allImages.map((item, idx) => (
+                      <button
+                        key={item.src}
+                        type="button"
+                        onClick={() =>
+                          setLightbox({
+                            images: allImages.map((i) => i.src),
+                            index: idx,
+                            client: item.client,
+                          })
+                        }
+                        className="image-reveal rounded-xl overflow-hidden border border-border bg-background aspect-[4/3] cursor-pointer focus:outline-none focus:ring-2 focus:ring-accent"
+                      >
+                        <img
+                          src={item.src}
+                          alt={`${item.client} project`}
+                          className="w-full h-full object-cover"
+                          loading="lazy"
+                        />
+                      </button>
+                    ))}
+                  </div>
+                ) : (
+                  <div className="space-y-8">
+                    {filtered.map((project) => (
+                      <div key={project.client} className="bg-background rounded-2xl p-5 md:p-6 border border-border shadow-sm space-y-4">
+                        <div className="flex items-center justify-between border-b border-border pb-3">
+                          <h3 className="font-heading font-extrabold text-lg md:text-xl uppercase tracking-wider text-foreground">
+                            {project.client}
+                          </h3>
+                          <span className="text-xs font-bold text-accent uppercase tracking-widest bg-accent/10 px-3 py-1 rounded-full">
+                            {project.images.length} Photos
+                          </span>
+                        </div>
+                        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4">
+                          {project.images.map((src, idx) => (
+                            <button
+                              key={src}
+                              type="button"
+                              onClick={() => setLightbox({ images: project.images, index: idx, client: project.client })}
+                              className="image-reveal rounded-xl overflow-hidden border border-border bg-secondary aspect-[4/3] cursor-pointer focus:outline-none focus:ring-2 focus:ring-accent"
+                            >
+                              <img
+                                src={src}
+                                alt={`${project.client} project ${idx + 1}`}
+                                className="w-full h-full object-cover"
+                                loading="lazy"
+                              />
+                            </button>
+                          ))}
+                        </div>
                       </div>
-                      <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4">
-                        {project.images.map((src, idx) => (
-                          <button
-                            key={src}
-                            type="button"
-                            onClick={() => setLightbox({ images: project.images, index: idx, client: project.client })}
-                            className="image-reveal rounded-xl overflow-hidden border border-border bg-secondary aspect-[4/3] cursor-pointer focus:outline-none focus:ring-2 focus:ring-accent"
-                          >
-                            <img
-                              src={src}
-                              alt={`${project.client} project ${idx + 1}`}
-                              className="w-full h-full object-cover"
-                              loading="lazy"
-                            />
-                          </button>
-                        ))}
-                      </div>
-                    </div>
-                  ))}
-                </div>
+                    ))}
+                  </div>
+                )}
               </>
             );
           })()}
