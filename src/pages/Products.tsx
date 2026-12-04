@@ -75,20 +75,45 @@ const Products = () => {
 
       {/* Category Filter */}
       <section className="border-b bg-background sticky top-16 z-40">
-        <div className="container-wide px-4 md:px-8 lg:px-16 flex gap-2 overflow-x-auto py-3 scrollbar-hide">
-          {allCategories.map((cat) => (
-            <button
-              key={cat}
-              onClick={() => cat === "All" ? setSearchParams({}) : setSearchParams({ category: cat })}
-              className={`flex-shrink-0 px-5 py-2 text-xs font-bold uppercase tracking-wider rounded-full transition-all ${
-                activeCategory === cat
-                  ? "bg-accent text-accent-foreground shadow-md"
-                  : "bg-secondary text-secondary-foreground hover:bg-accent/10"
-              }`}
+        <div className="container-wide px-4 md:px-8 lg:px-16 py-3">
+          {/* Mobile Flipkart-style Dropdown */}
+          <div className="md:hidden flex items-center justify-between gap-3">
+            <label htmlFor="mobile-category-filter" className="text-xs font-bold uppercase tracking-wider text-muted-foreground shrink-0">
+              Filter by:
+            </label>
+            <select
+              id="mobile-category-filter"
+              value={activeCategory}
+              onChange={(e) => {
+                const val = e.target.value;
+                val === "All" ? setSearchParams({}) : setSearchParams({ category: val });
+              }}
+              className="flex-1 bg-secondary text-foreground text-xs font-bold uppercase tracking-wider px-3.5 py-2.5 rounded-lg border border-border focus:outline-none focus:ring-2 focus:ring-accent"
             >
-              {cat}
-            </button>
-          ))}
+              {allCategories.map((cat) => (
+                <option key={cat} value={cat}>
+                  {cat}
+                </option>
+              ))}
+            </select>
+          </div>
+
+          {/* Desktop Category Pills */}
+          <div className="hidden md:flex gap-2 overflow-x-auto scrollbar-hide">
+            {allCategories.map((cat) => (
+              <button
+                key={cat}
+                onClick={() => cat === "All" ? setSearchParams({}) : setSearchParams({ category: cat })}
+                className={`flex-shrink-0 px-5 py-2 text-xs font-bold uppercase tracking-wider rounded-full transition-all ${
+                  activeCategory === cat
+                    ? "bg-accent text-accent-foreground shadow-md"
+                    : "bg-secondary text-secondary-foreground hover:bg-accent/10"
+                }`}
+              >
+                {cat}
+              </button>
+            ))}
+          </div>
         </div>
       </section>
 
@@ -99,7 +124,7 @@ const Products = () => {
             <p className="text-center text-muted-foreground py-20">Loading products...</p>
           ) : (
             <>
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
+              <div className="grid grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3 sm:gap-5">
                 {filtered.map((product, i) => (
                   <ScrollReveal key={product.id} delay={i * 60}>
                     <Link to={`/products/${product.id}`} className="product-card block">
